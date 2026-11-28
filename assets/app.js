@@ -138,7 +138,7 @@ if(cvs&&cvs.getContext){
   for(let i=0;i<N;i++){const d=arch[i%12],o=p;let c=o+d+Math.sin(i*1.37)*.012;if(c>.84){p=.34;c=p+d*.8;}else if(c<.16){p=.24;c=p+Math.abs(d);}
     list.push({o,c,h:Math.min(.95,Math.max(o,c)+.03+Math.abs(Math.sin(i))*.03),l:Math.max(.05,Math.min(o,c)-.03-Math.abs(Math.cos(i))*.03)});p=c;}
   let t=0,vis=true;
-  const size=()=>{const r=cvs.parentElement.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75);cvs.width=Math.round(r.width*dpr);cvs.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
+  const size=()=>{const r=cvs.parentElement.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.25);cvs.width=Math.round(r.width*dpr);cvs.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
   const draw=()=>{const w=cvs.clientWidth,h=cvs.clientHeight;if(!w||!h)return;const light=document.documentElement.dataset.theme==='light';
     ctx.clearRect(0,0,w,h);
     const gs=48,sx=(t*10)%gs;ctx.strokeStyle=light?'rgba(0,161,82,.07)':'rgba(0,230,118,.05)';ctx.lineWidth=1;
@@ -163,7 +163,7 @@ if(cvs&&cvs.getContext){
     const head=P[P.length-1];ctx.fillStyle=light?'rgba(168,106,6,.8)':'rgba(243,190,98,.9)';ctx.beginPath();ctx.arc(head[0],head[1],4+Math.sin(t*3)*1.2,0,6.3);ctx.fill();};
   size();draw();addEventListener('resize',()=>{size();draw();});
   if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(cvs);
-    const loop=()=>{if(vis){t+=1/60;draw();}requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+    let odd=false;const loop=()=>{odd=!odd;if(vis&&odd&&!document.hidden){t+=1/30;draw();}requestAnimationFrame(loop);};requestAnimationFrame(loop);}
 }
 
 /* ---------- Replay section ---------- */
@@ -315,4 +315,48 @@ if(modal){
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(payload).then(done,()=>{});};
   $('fAgain').onclick=()=>{$('fForm').hidden=false;$('fDone').hidden=true;};
 }
+
+/* ---------- Motion: progress laser · dock · reveal · holo glare · tilt · aura · counters ---------- */
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+  const prog=document.getElementById('bbProgress'),dock=document.getElementById('bbDock');
+  let ticking=false;
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+    const st=scrollY,dh=document.documentElement.scrollHeight-innerHeight;
+    if(prog)prog.style.width=(dh>0?Math.min(100,st/dh*100):0)+'%';
+    if(dock)dock.classList.toggle('on',st>620&&st<dh-260);});};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // staggered reveal (fail-safe)
+  const sel='.sec-head,.card,.plan,.stat,.shot,.tbl,.trial,.faq details,.replay,.calc,.sky .card,.more';
+  const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero2')&&!e.closest('.modal'));
+  if(!reduce&&'IntersectionObserver' in window){
+    els.forEach(e=>{e.classList.add('rv');const sib=[...e.parentElement.children].filter(x=>x.matches(sel));const i=sib.indexOf(e);if(i>0)e.style.transitionDelay=Math.min(i,5)*70+'ms';});
+    const vh=innerHeight;els.forEach(e=>{if(e.getBoundingClientRect().top<vh+80)e.classList.add('in');});
+    document.documentElement.classList.add('bb-motion');
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:.04});
+    els.forEach(e=>{if(!e.classList.contains('in'))io.observe(e);});
+    addEventListener('hashchange',()=>setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in');}),60));
+  }
+  // holographic glare + subtle tilt
+  if(fine&&!reduce)document.querySelectorAll('.card,.plan,.stat').forEach(c=>{c.classList.add('holo');let raf=0,mx=0,my=0;
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+      if(!raf)raf=requestAnimationFrame(()=>{raf=0;c.style.setProperty('--mx',mx+'px');c.style.setProperty('--my',my+'px');
+        if(!c.closest('.calc')&&!c.matches('.mode,.author')){const rx=((my/r.height)-.5)*-4,ry=((mx/r.width)-.5)*4;c.style.transform='perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-3px)';}});},{passive:true});
+    c.addEventListener('pointerleave',()=>{c.style.transform='';});});
+  // hero terminal 3D tilt
+  const stage=document.querySelector('.h-stage'),term=document.getElementById('heroTerm');
+  if(stage&&term&&fine&&!reduce){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+    term.style.transform='rotateY('+(nx*5).toFixed(2)+'deg) rotateX('+(-ny*5).toFixed(2)+'deg)';},{passive:true});
+    stage.addEventListener('pointerleave',()=>{term.style.transform='';});}
+  // cursor aura
+  const aura=document.getElementById('bbAura');
+  if(aura&&fine&&!reduce){let raf=0,x=0,y=0;document.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;aura.style.opacity='1';aura.style.transform='translate3d('+x+'px,'+y+'px,0)';});},{passive:true});
+    document.addEventListener('pointerleave',()=>{aura.style.opacity='0';});}
+  // counters
+  const cnt=document.querySelectorAll('.cnt');
+  if(cnt.length&&'IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+    const el=en.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1200),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}),{threshold:.3});
+    cnt.forEach(c=>io.observe(c));}
+})();
+
 })();

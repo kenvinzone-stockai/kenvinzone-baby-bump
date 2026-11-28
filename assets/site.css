@@ -423,3 +423,56 @@ html[data-theme="light"] .card{background:#fff}
 @media (max-width:1100px){.hero2 .hero-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.badge-live .v{display:none}}
 #replay .tabs{justify-content:center}
+
+/* =====================================================================
+   V3 — Motion & light effects (AURORA Scroll Craft) + scroll performance
+   ===================================================================== */
+/* performance: tránh tái tính toán lớp mờ khi cuộn */
+.hero2 .glow{filter:blur(70px);transform:translateZ(0);will-change:transform}
+.hero2 .glow i{mix-blend-mode:normal!important}
+.sat{backdrop-filter:none;-webkit-backdrop-filter:none;will-change:transform}
+.quick{backdrop-filter:none}
+main>section:not(.hero2){content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* scroll progress laser */
+#bbProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;pointer-events:none;
+  background:linear-gradient(90deg,#00E676 0%,#F3BE62 55%,#FF1744 100%);box-shadow:0 0 14px rgba(0,230,118,.7)}
+/* floating command dock */
+.dock{position:fixed;left:50%;bottom:18px;z-index:46;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;
+  background:rgba(7,13,25,.92);border:1px solid rgba(0,230,118,.35);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 28px rgba(0,230,118,.16);
+  opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .3s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.dock.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+html[data-theme="light"] .dock{background:rgba(255,255,255,.96);box-shadow:0 14px 32px rgba(14,27,48,.16)}
+.dock a,.dock button{font:700 12.5px/1 var(--f-body);color:var(--kz-text2);padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;border:1px solid transparent;background:transparent;cursor:pointer;transition:all .18s}
+.dock a:hover{color:var(--kz-strong);background:rgba(0,230,118,.12);border-color:rgba(0,230,118,.35)}
+.dock .cta{background:linear-gradient(135deg,var(--bb-up2),var(--bb-up));color:#03170C;box-shadow:0 6px 18px rgba(0,230,118,.35)}
+.dock .cta:hover{transform:scale(1.04)}
+@media (max-width:760px){.dock a{display:none}.dock{padding:6px}}
+/* scroll reveal (fail-safe: chỉ ẩn khi JS đã bật .bb-motion) */
+.rv{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.bb-motion .rv:not(.in){opacity:0;transform:translateY(26px)}
+/* holographic glare cards */
+.holo{position:relative;overflow:hidden;will-change:transform;transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .25s}
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .25s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,230,118,.15),rgba(243,190,98,.06) 35%,transparent 70%)}
+.holo:hover::after{opacity:1}
+html[data-theme="light"] .holo::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,161,82,.10),rgba(168,106,6,.05) 35%,transparent 70%)}
+/* cursor aura (desktop) */
+#bbAura{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle,rgba(0,230,118,.07) 0%,rgba(243,190,98,.03) 38%,transparent 70%);will-change:transform}
+html[data-theme="light"] #bbAura{background:radial-gradient(circle,rgba(0,161,82,.06) 0%,transparent 70%)}
+@media (pointer:coarse),(max-width:768px){#bbAura{display:none}}
+/* hero terminal 3D tilt */
+.h-stage{perspective:1200px}
+.term{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+/* button sheen */
+.btn-up{position:relative;overflow:hidden}
+.btn-up::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn-up:hover::after{left:130%}
+/* footer light line + micro grid */
+footer{position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,230,118,.25) 18%,rgba(0,230,118,.6) 50%,rgba(255,23,68,.25) 82%,transparent)}
+/* header light sweep */
+.kz-hd::after{background-size:200% 100%;animation:sweep 9s linear infinite}
+@keyframes sweep{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.bb-motion .rv:not(.in){opacity:1;transform:none}.dock{transition:none}}
+.plan.holo{overflow:visible}
