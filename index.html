@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div id="bbProgress" aria-hidden="true"></div>
 
 <header class="kz-hd" id="kzHeader">
   <div class="kz-hd-in">
@@ -147,7 +148,7 @@
     <div class="grid g4" style="margin-top:18px">
       <div class="stat"><div class="n"><em>2</em> đường</div><div class="l">Trailing gốc + Guard line chạy song song</div></div>
       <div class="stat"><div class="n"><em>4</em> Setup</div><div class="l">Nhịp xác nhận động lượng từ nhanh đến chậm</div></div>
-      <div class="stat"><div class="n"><em>60%</em> @1R</div><div class="l">Chốt một phần, dời SL về hoà vốn</div></div>
+      <div class="stat"><div class="n"><em class="cnt" data-to="60" data-suf="%">60%</em> @1R</div><div class="l">Chốt một phần, dời SL về hoà vốn</div></div>
       <div class="stat"><div class="n"><em>0–100</em></div><div class="l">BabyBump Score cho từng tín hiệu</div></div>
     </div>
   </div>
@@ -500,6 +501,11 @@
     </div>
   </div>
 </footer>
+
+<div id="bbAura" aria-hidden="true"></div>
+<nav class="dock" id="bbDock" aria-label="Thanh điều hướng nhanh">
+  <a href="#replay">🎬 Replay nến</a><a href="#hai-duong-stop">🛡 2 đường Stop</a><a href="#prop-firm">🧮 Rủi ro quỹ</a><a href="#bang-gia">💎 Bảng giá</a><button type="button" class="cta" data-plan="trial">⚡ Dùng thử 3 ngày free</button>
+</nav>
 
 <!-- ================= REGISTER MODAL ================= -->
 <div class="modal" id="regModal" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
