@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<script>(function(){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/),t=m?m[1]:null;try{t=t||localStorage.getItem("kz-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KZ BABYBUMP1234 CLOUD — Scalper chuyên nghiệp cho Prop Firm &amp; Futures trên TradingView</title>
+<meta name="description" content="KZ BABYBUMP1234 CLOUD: hệ thống tín hiệu Scalper trên TradingView với mây Kumo hai đường Trailing, vùng bão tự khoá tín hiệu khi sideway, nhồi lệnh theo 4 Setup và thoát lệnh sớm bằng Guard line. Dành cho trader Prop Firm, Futures và Pro Scalper.">
+<meta name="theme-color" content="#070F1D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KZ BABYBUMP1234 CLOUD — Scalp trong trời quang, đứng ngoài khi có bão">
+<meta property="og:description" content="Mây Kumo hai đường Trailing, vùng bão khoá tín hiệu sideway, nhồi lệnh theo 4 Setup, thoát sớm bằng Guard line. Dành cho Prop Firm, Futures, Pro Scalper.">
+<meta property="og:image" content="https://babybump.kenvinzone.com/assets/chart-10s-consensus.jpg">
+<meta property="og:url" content="https://babybump.kenvinzone.com/">
+<link rel="canonical" href="https://babybump.kenvinzone.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23070F1D'/%3E%3Cpath d='M4 20C8 20 9 9 14 9s6 11 10 11' stroke='%2300E676' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="kz-hd" id="kzHeader">
+  <div class="kz-hd-in">
+    <div class="kz-brand">
+      <a class="kz-logo" href="https://kenvinzone.com/" aria-label="KenvinZone, trang chủ hệ sinh thái"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#FF1744"/></svg><span>KenvinZone</span></a>
+      <a class="kz-prod" href="#top">BABYBUMP <b>1234</b></a>
+    </div>
+    <nav class="kz-nav" id="kzNav" aria-label="Menu chính">
+      <a href="#may-bao">Mây bão</a>
+      <a href="#he-thong">Hệ thống</a>
+      <a href="#hai-duong-stop">2 đường Stop</a>
+      <a href="#replay">Biểu đồ</a>
+      <a href="#prop-firm">Prop Firm</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="#faq">FAQ</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+      <a class="x" href="https://aurora.kenvinzone.com/">AURORA ↗</a>
+    </nav>
+    <div class="kz-hd-r">
+      <button class="kz-theme" id="kzTheme" type="button" aria-label="Đổi giao diện sáng / tối" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="btn btn-up btn-sm" type="button" data-plan="trial">Dùng thử 3 ngày</button>
+      <button class="kz-menu" id="kzMenu" type="button" aria-controls="kzNav" aria-expanded="false" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero2">
+  <canvas id="bbCanvas" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="badge-live"><span class="pulse"></span><b>Bản quyền TradingView Invite-only</b><span class="v">· KZ BABYBUMP1234 CLOUD V1.6</span></div>
+      <h1 class="h-title">
+        <span class="h-l1">Scalp trong <span class="h-hl">trời quang</span></span>
+        <span class="h-l2">đứng ngoài khi mây bão kéo tới</span>
+      </h1>
+      <p class="h-tag"><span class="g1">Nhồi lệnh theo xu hướng</span><span class="dot">·</span><span class="g2">Cắt lỗ trước khi thua trọn</span></p>
+      <p class="h-desc"><b>KZ BABYBUMP1234 CLOUD</b> là hệ thống Scalper trên TradingView dành cho <span class="c1">trader quỹ Prop Firm, Futures và Pro Scalper</span>: mây Kumo giữa hai đường Trailing <span class="c3">khoá mọi tín hiệu khi sideway</span>, nhồi lệnh theo <span class="c1">4 nhịp Setup</span> khi xu hướng rõ, và quản lý lệnh bằng <span class="c2">2 đường Stop</span> — cắt sớm hoặc gồng trend.</p>
+      <ul class="h-chips" aria-label="Thành phần chính">
+        <li><span>⛈</span>Vùng bão khoá tín hiệu</li>
+        <li><span>①</span>Nhồi lệnh 4 Setup</li>
+        <li><span>🛡</span>2 đường Stop</li>
+        <li><span>🎯</span>60% @1R · Runner</li>
+      </ul>
+      <div class="h-cta">
+        <button class="btn btn-up btn-lg" type="button" data-plan="trial">Dùng thử 3 ngày miễn phí <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <a class="btn btn-ghost btn-lg" href="#replay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:var(--kz-gold)"><path d="M8 5v14l11-7z"/></svg>Tua từng cây nến</a>
+      </div>
+      <div class="h-micro"><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Xác nhận khi nến đóng cửa</span><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>SL biết trước cho mọi lệnh</span><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Dùng được TradingView Basic</span></div>
+    </div>
+    <div class="h-stage">
+      <div class="sat tl" aria-hidden="true"><span class="sd"></span>⛈ STORM FILTER · KHOÁ SIDEWAY</div>
+      <div class="sat br" aria-hidden="true"><span class="sd gold"></span>✕ GUARD EXIT · CẮT LỖ SỚM</div>
+      <div class="term" id="heroTerm">
+        <div class="term-bar">
+          <div class="term-cap"><span class="pulse"></span><b id="heroCap">US100 · M1 · NHỒI 4 LỆNH</b></div>
+          <div class="term-tabs" role="tablist" aria-label="Chọn minh hoạ">
+            <button type="button" role="tab" data-hs="0" aria-selected="true">☀ Nhồi lệnh</button>
+            <button type="button" role="tab" data-hs="1" aria-selected="false">⛈ Vùng bão</button>
+            <button type="button" role="tab" data-hs="2" aria-selected="false">🛡 Gồng trend</button>
+          </div>
+        </div>
+        <div class="term-view"><div id="heroChart"></div><div class="term-state"><span class="status clear" id="heroStatus">☀ TRỜI QUANG</span><span class="ti" id="heroInfo"></span></div></div>
+        <div class="term-foot">
+          <div class="nav"><button type="button" id="heroPrev" aria-label="Minh hoạ trước">‹</button><button type="button" id="heroNext" aria-label="Minh hoạ tiếp">›</button><span class="mono" id="heroIdx">1 / 3</span></div>
+          <div class="dots" id="heroDots"><i class="on"></i><i></i><i></i></div>
+          <span class="cap">Hình minh hoạ theo luật hệ thống · tự chuyển slide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="quick" aria-label="Lối tắt">
+  <a href="#replay">🎬 Replay nến</a><a href="#hai-duong-stop">🛡 2 đường Stop</a><a href="#prop-firm">🧮 Rủi ro Prop Firm</a><a href="#bang-gia">💎 Bảng giá</a><button type="button" class="hot" data-plan="trial">⚡ Dùng thử 3 ngày free</button>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="tk">☀ TRỜI QUANG · <b>tín hiệu được phép</b></span><span class="tk">⛈ VÙNG BÃO · <b class="st">khoá toàn bộ tín hiệu</b></span><span class="tk">SETUP ①②③④ · <b>tối đa 4 lệnh / chiều</b></span><span class="tk">TP1 · <b>60% @ +1R</b> → hoà vốn</span><span class="tk">GUARD LINE · <b class="dn">✕ thoát khi nến đóng cắt ngược</b></span><span class="tk">T-SL · <b>gồng lệnh theo xu hướng</b></span><span class="tk">JSON ALERT · <b>ENTRY / UPDATE_STOP / CLOSE</b></span><span class="tk">MARKET PRESET · <b>FOREX · CFD · CRYPTO · STOCK</b></span><span class="tk">SCORE 0–100 · <b>5 nhóm chấm điểm</b></span>
+    <span class="tk">☀ TRỜI QUANG · <b>tín hiệu được phép</b></span><span class="tk">⛈ VÙNG BÃO · <b class="st">khoá toàn bộ tín hiệu</b></span><span class="tk">SETUP ①②③④ · <b>tối đa 4 lệnh / chiều</b></span><span class="tk">TP1 · <b>60% @ +1R</b> → hoà vốn</span><span class="tk">GUARD LINE · <b class="dn">✕ thoát khi nến đóng cắt ngược</b></span><span class="tk">T-SL · <b>gồng lệnh theo xu hướng</b></span><span class="tk">JSON ALERT · <b>ENTRY / UPDATE_STOP / CLOSE</b></span><span class="tk">MARKET PRESET · <b>FOREX · CFD · CRYPTO · STOCK</b></span><span class="tk">SCORE 0–100 · <b>5 nhóm chấm điểm</b></span>
+  </div>
+</div>
+
+<!-- ================= PAIN ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Vì sao tài khoản quỹ bị cháy</span>
+      <h2>Không phải vì thiếu tín hiệu. Mà vì vào lệnh sai chỗ, và thoát lệnh quá chậm.</h2>
+      <p>Phần lớn tài khoản Prop Firm không thua ở những ngày có xu hướng rõ. Chúng thua ở những đoạn đi ngang, khi hệ thống vẫn bắn tín hiệu liên tục và mỗi lệnh đều chạm trọn Stop Loss.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="tag dn">Lỗi 1 · Overtrade trong sideway</span><h3>Vào lệnh khi thị trường không có hướng</h3><p>Giá giằng co, tín hiệu mua bán đan xen. Vài lệnh thua liên tiếp là đủ chạm giới hạn lỗ ngày (Daily Loss).</p></div>
+      <div class="card"><span class="tag dn">Lỗi 2 · Thoát lệnh chậm</span><h3>Chờ Stop Loss xa trong khi giá đã quay đầu</h3><p>Lệnh vừa vào đã đảo chiều nhưng vẫn giữ đến khi thua trọn 1R. Với tài khoản quỹ, mỗi R mất đi đều đến gần Max Drawdown hơn.</p></div>
+      <div class="card"><span class="tag dn">Lỗi 3 · Nhồi lệnh không quy tắc</span><h3>Thêm vị thế theo cảm xúc</h3><p>Nhồi lệnh khi đang lỗ, hoặc thêm lệnh không có SL riêng. Rủi ro dồn lại thành một cú thua lớn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORM ================= -->
+<section class="alt" id="may-bao">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ý tưởng cốt lõi</span>
+      <h2>Máy bay không cất cánh vào mây tích điện.</h2>
+      <p>Khi bay xuyên qua đám mây có tích điện, máy bay bị chòng chành và khó điều khiển. Thị trường cũng vậy: khi giá chui vào khoảng giữa hai đường Trailing, đó là pha tích luỹ, giằng co hai chiều. BABYBUMP1234 CLOUD nhận diện vùng này, tô thành mây bão và <b style="color:var(--kz-strong)">vô hiệu hoá mọi tín hiệu</b> ở đó.</p>
+    </div>
+    <div class="sky">
+      <div class="card clear">
+        <h3><span>☀</span>Trời quang · được giao dịch</h3>
+        <p>Giá nằm ngoài mây và hai đường Trailing cùng hướng. Mây mang màu xu hướng (xanh khi tăng, đỏ khi giảm) và đóng vai vùng đệm hỗ trợ / kháng cự.</p>
+        <ul class="ticks"><li>Tín hiệu BUY / SELL được phép</li><li>Dashboard báo <b>BUY ZONE</b> / <b>SELL ZONE</b></li><li>Mây càng dày, khoảng đệm an toàn càng lớn</li></ul>
+      </div>
+      <div class="card storm">
+        <h3><span>⛈</span>Vùng bão · tạm dừng giao dịch</h3>
+        <p>Giá chui vào giữa hai đường, hoặc hai đường ngược chiều nhau. Mây chuyển xám, nến mờ đi, tín hiệu bị khoá (⛔).</p>
+        <ul class="ticks crosses"><li>Không có lệnh mới trong vùng bão</li><li>Dashboard báo <b>⛈ VÙNG BÃO · tạm dừng giao dịch</b></li><li>Có alert khi giá vào và thoát vùng bão</li></ul>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="stat"><div class="n"><em>2</em> đường</div><div class="l">Trailing gốc + Guard line chạy song song</div></div>
+      <div class="stat"><div class="n"><em>4</em> Setup</div><div class="l">Nhịp xác nhận động lượng từ nhanh đến chậm</div></div>
+      <div class="stat"><div class="n"><em>60%</em> @1R</div><div class="l">Chốt một phần, dời SL về hoà vốn</div></div>
+      <div class="stat"><div class="n"><em>0–100</em></div><div class="l">BabyBump Score cho từng tín hiệu</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM ================= -->
+<section id="he-thong">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Kiến trúc hệ thống</span>
+      <h2>Bốn lớp phối hợp trong một chỉ báo</h2>
+      <p>Mỗi lớp trả lời một câu hỏi trước khi cho phép vào lệnh. Chỉ khi cả bốn đồng ý, tín hiệu mới xuất hiện trên biểu đồ.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card layer"><div class="sw" style="background:var(--bb-up)"></div><span class="n">LỚP 01 · XU HƯỚNG</span><h3>Super Pivot Trailing</h3><p>Đường Trailing chính dựng từ các đỉnh đáy đã xác nhận cộng biên độ ATR. Chỉ dịch chuyển theo xu hướng, lật chiều khi nến đóng xuyên qua. Đây cũng là Stop Loss ban đầu và là đường trailing để <b style="color:var(--kz-strong)">gồng lệnh theo xu hướng</b>.</p></div>
+      <div class="card layer"><div class="sw" style="background:linear-gradient(90deg,#FFD54F,#FF8A65)"></div><span class="n">LỚP 02 · BẢO VỆ</span><h3>Guard line (T-SL2)</h3><p>Đường Trailing thứ hai bám giá sát hơn, vẽ nét chấm. Vừa là bộ lọc vào lệnh (giá phải vượt cả hai đường), vừa là <b style="color:var(--kz-strong)">Stoploss động linh hoạt</b>: cắt lỗ sớm hơn T-SL gốc khi nến đóng cắt ngược.</p></div>
+      <div class="card layer"><div class="sw" style="background:var(--bb-storm)"></div><span class="n">LỚP 03 · BỐI CẢNH</span><h3>Kumo Cloud &amp; vùng bão</h3><p>Khoảng giữa hai đường được tô như mây Kumo. Trời quang cho phép giao dịch, vùng bão khoá tín hiệu. Lọc đi phần lớn các pha sideway gây thua liên tiếp.</p></div>
+      <div class="card layer"><div class="sw" style="background:linear-gradient(90deg,#5EEAD4,#60A5FA,#C084FC,#F472B6)"></div><span class="n">LỚP 04 · THỜI ĐIỂM</span><h3>Setup ①②③④</h3><p>Bốn nhịp xác nhận động lượng độc quyền, từ nhanh (Setup 1) đến chậm (Setup 4), cùng bộ lọc cấu trúc xu hướng. Mỗi Setup có thể mở một lệnh riêng trong cùng xu hướng.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DUAL STOP ================= -->
+<section class="alt" id="hai-duong-stop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Hai đường Stop · hai cách quản lý lệnh</span>
+      <h2>Cắt lỗ sớm với T-SL2. Gồng xu hướng với T-SL.</h2>
+      <p>Hai đường Trailing không chỉ tạo ra mây. Mỗi đường là một kiểu Stop Loss khác nhau, và bạn chọn đường nào để quản lý lệnh tuỳ theo phong cách: thoát nhanh để bảo vệ vốn, hay giữ lệnh lâu để lợi nhuận chạy theo xu hướng.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="border-top:4px solid #FFD54F">
+        <span class="tag" style="color:var(--kz-gold)">T-SL2 · GUARD LINE · MẶC ĐỊNH</span>
+        <h3>Stoploss động, linh hoạt: cắt lỗ sớm</h3>
+        <p>Đường nét chấm bám sát giá. Khi nến đóng cắt ngược, lệnh được đóng ngay, <b style="color:var(--kz-strong)">sớm hơn nhiều so với chờ chạm T-SL gốc</b>. Thua ít hơn khi vào xong giá quay đầu, và khoá lợi nhuận nhanh khi xu hướng bắt đầu yếu.</p>
+        <ul class="ticks"><li>Giảm thiểu rủi ro mỗi lệnh</li><li>Hợp Scalper, tài khoản Prop Firm, giữ khoảng cách an toàn với Daily Loss</li><li>Đánh đổi: có thể ra sớm trong một nhịp hồi rồi xu hướng chạy tiếp</li></ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--bb-up)">
+        <span class="tag up">T-SL · TRAILING GỐC · FOLLOW TREND</span>
+        <h3>Trailing theo xu hướng: gồng lệnh, quản lý lợi nhuận</h3>
+        <p>Đường liền nằm xa giá hơn và chỉ dời theo hướng xu hướng. Dùng làm Stop khi bạn muốn <b style="color:var(--kz-strong)">giữ lệnh lâu, bỏ qua các nhịp hồi nhỏ</b> và để phần runner ăn trọn con sóng.</p>
+        <ul class="ticks"><li>Để lợi nhuận chạy, trailing khoá dần profit</li><li>Hợp người gồng trend, intraday dài hơi</li><li>Đánh đổi: khi sai, lệnh thường lỗ gần trọn 1R</li></ul>
+      </div>
+    </div>
+    <div class="replay" style="margin-top:22px">
+      <div class="chart-card">
+        <div class="bar"><span><b>So sánh trên cùng đoạn giá</b> · minh hoạ</span>
+          <span class="seg" style="min-width:300px"><button type="button" data-dmode="guard" aria-pressed="true">✕ Cắt theo T-SL2</button><button type="button" data-dmode="trend" aria-pressed="false">📈 Gồng theo T-SL</button></span></div>
+        <div class="chart-svg" id="dualChart"></div>
+      </div>
+      <div class="rp-panel">
+        <div class="tabs" role="tablist" aria-label="Chọn tình huống" style="margin:0">
+          <button class="tab" role="tab" type="button" data-dsc="D" aria-selected="true">Trend dài có nhịp hồi<small>Lợi thế: gồng theo T-SL</small></button>
+          <button class="tab" role="tab" type="button" data-dsc="B" aria-selected="false">Vào xong đảo chiều<small>Lợi thế: cắt theo T-SL2</small></button>
+        </div>
+        <div class="rp-step"><span class="k">ĐIỀU GÌ XẢY RA</span><p id="dualNote"></p></div>
+        <div class="rp-res" id="dualRes"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Chuyển đổi trong Settings, chỉ với một ô tích</h3>
+      <p>Nhóm <b style="color:var(--kz-strong)">①b T-SL2</b> → mục <b class="mono">"Thoát lệnh khi nến đóng cắt ngược T-SL2"</b>. <span class="up">Bật</span> (mặc định) = Stoploss động, cắt sớm theo T-SL2. <span class="gold">Tắt</span> = gồng lệnh, Stop và trailing theo T-SL gốc. Bộ lọc vào lệnh (mây và vùng bão) vẫn giữ nguyên ở cả hai cách.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPLAY ================= -->
+<section id="replay">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Tua từng cây nến</span>
+      <h2>Xem hệ thống vào lệnh, nhồi lệnh và thoát lệnh</h2>
+      <p>Ba tình huống dựng lại theo đúng luật của BABYBUMP1234 CLOUD. Bấm <b style="color:var(--kz-strong)">Tiếp ▶</b> để đi từng bước. Rê chuột vào dấu ✕ để xem kết quả từng lệnh.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Chọn tình huống">
+      <button class="tab" role="tab" type="button" data-sc="A" aria-selected="true">Trend đẹp · nhồi 4 lệnh<small>1 xu hướng · 4 Setup</small></button>
+      <button class="tab" role="tab" type="button" data-sc="B" aria-selected="false">Vào xong đảo chiều<small>Guard line cắt lỗ sớm</small></button>
+      <button class="tab" role="tab" type="button" data-sc="C" aria-selected="false">Sideway trong mây bão<small>Mọi tín hiệu bị khoá</small></button>
+    </div>
+    <div class="replay">
+      <div class="chart-card">
+        <div class="bar"><span><b>Minh hoạ</b> · dữ liệu dựng theo luật hệ thống</span><span class="status clear" id="rpStatus">☀ TRỜI QUANG</span></div>
+        <div class="chart-svg" id="rpChart"></div>
+        <div class="rp-legend">
+          <span><i style="background:#00E676"></i>T-SL tăng</span><span><i style="background:#FF1744"></i>T-SL giảm</span>
+          <span><i style="background:repeating-linear-gradient(90deg,#FFD54F 0 3px,transparent 3px 6px)"></i>Guard line</span>
+          <span><i style="background:#8A93A6;height:8px"></i>Mây bão</span><span>◆ chốt 60% @1R</span><span>✕ thoát lệnh</span><span>⛔ tín hiệu bị khoá</span>
+        </div>
+      </div>
+      <div class="rp-panel">
+        <div class="rp-step">
+          <span class="k" id="rpK"></span>
+          <h3 id="rpT"></h3>
+          <p id="rpX"></p>
+          <div class="rp-ctrl"><button class="btn btn-ghost btn-sm" id="rpPrev" type="button">◀ Trước</button><button class="btn btn-up btn-sm" id="rpNext" type="button">Tiếp ▶</button><button class="btn btn-ghost btn-sm" id="rpAll" type="button">Xem hết</button></div>
+          <div class="rp-dots" id="rpDots"></div>
+        </div>
+        <div class="rp-res" id="rpRes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODES ================= -->
+<section class="alt" id="che-do">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Hai kiểu tín hiệu</span>
+      <h2>Chọn nhịp giao dịch của bạn</h2>
+      <p>Cùng một bộ lọc mây và xu hướng, bạn chọn cách tín hiệu xuất hiện trong mục <b style="color:var(--kz-strong)">Kiểu kích hoạt tín hiệu</b>.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card mode m1">
+        <span class="badge">LOẠI 1 · SINGLE SIGNAL</span>
+        <h3>Ít tín hiệu, chọn lọc</h3>
+        <p>Mỗi Setup chỉ báo tín hiệu tại đúng thời điểm nó kích hoạt, khi xu hướng đã xác nhận. Phù hợp trader muốn ít lệnh, giữ lệnh lâu hơn.</p>
+        <div class="lbl-demo"><span class="sl b">B1<br>73</span><span class="sl b sm">B2</span><span class="sl b sm">B3</span><span class="sl s">68<br>S1</span></div>
+      </div>
+      <div class="card mode m2">
+        <span class="badge">LOẠI 2 · ĐỒNG THUẬN – NHỒI LỆNH · MẶC ĐỊNH</span>
+        <h3>Nhồi nhiều nhịp trong cùng một xu hướng</h3>
+        <p>Tín hiệu xuất hiện mỗi khi xu hướng, đám mây và các Setup cùng đồng thuận trở lại, ví dụ sau một nhịp hồi chạm mây rồi bật ra. Đúng phong cách Pro Scalper: vào lại nhiều lần theo xu hướng chính.</p>
+        <div class="lbl-demo"><span class="sl b">BUY<br>75</span><span class="sl b sm">B1·3</span><span class="sl s">72<br>SELL</span></div>
+        <p class="hint">Khi <b>tất cả</b> Setup cùng đồng thuận trên một nến, nhãn ghi gọn <b>BUY</b> / <b>SELL</b> kèm Score. Rê chuột vào nhãn để xem chi tiết.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRADE MANAGEMENT ================= -->
+<section id="quan-ly-lenh">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Quản lý lệnh tốc độ cao</span>
+      <h2>Mỗi lệnh có kế hoạch riêng, từ lúc vào đến lúc thoát</h2>
+      <p>Đây là quy trình mà chỉ báo vẽ và thống kê cho mọi tín hiệu. Bạn biết trước rủi ro, biết trước điểm chốt và biết lệnh sẽ thoát ở đâu.</p>
+    </div>
+    <div class="flow">
+      <div class="card"><span class="tag">01 · Vào lệnh</span><h3>SL tại T-SL, 1R biết trước</h3><p>Entry tại giá đóng nến tín hiệu. Vùng Risk đỏ và Reward xanh được vẽ sẵn cùng vạch 1R, 2R.</p></div>
+      <div class="card"><span class="tag">02 · Chốt 60% @1R</span><h3>Khoá rủi ro sớm</h3><p>Giá chạm +1R: chốt 60% khối lượng, dời SL về hoà vốn. Từ đây lệnh không còn rủi ro mất vốn ban đầu.</p></div>
+      <div class="card"><span class="tag">03 · Runner 40%</span><h3>Để lợi nhuận chạy</h3><p>Phần còn lại bám theo đường Trailing chính (T-SL), ăn trọn nhịp sóng khi xu hướng kéo dài. Muốn gồng lâu hơn: tắt thoát theo T-SL2.</p></div>
+      <div class="card"><span class="tag">04 · ✕ Guard exit</span><h3>Thoát ngay khi sai</h3><p>Nến đóng cắt ngược Guard line: đóng lệnh ngay, không đợi Stop Loss. Áp dụng cho mọi lệnh, cắt lỗ nhỏ khi vào xong giá đảo chiều.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h3>Mỗi Setup một lệnh</h3><p>Setup 1, 2, 3, 4 mỗi Setup vào tối đa một lệnh trong một pha, tối đa 4 lệnh cùng chiều (chỉnh được 1–4). Không bao giờ nhồi trùng một Setup.</p></div>
+      <div class="card"><h3>Dấu ✕ gọn khi trade live</h3><p>Điểm thoát chỉ hiện một dấu ✕ (xanh lãi, đỏ lỗ). Rê chuột để xem R của từng lệnh. Muốn thống kê thì bật nhãn đầy đủ.</p></div>
+      <div class="card"><h3>Thống kê tự kiểm chứng</h3><p>Dashboard tính số lệnh, tỉ lệ thắng, tổng R và R trung bình, chia theo Setup, theo Score và theo phiên. Chưa trừ spread, phí, trượt giá.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROP FIRM ================= -->
+<section class="alt" id="prop-firm">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Dành cho trader quỹ</span>
+      <h2>Kiểm tra rủi ro nhồi lệnh trước khi vào thi quỹ</h2>
+      <p>Nhồi 4 lệnh nghĩa là rủi ro có thể nhân 4 nếu cả chuỗi cùng chạm SL. Nhập thông số tài khoản quỹ để xem một chuỗi thua trọn chiếm bao nhiêu giới hạn lỗ ngày.</p>
+    </div>
+    <div class="calc" id="calc">
+      <div class="card">
+        <div class="field"><label for="cAcc">Quy mô tài khoản quỹ (USD)</label><input id="cAcc" type="number" min="1000" step="1000" value="100000"></div>
+        <div class="field"><label for="cDD">Giới hạn lỗ ngày (Daily Loss)</label><div class="row"><input id="cDD" type="range" min="1" max="10" step="0.5" value="5"><output id="oDD">5.0%</output></div></div>
+        <div class="field"><label for="cRisk">Rủi ro mỗi lệnh</label><div class="row"><input id="cRisk" type="range" min="0.1" max="2" step="0.05" value="0.5"><output id="oRisk">0.50%</output></div></div>
+        <div class="field"><label>Số lệnh tối đa cùng chiều</label><div class="seg"><button type="button" data-pos="1" aria-pressed="false">1</button><button type="button" data-pos="2" aria-pressed="false">2</button><button type="button" data-pos="3" aria-pressed="false">3</button><button type="button" data-pos="4" aria-pressed="true">4</button></div></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>Rủi ro một chuỗi thua trọn</span><b id="rWave"></b></div>
+        <div class="kv"><span>Giới hạn lỗ ngày</span><b id="rDD"></b></div>
+        <div class="field" style="padding:10px 0"><div class="meter"><i id="rMeter"></i></div><span class="hint" id="rPct"></span></div>
+        <div class="kv"><span>Số chuỗi thua trọn trước khi chạm giới hạn</span><b id="rWaves"></b></div>
+        <div class="kv"><span>Gợi ý rủi ro mỗi lệnh (chuỗi ≤ 50% giới hạn)</span><b id="rSafe" class="up"></b></div>
+        <div class="verdict ok" id="rVerdict"></div>
+        <p class="hint">Đây là kịch bản xấu nhất: mọi lệnh trong chuỗi cùng chạm SL gốc. Thực tế Guard line và chốt 60% @1R thường cắt lỗ sớm hơn, nhưng không có gì đảm bảo. Luôn đọc kỹ luật của quỹ bạn tham gia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUDIENCE ================= -->
+<section id="doi-tuong">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Dòng sản phẩm chuyên biệt</span>
+      <h2>Được xây cho ba kiểu trader</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card aud"><div class="ico">🏦</div><span class="who">PROP FIRM CHALLENGE &amp; FUNDED</span><h3>Trader quỹ</h3><p>Rủi ro mỗi lệnh biết trước, vùng bão chặn overtrade ở pha sideway, Guard line cắt lỗ sớm để giữ khoảng cách an toàn với Daily Loss và Max Drawdown.</p></div>
+      <div class="card aud"><div class="ico">📈</div><span class="who">NQ · ES · GC · CL · YM</span><h3>Trader Futures</h3><p>Preset CFD lấy volume chuẩn từ hợp đồng Futures tương ứng. Có thể mở chart trực tiếp mã Futures. Thống kê theo phiên Á, Âu, Mỹ.</p></div>
+      <div class="card aud"><div class="ico">⚡</div><span class="who">M1 · M3 · M5 · KHUNG GIÂY</span><h3>Pro Scalper</h3><p>Chế độ Đồng thuận cho phép vào lại nhiều nhịp trong cùng xu hướng. JSON alert cho từng lệnh để kết nối webhook, tự động hoá khi cần tốc độ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="alt" id="anh-thuc-te">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ảnh chụp thực tế</span>
+      <h2>Trên biểu đồ TradingView của tác giả</h2>
+      <p>Ảnh chụp chart thật trong quá trình phát triển, mang tính minh hoạ giao diện. Giao diện có thể thay đổi nhẹ giữa các phiên bản.</p>
+    </div>
+    <div class="grid g2 gallery">
+      <figure class="shot"><img src="assets/chart-10s-consensus.jpg" alt="US100 khung 10 giây với tín hiệu BUY/SELL đồng thuận, mây Kumo và dấu thoát lệnh" loading="lazy" width="1600" height="742"><figcaption><b>Chế độ Đồng thuận · US100 10s.</b> Nhãn BUY / SELL khi đủ Setup, dấu ✕ tại điểm thoát, mây đỏ dẫn đường trong xu hướng giảm.</figcaption></figure>
+      <figure class="shot"><img src="assets/tooltip-signal.jpg" alt="Tooltip chi tiết của một tín hiệu SELL với Score và kế hoạch Entry SL TP" loading="lazy" width="1154" height="776"><figcaption><b>Tooltip tín hiệu.</b> Score 0–100 theo 5 nhóm, đồng thuận khung lớn, phiên, Entry, SL, TP1 60% và TP2.</figcaption></figure>
+      <figure class="shot"><img src="assets/chart-m1-cloud.jpg" alt="US100 khung M1 với mây giữa hai đường Trailing và Dashboard" loading="lazy" width="1600" height="811"><figcaption><b>Mây giữa hai đường Trailing · M1.</b> Dashboard LIVE ở góc phải: xu hướng, trạng thái mây, Setup, Score, lệnh đang chạy.</figcaption></figure>
+      <figure class="shot"><img src="assets/chart-clean.jpg" alt="Chế độ hiển thị Clean với mây bão xám và kết quả lệnh" loading="lazy" width="1600" height="741"><figcaption><b>Vùng bão xám.</b> Giá kẹt giữa hai đường, nến mờ đi và tín hiệu bị khoá cho tới khi trời quang.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTHOR + STEPS ================= -->
+<section id="tac-gia">
+  <div class="wrap">
+    <div class="author card">
+      <div class="avatar">K</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span class="eyebrow">Về tác giả</span>
+        <h3 style="font-size:1.4rem">Trader KenvinHoang · KenvinZone</h3>
+        <p>BABYBUMP là dòng sản phẩm tách riêng khỏi AURORA, phát triển từ chính phương pháp "Bụng Bầu" mà tôi dùng cho Scalping và tài khoản quỹ. Trọng tâm không phải bắn thật nhiều tín hiệu, mà là <b style="color:var(--kz-strong)">biết lúc nào không được giao dịch</b>, và khi đã vào thì quản lý lệnh nhanh, dứt khoát.</p>
+        <p class="muted">Hệ thống được kiểm tra trên chỉ số, vàng và crypto ở nhiều khung thời gian. Mục tiêu là một quy trình giao dịch rõ ràng, không phải lời hứa lợi nhuận.</p>
+      </div>
+    </div>
+    <div class="sec-head center" style="margin-top:72px">
+      <span class="eyebrow">Quy trình cấp quyền</span>
+      <h2>3 bước bắt đầu</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card step"><span class="num">01</span><h3>Gửi TradingView username</h3><p>Chọn gói, điền username TradingView. Yêu cầu được gửi tới quản trị viên để cấp quyền Invite-only.</p></div>
+      <div class="card step"><span class="num">02</span><h3>Thêm chỉ báo lên chart</h3><p>Vào Indicators → Invite-only scripts → chọn <b class="mono">KZ BABYBUMP1234 CLOUD</b>.</p></div>
+      <div class="card step"><span class="num">03</span><h3>Chọn Preset &amp; giao dịch</h3><p>Chọn Market Preset theo thị trường. Chỉ giao dịch khi trời quang, đứng ngoài khi có bão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="alt" id="bang-gia">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Member subscription</span>
+      <h2>Quyền sử dụng KZ BABYBUMP1234 CLOUD</h2>
+      <p>Gia hạn thủ công khi muốn tiếp tục, không tự động trừ tiền.</p>
+    </div>
+    <div class="trial">
+      <div><span class="tag up mono" style="font-size:12px;letter-spacing:.12em">MIỄN PHÍ</span><h3>Trial Member — 3 ngày dùng thử</h3><p>Đầy đủ tính năng trên mọi thị trường để bạn tự kiểm chứng trên chart của mình.</p></div>
+      <button class="btn btn-up" type="button" data-plan="trial">Đăng ký 3 ngày miễn phí</button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="top"><span class="tag">Khởi đầu</span><span class="days">30 ngày</span></div>
+        <h3>1 Month Member</h3><p class="muted">Theo dõi trọn một chu kỳ thị trường.</p>
+        <div class="price">$79 <small>/ 30 ngày</small></div><div class="vnd">≈ 2.050.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only 30 ngày</li><li>Đủ 4 Market Preset</li><li>Hướng dẫn sử dụng chi tiết</li></ul>
+        <button class="btn btn-ghost" type="button" data-plan="m1">Chọn gói 1 tháng</button>
+      </div>
+      <div class="plan hot">
+        <span class="rib">ĐỀ XUẤT · GIẢM 21%</span>
+        <div class="top"><span class="tag">Bán chạy nhất</span><span class="days">180 ngày</span></div>
+        <h3>Pro Member 6 Tháng</h3><p class="muted">Đủ thời gian đi qua một vòng thi quỹ và rèn kỷ luật.</p>
+        <div class="price">$374 <small>/ 180 ngày</small></div><div class="vnd">≈ $62/tháng · ≈ 9.720.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only 180 ngày</li><li>Tiết kiệm $100 so với gia hạn tháng</li><li>Hỗ trợ cấu hình volume Futures (CME/COMEX)</li><li>Hỏi đáp kỹ thuật qua Telegram</li></ul>
+        <button class="btn btn-up" type="button" data-plan="m6">Chọn gói 6 tháng</button>
+      </div>
+      <div class="plan">
+        <div class="top"><span class="tag">Dài hạn · giảm 31%</span><span class="days">365 ngày</span></div>
+        <h3>Pro Member 1 Năm</h3><p class="muted">Cho trader theo đuổi hệ thống một cách bài bản.</p>
+        <div class="price">$654 <small>/ 365 ngày</small></div><div class="vnd">≈ $54.5/tháng · ≈ 17.000.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only 365 ngày</li><li>Tiết kiệm $294 so với gia hạn tháng</li><li>Mẫu cấu hình JSON Alert / webhook cá nhân</li><li>Ưu tiên hỗ trợ kỹ thuật trực tiếp</li></ul>
+        <button class="btn btn-ghost" type="button" data-plan="y1">Chọn gói 1 năm</button>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Xem thêm: Gói Quý 3 tháng &amp; Gói Tinh Anh 3 năm</summary>
+      <div class="rows">
+        <div class="r"><span><b>Gói Quý 3 tháng</b> (giảm 15%) · <span class="mono">$201</span> ≈ 5.230.000 VNĐ · ≈ $67/tháng</span><button class="btn btn-ghost btn-sm" type="button" data-plan="m3">Đăng ký</button></div>
+        <div class="r"><span><b>Gói Tinh Anh 3 năm</b> (giảm 50%) · <span class="mono">$1.422</span> ≈ 37.000.000 VNĐ · ≈ $39.5/tháng</span><button class="btn btn-ghost btn-sm" type="button" data-plan="y3">Đăng ký</button></div>
+      </div>
+    </details>
+    <p class="fx">Mức quy đổi VNĐ tạm tính theo tỷ giá tham khảo 1 USD ≈ 26.000 VNĐ.</p>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="so-sanh">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Hai dòng sản phẩm độc lập</span>
+      <h2>BABYBUMP hay AURORA?</h2>
+      <p>Cùng hệ sinh thái KenvinZone, nhưng hai triết lý giao dịch khác nhau.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Tiêu chí</th><th class="bb">BABYBUMP 1234 CLOUD</th><th>AURORA</th></tr></thead>
+      <tbody>
+        <tr><td>Phong cách</td><td class="bb">Scalper, nhồi lệnh nhiều nhịp</td><td>Trend-following, Breakout đầu sóng</td></tr>
+        <tr><td>Đối tượng chính</td><td class="bb">Prop Firm, Futures, Pro Scalper</td><td>Trader phổ thông đến chuyên nghiệp</td></tr>
+        <tr><td>Bộ lọc sideway</td><td class="bb">Mây Kumo 2 đường + vùng bão khoá tín hiệu</td><td>Smart Score, đồng thuận 9 khung</td></tr>
+        <tr><td>Số lệnh trong một xu hướng</td><td class="bb">Tối đa 4 (mỗi Setup một lệnh)</td><td>1st / 2nd Break, SUNNY tiếp diễn</td></tr>
+        <tr><td>Thoát lệnh</td><td class="bb">60% @1R + runner · 2 đường Stop: T-SL2 cắt sớm hoặc T-SL gồng trend</td><td>TP1 / TP2, Super Trailing Stop</td></tr>
+        <tr><td>Khung thời gian gợi ý</td><td class="bb">Khung giây, M1 – M15</td><td>M15 – H4</td></tr>
+      </tbody></table></div>
+    <p class="fx">Muốn breakout theo xu hướng lớn? Xem <a href="https://aurora.kenvinzone.com/">AURORA</a>.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Hỏi đáp kỹ thuật</span><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq">
+      <details><summary>1. Chỉ báo có tự động vào lệnh trên MT5 hay sàn không?</summary><div class="a"><p><b>Không.</b> KZ BABYBUMP1234 CLOUD là chỉ báo phân tích trên TradingView. Bạn là người ra quyết định và đặt lệnh. Nếu muốn tự động hoá, chỉ báo phát alert dạng JSON (ENTRY_MARKET, UPDATE_STOP, CLOSE_POSITION) để kết nối với phần mềm webhook cầu nối của bên thứ ba.</p></div></details>
+      <details><summary>2. Tín hiệu có bị vẽ lại (repaint) không?</summary><div class="a"><p>Nhãn BUY / SELL chỉ được tạo khi nến đã <b>đóng cửa</b>. Nến đã có nhãn thì giữ nguyên, nến không có nhãn thì sau này cũng không tự hiện ra. Đỉnh đáy dùng cho đường Trailing chỉ được tính từ lúc đã xác nhận, không dời ngược về quá khứ. Dữ liệu đa khung lấy từ nến đã đóng.</p><p>Trong lúc nến đang chạy, màu mây, đường Trailing và Dashboard thay đổi theo giá. Đó là cập nhật trực tiếp, tín hiệu chỉ chốt khi nến đóng.</p></div></details>
+      <details><summary>3. Vùng bão là gì? Vì sao có lúc không có tín hiệu rất lâu?</summary><div class="a"><p>Vùng bão là lúc giá nằm giữa hai đường Trailing, hoặc hai đường ngược chiều nhau. Đây thường là pha tích luỹ, giằng co. Hệ thống cố ý đứng ngoài. Không có tín hiệu trong vùng bão là chủ đích, không phải lỗi.</p></div></details>
+      <details><summary>4. Nên chọn Loại 1 Single signal hay Loại 2 Đồng thuận?</summary><div class="a"><p><b>Loại 2 (mặc định)</b> hợp Scalper muốn vào lại nhiều nhịp theo xu hướng. <b>Loại 1</b> cho ít tín hiệu hơn, hợp người muốn giữ lệnh lâu và chọn lọc. Hãy so sánh thống kê của hai kiểu trên chính mã và khung bạn giao dịch.</p></div></details>
+      <details><summary>5. Nhồi 4 lệnh có làm tăng rủi ro không?</summary><div class="a"><p>Có. Nếu cả 4 lệnh cùng chạm SL, mức lỗ bằng 4 lần rủi ro một lệnh. Vì vậy với tài khoản quỹ nên hạ rủi ro mỗi lệnh (ví dụ 0.25–0.5%) hoặc giới hạn số lệnh cùng chiều trong Settings. Dùng <a href="#prop-firm">công cụ kiểm tra rủi ro</a> ở trên để tính trước.</p></div></details>
+      <details><summary>6. Nên thoát lệnh theo T-SL2 hay gồng theo T-SL gốc?</summary><div class="a"><p><b>T-SL2 (mặc định)</b> là Stoploss động: cắt lỗ sớm, phù hợp Scalper và tài khoản quỹ cần giữ drawdown thấp. <b>T-SL gốc</b> là trailing theo xu hướng: giữ lệnh qua các nhịp hồi để lợi nhuận chạy, đổi lại khi sai sẽ lỗ gần trọn 1R. Chuyển bằng ô "Thoát lệnh khi nến đóng cắt ngược T-SL2" trong nhóm ①b. Hãy so sánh thống kê của hai cách trên mã bạn giao dịch.</p></div></details>
+      <details><summary>7. Tôi đang thi quỹ Prop Firm, có dùng được không?</summary><div class="a"><p>Được, vì chỉ báo không tự đặt lệnh. Tuy nhiên mỗi quỹ có luật riêng (giao dịch giờ tin, giữ lệnh qua đêm, quy tắc nhất quán, chiến lược bị cấm…). Hãy đọc kỹ luật của quỹ. BABYBUMP không đảm bảo việc vượt qua vòng thi.</p></div></details>
+      <details><summary>8. Dùng cho Futures NQ, ES, GC được không?</summary><div class="a"><p>Được. Có thể mở chart trực tiếp mã Futures, hoặc dùng chart CFD của broker với <b>CFD MODE</b> để lấy volume chuẩn từ hợp đồng Futures tương ứng (vàng, Nasdaq-100, Dow, S&amp;P 500, bạc, dầu). Dữ liệu realtime của CME/COMEX trên TradingView có thể cần gói dữ liệu riêng.</p></div></details>
+      <details><summary>9. Khung thời gian nào phù hợp?</summary><div class="a"><p>Hệ thống được thiết kế cho Scalping: khung giây, M1 đến M15. Khung càng nhỏ, mây đổi trạng thái càng nhiều và chi phí spread chiếm tỷ trọng lớn hơn. Khung giây trên TradingView cần gói tài khoản có hỗ trợ.</p></div></details>
+      <details><summary>10. BabyBump Score được tính thế nào?</summary><div class="a"><p>Score 0–100 chấm trạng thái thị trường tại nến tín hiệu theo 5 nhóm: Xu hướng, Động lượng, Cấu trúc, Dòng tiền, Điểm vào. Mặc định Score chỉ hiển thị, không chặn tín hiệu. Dashboard so sánh kết quả nhóm điểm cao và thấp để bạn quyết định có dùng làm bộ lọc hay không.</p></div></details>
+      <details><summary>11. Số liệu thống kê trên Dashboard có đáng tin không?</summary><div class="a"><p>Thống kê tính theo R trên dữ liệu lịch sử TradingView tải về chart của bạn, <b>chưa trừ spread, phí và trượt giá</b>. Đây là công cụ lập kế hoạch, không phải backtest khớp lệnh thật. Kết quả quá khứ không đảm bảo tương lai.</p></div></details>
+      <details><summary>12. Tài khoản TradingView Basic có dùng được không?</summary><div class="a"><p>Được. Toàn bộ đường Trailing, mây, tín hiệu, kế hoạch lệnh và Dashboard nằm trong một script duy nhất. (Giới hạn số chỉ báo của gói Basic do TradingView quy định và có thể thay đổi.)</p></div></details>
+      <details><summary>13. Sau khi đăng ký bao lâu thì được cấp quyền?</summary><div class="a"><p>Quyền Invite-only được cấp trực tiếp trên TradingView, thường trong 15–30 phút trong giờ làm việc (08:00–22:00 hằng ngày). Bạn sẽ nhận email xác nhận khi quyền được kích hoạt.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POLICY ================= -->
+<section id="chinh-sach">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Điều khoản</span><h2>Điều khoản &amp; chính sách</h2></div>
+    <div class="faq">
+      <details><summary>Điều khoản sử dụng</summary><div class="a"><p>Quyền sử dụng được cấp cho <b>một TradingView username</b> theo thời hạn gói đã đăng ký. Không chia sẻ, cho thuê lại, sao chép hoặc phân phối lại chỉ báo dưới bất kỳ hình thức nào; quyền truy cập có thể bị thu hồi khi vi phạm. Gói trả phí gia hạn thủ công, không tự động trừ tiền. Chỉ báo được cập nhật định kỳ; tên, giao diện và tính năng có thể thay đổi giữa các phiên bản.</p></div></details>
+      <details><summary>Chính sách hoàn tiền</summary><div class="a"><p>Vì bạn được dùng thử miễn phí để tự kiểm chứng trước khi mua, các gói trả phí không hoàn tiền sau khi quyền truy cập đã được kích hoạt. Trường hợp không kích hoạt được do lỗi từ phía chúng tôi sẽ được hoàn tiền đầy đủ.</p></div></details>
+      <details open><summary>Tuyên bố miễn trừ trách nhiệm</summary><div class="a"><p>KZ BABYBUMP1234 CLOUD là công cụ hỗ trợ phân tích kỹ thuật và học tập, <b>không phải lời khuyên đầu tư</b>, không phải dịch vụ quản lý tài khoản và không cam kết lợi nhuận. Biểu đồ tương tác trên trang là minh hoạ dựng theo luật của hệ thống; ảnh chụp là minh hoạ giao diện. Số liệu thống kê tính trên dữ liệu quá khứ, chưa gồm phí giao dịch, và không đảm bảo kết quả tương lai. Giao dịch Forex, CFD, Futures, chứng khoán và tiền mã hoá có rủi ro mất vốn. Bạn hoàn toàn chịu trách nhiệm với quyết định giao dịch của mình.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a class="kz-logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#FF1744"/></svg><span>KZ BABYBUMP1234 CLOUD</span></a>
+      <nav aria-label="Liên kết chân trang"><a href="#may-bao">Mây bão</a><a href="#replay">Biểu đồ</a><a href="#bang-gia">Bảng giá</a><a href="#faq">FAQ</a><a href="huong-dan.html">Hướng dẫn</a><a href="#chinh-sach">Điều khoản</a><a href="https://aurora.kenvinzone.com/">AURORA</a><a href="https://kenvinzone.com/">KenvinZone</a><a href="https://t.me/kenvinhoang">Telegram @kenvinhoang</a></nav>
+    </div>
+    <div class="ft2">
+      <span>© 2026 KenvinZone Systems · Tác giả: Trader KenvinHoang.</span>
+      <p>Cảnh báo rủi ro: giao dịch tài chính (Forex, CFD, Futures, chứng khoán, crypto) tiềm ẩn nguy cơ thua lỗ vốn. KZ BABYBUMP1234 CLOUD là công cụ phân tích kỹ thuật, không phải lời khuyên đầu tư.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= REGISTER MODAL ================= -->
+<div class="modal" id="regModal" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="modal-box">
+    <button class="modal-x" id="fClose" type="button" aria-label="Đóng">✕</button>
+    <span class="eyebrow">Cấp quyền TradingView Invite-only</span>
+    <h3 id="regTitle">Yêu cầu cấp quyền KZ BABYBUMP1234 CLOUD</h3>
+    <form id="fForm" novalidate>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="field"><label for="fTv">TradingView username *</label><input id="fTv" type="text" autocomplete="username" required><span class="hint">Vào TradingView, bấm avatar góc trên bên trái để xem đúng username.</span></div>
+        <div class="field"><label for="fContact">Số điện thoại / Zalo / Telegram *</label><input id="fContact" type="text" autocomplete="tel" required></div>
+        <div class="field"><label for="fEmail">Email *</label><input id="fEmail" type="email" autocomplete="email" required><span class="hint">Bạn sẽ nhận email xác nhận và hướng dẫn khi quyền được kích hoạt.</span></div>
+        <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="fPlan">Gói đăng ký</label>
+          <select id="fPlan">
+            <option value="trial">1. Trial Member — 3 ngày miễn phí (0$)</option>
+            <option value="m1">2. 1 Month Member — 79$ (~ 2.050.000 VNĐ / 30 ngày)</option>
+            <option value="m3">3. Pro Member 3 Tháng — 201$ (~ 5.230.000 VNĐ / 90 ngày)</option>
+            <option value="m6">4. Pro Member 6 Tháng (Đề xuất) — 374$ (~ 9.720.000 VNĐ)</option>
+            <option value="y1">5. Pro Member 1 Năm — 654$ (~ 17.000.000 VNĐ / 365 ngày)</option>
+            <option value="y3">6. Tinh Anh 3 Năm — 1.422$ (~ 37.000.000 VNĐ)</option>
+          </select>
+        </div>
+        <div class="err" id="fErr" hidden></div>
+        <button class="btn btn-up" id="fSubmit" type="submit">Tạo yêu cầu &amp; gửi xác nhận</button>
+        <p class="hint">Thông tin chỉ dùng để cấp quyền và liên hệ hỗ trợ, không chia sẻ cho bên thứ ba.</p>
+      </div>
+    </form>
+    <div id="fDone" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div id="fSent" class="verdict ok">✓ Đã gửi yêu cầu thành công! KenvinZone sẽ cấp quyền trên TradingView sớm nhất. Hãy kiểm tra email (kể cả mục Spam). Nếu cần gấp, nhắn thêm qua Telegram.</div>
+      <div id="fManual" class="verdict warn">Đã tạo nội dung đăng ký. Vui lòng gửi tin nhắn dưới đây cho quản trị viên để hoàn tất cấp quyền.</div>
+      <div class="payload" id="fPayload"></div>
+      <div class="hero-cta"><a class="btn btn-up btn-sm" id="fTg" href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Gửi qua Telegram</a><button class="btn btn-ghost btn-sm" id="fCopy" type="button">Sao chép nội dung</button></div>
+      <button class="btn btn-ghost btn-sm" id="fAgain" type="button">← Tạo yêu cầu khác</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
