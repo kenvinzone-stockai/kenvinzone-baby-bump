@@ -521,12 +521,12 @@
         <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field"><label for="fPlan">Gói đăng ký</label>
           <select id="fPlan">
-            <option value="trial">1. Trial Member — 3 ngày miễn phí (0$)</option>
-            <option value="m1">2. 1 Month Member — 79$ (~ 2.050.000 VNĐ / 30 ngày)</option>
-            <option value="m3">3. Pro Member 3 Tháng — 201$ (~ 5.230.000 VNĐ / 90 ngày)</option>
-            <option value="m6">4. Pro Member 6 Tháng (Đề xuất) — 374$ (~ 9.720.000 VNĐ)</option>
-            <option value="y1">5. Pro Member 1 Năm — 654$ (~ 17.000.000 VNĐ / 365 ngày)</option>
-            <option value="y3">6. Tinh Anh 3 Năm — 1.422$ (~ 37.000.000 VNĐ)</option>
+            <option value="trial">1. Trial Member — 3 ngày miễn phí ($0)</option>
+            <option value="m1">2. 1 Month Member — $79 (~ 2.050.000 VNĐ / 30 ngày)</option>
+            <option value="m3">3. Pro Member 3 Tháng — $201 (~ 5.230.000 VNĐ / 90 ngày)</option>
+            <option value="m6">4. Pro Member 6 Tháng (Đề xuất) — $374 (~ 9.720.000 VNĐ)</option>
+            <option value="y1">5. Pro Member 1 Năm — $654 (~ 17.000.000 VNĐ / 365 ngày)</option>
+            <option value="y3">6. Tinh Anh 3 Năm — $1,422 (~ 37.000.000 VNĐ)</option>
           </select>
         </div>
         <div class="err" id="fErr" hidden></div>
@@ -541,6 +541,15 @@
       <div class="hero-cta"><a class="btn btn-up btn-sm" id="fTg" href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Gửi qua Telegram</a><button class="btn btn-ghost btn-sm" id="fCopy" type="button">Sao chép nội dung</button></div>
       <button class="btn btn-ghost btn-sm" id="fAgain" type="button">← Tạo yêu cầu khác</button>
     </div>
+  </div>
+</div>
+
+<!-- ================= GALLERY LIGHTBOX ================= -->
+<div class="modal lb-modal" id="bbLightbox" hidden role="dialog" aria-modal="true" aria-label="Phóng to ảnh biểu đồ">
+  <div class="modal-box">
+    <button class="modal-x" id="lbClose" type="button" aria-label="Đóng ảnh">✕</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-cap" id="lbCap"></div>
   </div>
 </div>
 

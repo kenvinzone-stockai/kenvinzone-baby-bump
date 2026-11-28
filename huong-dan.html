@@ -215,8 +215,8 @@
           <li><b>⛈ Giá vào vùng bão</b> / <b>☀ Giá thoát vùng bão</b>.</li>
           <li><b>Any alert() function call</b>: nhận JSON cho từng lệnh (bật "Emit JSON via alert() calls").</li>
         </ul>
-        <p>Ví dụ JSON khi vào lệnh:</p>
-        <pre class="payload">{"system":"KENVIN_BABYBUMP","event":"ENTRY_MARKET","signal_id":"…","side":"LONG",
+        <div class="code-bar"><span>Ví dụ JSON khi vào lệnh</span><button type="button" class="btn btn-ghost btn-sm" id="copyJsonBtn">📋 Copy JSON</button></div>
+        <pre class="payload" id="jsonAlertSample">{"system":"KENVIN_BABYBUMP","event":"ENTRY_MARKET","signal_id":"…","side":"LONG",
  "setup":2,"system_mode":"DUAL-1234","trigger":"STATE","score":73,
  "price":26322.3,"sl":26478.7,"tp1":26165.9,"tp1_pct":60,"tp2":25853.0,"exit":"TRAIL_TSL"}</pre>
         <p>Các sự kiện khác: <span class="mono">UPDATE_STOP</span> (SL dời theo Trailing) và <span class="mono">CLOSE_POSITION</span> (kèm lý do và R). <span class="mono">signal_id</span> là duy nhất để cầu nối webhook chống vào trùng lệnh.</p>
