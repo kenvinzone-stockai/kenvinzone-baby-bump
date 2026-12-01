@@ -1,0 +1,116 @@
+/* =====================================================================
+   KZ BABYBUMP1234 CLOUD — HÌNH MINH HỌA TRANG HƯỚNG DẪN
+   Màu theo theme mặc định của chỉ báo (Emerald Ruby) · tự đổi Dark / Light
+   ===================================================================== */
+:root {
+  --kz-emerald: var(--bb-up);
+  --kz-rose: var(--bb-dn);
+  --kz-storm: var(--bb-storm);
+  --kz-violet: #B388FF;
+  --g-up: var(--bb-up);
+  --g-dn: var(--bb-dn);
+  --g-storm: var(--bb-storm);
+  --g-ink: var(--kz-text);
+  --g-panel: var(--chart-bg, var(--kz-surface2));
+  --g-tup: var(--bb-up);      /* T-SL tăng · nhãn BUY */
+  --g-tdn: var(--bb-dn);      /* T-SL giảm · nhãn SELL */
+  --g-t2up: #FFD54F;          /* Guard line T-SL2 tăng (màu mặc định của chỉ báo) */
+  --g-t2dn: #FF8A65;          /* Guard line T-SL2 giảm */
+}
+html[data-theme="light"] { --g-panel: var(--kz-surface2); --g-t2up: #C79200; --g-t2dn: #D9572B; }
+.doc .eyebrow { font: 700 11px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--kz-gold); text-transform: uppercase; display: block; margin-bottom: 8px; }
+.gfig + .gfig { margin-top: 18px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.duo h4 { font-size: 1rem; margin: 10px 0 0; color: var(--kz-strong); }
+/* ---------- các bước nhanh ---------- */
+.qsteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; counter-reset: q; }
+.qsteps > div { position: relative; background: var(--kz-surface); border: 1px solid var(--kz-line); border-radius: 14px; padding: 14px 14px 14px 50px; font-size: 13.5px; color: var(--kz-text2); }
+.qsteps > div::before { counter-increment: q; content: counter(q); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--f-mono); color: #0B0E14; background: var(--kz-gold); }
+.qsteps b { display: block; color: var(--kz-strong); font-size: 14px; margin-bottom: 3px; }
+
+/* ---------- hình minh họa ---------- */
+.gfig { margin: 14px 0 0; }
+.gfig-svg { border-radius: 14px; overflow: hidden; border: 1px solid var(--kz-line); background: var(--g-panel); min-height: 120px; }
+.gfig svg { display: block; width: 100%; height: auto; }
+.gfig figcaption { font-size: 12.5px; color: var(--kz-muted); margin-top: 8px; }
+.gfig:not([data-done]) .gfig-svg, .gfig:empty { aspect-ratio: 720 / 330; }
+.gfig:empty { background: var(--g-panel); border-radius: 14px; border: 1px dashed var(--kz-line2); }
+.g-bg { fill: var(--g-panel); }
+.g-grid { stroke: var(--kz-line); stroke-width: 1; opacity: 0.55; }
+.g-storm-bg { fill: var(--g-storm); opacity: 0.14; }
+.t1 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.t2 { fill: none; stroke-width: 1.4; stroke-dasharray: 2 3; opacity: 0.9; }
+.g-ema { fill: none; stroke: var(--kz-gold); stroke-width: 1.4; opacity: 0.85; }
+.g-small { font: 600 10.5px/1 var(--f-mono); }
+.g-tag-t { font: 700 10px/1 var(--f-mono); fill: #0B0E14; }
+.g-badge { stroke-width: 1; }
+.g-badge-t { font: 700 10.5px/1 var(--f-mono); fill: var(--kz-strong); }
+.g-gray { fill: rgba(120, 123, 134, 0.42); stroke: rgba(160, 165, 180, 0.55); }
+.g-win { fill: rgba(0, 200, 110, 0.28); stroke: var(--g-up); }
+.g-loss { fill: rgba(255, 60, 90, 0.25); stroke: var(--g-dn); }
+.g-gold { fill: rgba(243, 190, 98, 0.85); stroke: var(--kz-gold); }
+/* nhãn tín hiệu: nền trong suốt ~88% để vẫn thấy nến phía sau */
+.g-lbl { --lc: #12806B; fill: var(--lc); fill-opacity: 0.12; stroke: var(--lc); stroke-width: 1.3; stroke-opacity: 0.9; }
+.g-lbl.g-arrow { fill-opacity: 0.55; stroke: none; }
+.g-lbl.g-buy { --lc: var(--g-tup); }
+.g-lbl.g-sell { --lc: var(--g-tdn); }
+.g-lbl.g-smc { --lc: var(--g-tup); }
+.g-lbl.g-gray { --lc: #9AA0AE; }
+.g-lbl.g-gold { --lc: var(--kz-gold); }
+.g-lbl-t { font: 800 10.5px/1 var(--f-mono); fill: var(--kz-strong); paint-order: stroke; stroke: var(--g-panel); stroke-width: 3px; stroke-linejoin: round; }
+.g-t-buy { fill: var(--kz-strong); }
+.g-t-sell { fill: var(--kz-strong); }
+.g-t-smc { fill: var(--kz-strong); }
+.g-t-gold { fill: var(--kz-gold); }
+.g-lbl.g-buy, .g-lbl.g-sell, .g-lbl.g-smc { fill-opacity: 0.12; }
+.g-note { fill: var(--kz-gold); }
+.g-note-t { font: 800 10.5px/1 var(--f-mono); fill: #0B0E14; }
+
+/* ---------- chú giải số ---------- */
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 16px; margin-top: 12px; padding: 0; list-style: none; }
+.legend li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--kz-text2); }
+.legend li > i { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--kz-gold); color: #0B0E14; font: 800 11.5px/22px var(--f-mono); text-align: center; font-style: normal; }
+.legend li > s { flex: 0 0 auto; min-width: 34px; text-decoration: none; font: 700 11.5px/22px var(--f-mono); text-align: center; border-radius: 6px; padding: 0 6px; background: rgba(127, 140, 170, 0.16); color: var(--kz-strong); }
+
+/* ---------- thẻ tín hiệu ---------- */
+.sig { border: 1px solid var(--kz-line); background: var(--kz-surface); border-radius: 18px; padding: 18px; margin-top: 18px; }
+.sig-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sig-head h3 { margin: 0; font-size: 18px; }
+.sig-head .sig-lbl { --lc: var(--g-tup); font: 700 12px/1 var(--f-mono); padding: 6px 9px; border-radius: 7px; color: var(--kz-strong); background: color-mix(in srgb, var(--lc) 14%, transparent); border: 1.3px solid var(--lc); }
+.sig-head .sig-lbl.sell { --lc: var(--g-tdn); }
+.sig-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 4px; }
+.sig dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin: 14px 0 0; }
+@media (max-width: 760px) { .sig dl { grid-template-columns: 1fr; } }
+.sig dt { font: 700 11px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--kz-gold); }
+.sig dd { margin: 4px 0 0; font-size: 14px; color: var(--kz-text2); }
+.sig .alert-name { font-family: var(--f-mono); font-size: 12.5px; color: var(--kz-cyan); }
+
+/* ---------- dòng thời gian quản lý lệnh ---------- */
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+.flow > div { background: var(--kz-surface); border: 1px solid var(--kz-line); border-top: 3px solid var(--kz-cyan); border-radius: 12px; padding: 12px; font-size: 13px; color: var(--kz-text2); }
+.flow > div b { display: block; color: var(--kz-strong); margin-bottom: 4px; font-size: 13.5px; }
+.flow > div.x { border-top-color: var(--kz-rose); }
+.flow > div.w { border-top-color: var(--kz-emerald); }
+.flow > div.g { border-top-color: var(--kz-gold); }
+
+/* ---------- video ---------- */
+.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--kz-line); background: var(--g-panel) center / cover no-repeat; cursor: pointer; display: flex; align-items: flex-end; }
+.vid::before { content: '▶'; position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #fff; background: rgba(255, 0, 0, 0.86); }
+.vid span { position: relative; width: 100%; padding: 10px 12px; font-size: 13px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); }
+.vid.soon { cursor: default; }
+.vid.soon::before { content: 'SẮP RA MẮT'; width: auto; height: auto; padding: 6px 10px; border-radius: 8px; font: 700 11px/1 var(--f-mono); letter-spacing: 0.08em; background: rgba(120, 123, 134, 0.55); }
+.vid.soon span { color: var(--kz-text); background: none; }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid.playing::before { display: none; }
+
+
+/* điện thoại: hình minh họa giữ cỡ đọc được, vuốt ngang để xem */
+@media (max-width: 640px) {
+  .gfig-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .gfig svg { min-width: 620px; }
+  .gfig figcaption::before { content: '↔ Vuốt ngang để xem hết hình · '; color: var(--kz-gold); }
+  .sig { padding: 14px; }
+}
+
+.toc a.on { color: var(--bb-up); font-weight: 700; }

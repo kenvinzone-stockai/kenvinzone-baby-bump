@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/guide.css">
 </head>
 <body>
 <header class="kz-hd">
@@ -35,7 +36,7 @@
 <main>
 <section class="hero" style="padding-block:56px 40px">
   <div class="wrap">
-    <span class="pill"><i></i>Cẩm nang sử dụng · V1.6</span>
+    <span class="pill"><i></i>Cẩm nang sử dụng · V1.6 · có hình minh họa</span>
     <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Hướng dẫn KZ BABYBUMP1234 CLOUD</h1>
     <p class="lead">Từ lúc thêm chỉ báo lên chart đến quy trình vào lệnh, nhồi lệnh và thoát lệnh mỗi ngày. Đọc một lần là đủ để bắt đầu; phần Settings dùng để tra cứu khi cần.</p>
   </div>
@@ -48,12 +49,14 @@
       <a href="#cai-dat">1. Cài đặt nhanh</a>
       <a href="#doc-bieu-do">2. Đọc biểu đồ</a>
       <a href="#nhan">3. Nhãn &amp; ký hiệu</a>
+      <a href="#minh-hoa-stop">3b. Hai đường Stop (minh họa)</a>
       <a href="#dashboard">4. Dashboard</a>
       <a href="#settings">5. Settings</a>
       <a href="#quy-trinh">6. Quy trình Scalper</a>
       <a href="#rui-ro">7. Rủi ro Prop Firm</a>
       <a href="#alert">8. Alert &amp; JSON</a>
-      <a href="#su-co">9. Khắc phục sự cố</a>
+      <a href="#video">9. Video hướng dẫn</a>
+      <a href="#su-co">10. Khắc phục sự cố</a>
     </nav>
 
     <div class="doc">
@@ -78,6 +81,13 @@
 
       <section id="doc-bieu-do">
         <h2>2. Đọc biểu đồ</h2>
+        <figure class="gfig" data-fig="anatomy" data-caption="Hình 2.1 — Các thành phần chính trên chart (minh họa nguyên lý, không phải ảnh chụp chart thật)."></figure>
+        <ul class="legend">
+          <li><i>1</i><span><b>T-SL</b> — đường trailing chính (nét liền). Xu hướng và Stop Loss ban đầu.</span></li>
+          <li><i>2</i><span><b>Guard line T-SL2</b> — đường chấm vàng, bám sát giá. Nến đóng cắt ngược = thoát sớm.</span></li>
+          <li><i>3</i><span><b>Mây Kumo</b> giữa 2 đường. Xanh = tăng, đỏ = giảm.</span></li>
+          <li><i>4</i><span><b>Vùng bão ⛈</b> — mây xám, nến mờ. Mọi tín hiệu bị khóa (⛔).</span></li>
+        </ul>
         <h3>Hai đường Trailing</h3>
         <p><b>T-SL (đường liền)</b> là đường xu hướng chính và là Stop Loss ban đầu của mọi lệnh. Nằm dưới giá và đi lên là xu hướng tăng; nằm trên giá và đi xuống là xu hướng giảm. Chấm tròn đánh dấu chỗ xu hướng đảo chiều. Nhãn bên phải biểu đồ hiển thị giá T-SL hiện tại và khoảng cách tính theo %.</p>
         <p><b>Guard line T-SL2 (đường chấm)</b> bám giá sát hơn. Nó vừa là điều kiện vào lệnh (giá phải vượt cả hai đường), vừa là điểm thoát sớm khi nến đóng cắt ngược.</p>
@@ -99,6 +109,8 @@
             <tr><td>⛈ Vùng bão</td><td>Mây xám, nến mờ; giá trong mây hoặc hai đường ngược chiều</td><td>Đứng ngoài, không mở lệnh mới</td></tr>
           </tbody></table></div>
         <p>Độ dày của mây là khoảng đệm giữa Guard line và Stop Loss chính. Mây mỏng nghĩa là thoát sớm và Stop Loss nằm gần nhau.</p>
+        <figure class="gfig" data-fig="storm" data-caption="Hình 2.2 — Giá chui vào mây (⛈ vào vùng bão): các Setup trong mây chỉ hiện ⛔. Khi giá thoát mây (☀) và 2 đường cùng chiều, tín hiệu BUY xuất hiện."></figure>
+        <figure class="gfig" data-fig="blocked" data-caption="Hình 2.3 — Sideway kéo dài: tín hiệu bị chặn ⛔ liên tục. Rê chuột vào ⛔ trên TradingView để xem Setup nào và lý do."></figure>
       </section>
 
       <section id="nhan">
@@ -116,6 +128,25 @@
             <tr><td>Nền dọc mờ</td><td>Nến có tín hiệu.</td></tr>
           </tbody></table></div>
         <p>Rê chuột vào nhãn tín hiệu để xem tooltip đầy đủ: Setup tham gia, Score chia theo nhóm, đồng thuận khung lớn, phiên, Entry, SL, TP1 (60%) và TP2.</p>
+        <h3>Loại 2 và Loại 1 trên cùng một đoạn giá</h3>
+        <div class="duo">
+          <div><figure class="gfig" data-fig="type2" data-caption="Loại 2 · Đồng thuận - Nhồi lệnh (mặc định): sau mỗi nhịp hồi vào mây, khi trend và các Setup đồng thuận trở lại thì báo thêm lệnh (B1 → B2·3 → BUY)."></figure></div>
+          <div><figure class="gfig" data-fig="type1" data-caption="Loại 1 · Single signal: chỉ báo đúng lúc Setup kích hoạt trong xu hướng — ít lệnh, chọn lọc hơn."></figure></div>
+        </div>
+        <h3>Chiều SELL</h3>
+        <figure class="gfig" data-fig="sell" data-caption="Trend giảm: mây đỏ, nhãn nằm trên nến, Score in phía trên chữ S1 / SELL."></figure>
+      </section>
+
+      <section id="minh-hoa-stop">
+        <span class="eyebrow">3b · Hai đường Stop</span>
+        <h2>Hai đường Stop trên cùng một lệnh</h2>
+        <p>Cùng một tín hiệu BUY, cùng chốt 60% tại TP1. Khác nhau ở cách xử lý 40% còn lại khi giá hồi:</p>
+        <div class="duo">
+          <div><h4>Bật "Thoát khi nến đóng cắt ngược T-SL2" (mặc định)</h4><figure class="gfig" data-fig="stopGuard" data-caption="Nhịp hồi đóng cắt Guard line → ✕ đóng phần còn lại sớm, giữ lãi chắc."></figure></div>
+          <div><h4>Tắt — gồng theo T-SL gốc</h4><figure class="gfig" data-fig="stopTrail" data-caption="Bỏ qua nhịp hồi, 40% còn lại chạy theo T-SL và ăn trọn con sóng."></figure></div>
+        </div>
+        <h3>Khi vào sai hướng</h3>
+        <figure class="gfig" data-fig="cutEarly" data-caption="Giá quay đầu ngay sau khi vào: nến đóng cắt Guard line → ✕ thoát với lỗ nhỏ, thay vì chờ chạm SL ở T-SL (−1R)."></figure>
       </section>
 
       <section id="dashboard">
@@ -192,6 +223,7 @@
           <li><b>Thoát</b> theo cách bạn đã chọn: cắt sớm khi nến đóng cắt ngược T-SL2 (Scalper, quỹ), hoặc gồng theo T-SL gốc khi muốn đi trọn xu hướng. Lệnh cũng thoát khi xu hướng chính đảo chiều hoặc chạm TP2.</li>
           <li><b>Cuối ngày:</b> ghi lại số lệnh, R và vi phạm quy tắc (nếu có).</li>
         </ol>
+        <figure class="gfig" data-fig="exitBB" data-caption="Exit policy BabyBump: chạm TP1 chốt 60%, SL dời về hòa vốn, phần còn lại trailing cho tới khi nến đóng cắt Guard line (✕) hoặc T-SL đảo chiều."></figure>
       </section>
 
       <section id="rui-ro">
@@ -222,8 +254,21 @@
         <p>Các sự kiện khác: <span class="mono">UPDATE_STOP</span> (SL dời theo Trailing) và <span class="mono">CLOSE_POSITION</span> (kèm lý do và R). <span class="mono">signal_id</span> là duy nhất để cầu nối webhook chống vào trùng lệnh.</p>
       </section>
 
+      <section id="video">
+        <h2>9. Video hướng dẫn</h2>
+        <p>Mỗi video đi kèm một phần của cẩm nang này. Bấm vào để xem ngay trên trang.</p>
+        <div class="vids">
+          <div class="vid" data-yt="" data-title="Cài đặt và Market Preset"><span>01 · Cài đặt &amp; Market Preset</span></div>
+          <div class="vid" data-yt="" data-title="Đọc mây Kumo và vùng bão"><span>02 · Đọc mây Kumo &amp; vùng bão ⛈</span></div>
+          <div class="vid" data-yt="" data-title="Nhãn tín hiệu, Loại 1 và Loại 2"><span>03 · Nhãn tín hiệu · Loại 1 &amp; Loại 2</span></div>
+          <div class="vid" data-yt="" data-title="Hai đường Stop T-SL2 và T-SL"><span>04 · Hai đường Stop: T-SL2 &amp; T-SL</span></div>
+          <div class="vid" data-yt="" data-title="Nhồi lệnh và quản lý rủi ro Prop Firm"><span>05 · Nhồi lệnh &amp; rủi ro Prop Firm</span></div>
+          <div class="vid" data-yt="" data-title="Alert và JSON webhook"><span>06 · Alert &amp; JSON webhook</span></div>
+        </div>
+      </section>
+
       <section id="su-co">
-        <h2>9. Khắc phục sự cố</h2>
+        <h2>10. Khắc phục sự cố</h2>
         <div class="tbl"><table><tbody>
           <tr><td>Không thấy chỉ báo</td><td>Kiểm tra email kích hoạt, tải lại TradingView, tìm trong tab Invite-only scripts. Username phải đúng với username đã đăng ký.</td></tr>
           <tr><td>Rất ít tín hiệu</td><td>Thị trường đang sideway (vùng bão), hoặc đang dùng Loại 1, hoặc Score mode đang Lọc.</td></tr>
@@ -248,5 +293,6 @@
   </div>
 </footer>
 <script src="assets/app.js"></script>
+<script src="assets/guide.js"></script>
 </body>
 </html>
