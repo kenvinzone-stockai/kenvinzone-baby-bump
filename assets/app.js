@@ -350,7 +350,7 @@ if(modal){
     if(KZ_FORM_ENDPOINT&&Date.now()-opened>2500){
       const old=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi…';
       try{const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),15000);
-        const res=await fetch(KZ_FORM_ENDPOINT,{method:'POST',signal:ctrl.signal,body:JSON.stringify({product:'BABYBUMP1234',plan,tv,email,contact,lang:'vi',page:location.href,website:$('fWeb').value})});
+        const res=await fetch(KZ_FORM_ENDPOINT,{method:'POST',signal:ctrl.signal,body:JSON.stringify({product:'BABYBUMP',plan,tv,email,contact,lang:'vi',page:location.href,website:$('fWeb').value})});
         clearTimeout(tm);const out=await res.json();
         if(out.ok)sent=true;
         else if(out.error==='tv'){err('TradingView username không hợp lệ.');btn.disabled=false;btn.textContent=old;return;}
