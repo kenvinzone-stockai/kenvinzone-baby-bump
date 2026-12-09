@@ -28,6 +28,6 @@ Website tĩnh (HTML/CSS/JS thuần, không cần build) cho dòng sản phẩm B
 ## Giá (USD, tỷ giá tham khảo 26.000)
 Trial 3 ngày · 1 tháng $79 · 3 tháng $201 · 6 tháng $374 · 1 năm $654 · 3 năm $1.422
 
-## Giá PRO (đề xuất, USD)
-Trial 3 ngày · 1 tháng $129 · 3 tháng $339 · 6 tháng $599 · 1 năm $990 · nâng cấp từ Classic: tư vấn qua Telegram.
+## Giá PRO (USD)
+Trial 3 ngày · 1 tháng $99 · 3 tháng $252 · 6 tháng $469 · 1 năm $819 · 3 năm $1.782 (cùng tỷ lệ giảm với Standard) · nâng cấp từ Standard: tư vấn qua Telegram.
 Form PRO gửi cùng endpoint với `product: "BABYBUMP"`, tên gói bắt đầu bằng "PRO" để phân biệt; tiêu đề tin nhắn lấy từ `data-product` của `#regModal`.

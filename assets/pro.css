@@ -91,7 +91,7 @@ html[data-theme="light"] .pro-g{background-image:linear-gradient(90deg,#A86A06,#
 .pro .dock a:hover{background:var(--pro-soft);border-color:var(--pro-line)}
 .pro .verdict.ok{background:var(--pro-soft);color:var(--pro);border-color:var(--pro-line)}
 
-/* ---------- PRO teaser on Classic homepage ---------- */
+/* ---------- PRO teaser on Standard homepage ---------- */
 .kz-nav a.pro-link{color:#F3BE62;font-weight:700}
 html[data-theme="light"] .kz-nav a.pro-link{color:#A86A06}
 .pro-teaser{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px;border-radius:22px;border:1px solid rgba(243,190,98,.42);

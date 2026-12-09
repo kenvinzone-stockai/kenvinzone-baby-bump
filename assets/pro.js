@@ -3,7 +3,7 @@
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ---------- Funnel: tín hiệu Classic rơi qua 3 lớp lọc PRO ---------- */
+/* ---------- Funnel: tín hiệu Standard rơi qua 3 lớp lọc PRO ---------- */
 const host=document.getElementById('funnel');
 if(host){
   const W=520,H=430,NS='http://www.w3.org/2000/svg';
@@ -24,7 +24,7 @@ if(host){
   const xAt=(y,side)=>{const t=(y-52)/320;return side<0?top[0]+(bot[0]-top[0])*t:top[1]+(bot[1]-top[1])*t;};
   // header + footer labels
   const txt=(x,y,s,c,a,sz,w)=>{const e=mk('text',{x,y,fill:c,'font-size':sz||11,'font-family':'JetBrains Mono,monospace','text-anchor':a||'middle','font-weight':w||600});e.textContent=s;return e;};
-  txt(W/2,36,'TÍN HIỆU BABYBUMP CLASSIC','#9FB0C8','middle',11.5,700);
+  txt(W/2,36,'TÍN HIỆU BABYBUMP STANDARD','#9FB0C8','middle',11.5,700);
   txt(W/2,404,'TÍN HIỆU PRO','#F3BE62','middle',12.5,800);
   // filter layers
   const gates=layers.map(L=>{
