@@ -16,6 +16,7 @@ window.KZ_I18N_EN={
 "h20": "<span>①</span>4-Setup scaling",
 "h21": "<span>🛡</span>2 Stop lines",
 "h23": "Start 3-day free trial <svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewbox=\"0 0 24 24\"><path d=\"M5 12h14M12 5l7 7-7 7\"></path></svg>",
+"h_tv": "View on TradingView ↗",
 "h24": "<svg aria-hidden=\"true\" fill=\"currentColor\" style=\"color:var(--kz-gold)\" viewbox=\"0 0 24 24\"><path d=\"M8 5v14l11-7z\"></path></svg>Replay candle by candle",
 "h25": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewbox=\"0 0 20 20\"><path clip-rule=\"evenodd\" d=\"M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z\" fill-rule=\"evenodd\"></path></svg>Confirmed on candle close",
 "h26": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewbox=\"0 0 20 20\"><path clip-rule=\"evenodd\" d=\"M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z\" fill-rule=\"evenodd\"></path></svg>SL known for every trade",
