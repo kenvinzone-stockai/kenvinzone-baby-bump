@@ -31,3 +31,9 @@ Trial 3 ngày · 1 tháng $79 · 3 tháng $201 · 6 tháng $374 · 1 năm $654 �
 ## Giá PRO (USD)
 Trial 3 ngày · 1 tháng $99 · 3 tháng $252 · 6 tháng $469 · 1 năm $819 · 3 năm $1.782 (cùng tỷ lệ giảm với Standard) · nâng cấp từ Standard: tư vấn qua Telegram.
 Form PRO gửi cùng endpoint với `product: "BABYBUMP"`, tên gói bắt đầu bằng "PRO" để phân biệt; tiêu đề tin nhắn lấy từ `data-product` của `#regModal`.
+
+## Song ngữ VI / EN (giống AURORA)
+- Nút VI / EN trên header. Ngôn ngữ chọn theo: `?lang=` > cookie `kz-lang` chung *.kenvinzone.com > localStorage > múi giờ VN / trình duyệt.
+- Tiếng Việt nằm sẵn trong HTML (thuộc tính `data-i18n`). Tiếng Anh ở `assets/i18n/en-home.js`, `en-pro.js`, `en-guide.js` (sửa câu chữ tại đây, key = `data-i18n`).
+- `assets/i18n/lang.js` là bộ đổi ngôn ngữ; chữ do JS sinh ra (biểu đồ tua nến, công cụ rủi ro, form, phễu PRO, hình trong hướng dẫn) dùng hàm `TL(vi,en)` / `L(vi,en)` và vẽ lại khi có sự kiện `kz:lang`.
+- Khi thêm đoạn chữ mới vào HTML: gắn `data-i18n="key"` và thêm `key` vào file en-*.js tương ứng.

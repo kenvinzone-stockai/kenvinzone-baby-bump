@@ -13,7 +13,6 @@
     let s = seed >>> 0 || 7;
     return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return (s % 100000) / 100000; };
   }
-  // segs: [[số nến, giá đích, độ nhiễu]]
   function build(start, segs, seed, mods) {
     const r = rng(seed); let p = start; const c = [];
     segs.forEach(([n, tgt, vol]) => {
@@ -33,8 +32,7 @@
     });
     return c;
   }
-  // trailing kiểu SuperTrend (đủ giống Super Pivot để minh họa)
-  function trail(c, len, mult) {
+  function tl(c, len, mult) {
     const line = [], dir = []; let atr = 0, up = 0, dn = 0, d = 1;
     c.forEach((b, i) => {
       const tr = i ? Math.max(b.h - b.l, Math.abs(b.h - c[i - 1].c), Math.abs(b.l - c[i - 1].c)) : b.h - b.l;
@@ -48,12 +46,12 @@
     });
     return { line, dir };
   }
-  function ema(c, len) { const k = 2 / (len + 1); let e = c[0].c; return c.map((b) => (e = b.c * k + e * (1 - k))); }
+  function em(c, len) { const k = 2 / (len + 1); let e = c[0].c; return c.map((b) => (e = b.c * k + e * (1 - k))); }
 
   function analyse(sc) {
     const c = sc.candles;
-    const t1 = trail(c, sc.t1 ? sc.t1[0] : 14, sc.t1 ? sc.t1[1] : 4.6);
-    const t2 = trail(c, sc.t2 ? sc.t2[0] : 6, sc.t2 ? sc.t2[1] : 1.8);
+    const t1 = tl(c, sc.t1 ? sc.t1[0] : 14, sc.t1 ? sc.t1[1] : 4.6);
+    const t2 = tl(c, sc.t2 ? sc.t2[0] : 6, sc.t2 ? sc.t2[1] : 1.8);
     const storm = c.map((b, i) => {
       if (i < 8) return false;
       const top = Math.max(t1.line[i], t2.line[i]), bot = Math.min(t1.line[i], t2.line[i]);
@@ -74,11 +72,12 @@
   function txt(parent, x, y, s, attrs) { const t = el('text', Object.assign({ x, y }, attrs), parent); t.textContent = s; return t; }
   const C = { up: 'var(--g-up)', dn: 'var(--g-dn)', tup: 'var(--g-tup)', tdn: 'var(--g-tdn)', t2up: 'var(--g-t2up, var(--g-tup))', t2dn: 'var(--g-t2dn, var(--g-tdn))', storm: 'var(--g-storm)', gold: 'var(--kz-gold)', cyan: 'var(--kz-cyan)', violet: 'var(--kz-violet)', ink: 'var(--g-ink)', mut: 'var(--kz-muted)' };
 
+  const L = (vi, en) => (document.documentElement.lang === 'en' ? en : vi);
   function render(fig, sc) {
+    fig.querySelectorAll('svg,figcaption').forEach((x) => x.remove());
     const d = analyse(sc);
     const c = d.c, n = c.length;
     const marks = typeof sc.marks === 'function' ? sc.marks(d) : sc.marks || [];
-    // phạm vi giá
     let lo = Infinity, hi = -Infinity;
     const take = (v) => { if (v !== undefined && v !== null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
     c.forEach((b) => { take(b.h); take(b.l); });
@@ -94,8 +93,6 @@
     for (let g = 1; g < 6; g++) el('line', { x1: PADL, x2: W - PADR + 40, y1: PADT + g * (H - PADT - PADB) / 6, y2: PADT + g * (H - PADT - PADB) / 6, class: 'g-grid' }, svg);
 
     const lay = { bg: el('g', {}, svg), cloud: el('g', {}, svg), zone: el('g', {}, svg), plan: el('g', {}, svg), lines: el('g', {}, svg), candles: el('g', {}, svg), marks: el('g', {}, svg) };
-
-    // nền vùng bão + nền Entry
     if (sc.storm !== false) {
       let s0 = -1;
       for (let i = 0; i <= n; i++) {
@@ -109,8 +106,6 @@
       }
     }
     marks.filter((m) => m.t === 'bg').forEach((m) => el('rect', { x: X(m.i) - cw * 0.7, y: PADT - 8, width: cw * 1.4, height: H - PADT - PADB + 16, fill: m.dir > 0 ? C.up : C.dn, opacity: 0.13 }, lay.bg));
-
-    // mây Kumo giữa T-SL1 và T-SL2
     if (sc.lines !== false && sc.cloud !== false) {
       for (let i = 7; i < n; i++) {
         const a1 = d.t1.line[i - 1], b1 = d.t1.line[i], a2 = d.t2.line[i - 1], b2 = d.t2.line[i];
@@ -119,7 +114,6 @@
         el('polygon', { points: `${X(i - 1)},${Y(a1)} ${X(i)},${Y(b1)} ${X(i)},${Y(b2)} ${X(i - 1)},${Y(a2)}`, fill: col, opacity: d.storm[i] ? 0.3 : 0.17 }, lay.cloud);
       }
     }
-    // đường trailing
     if (sc.lines !== false) {
       const seg = (arr, dir, cls, from) => {
         let path = '';
@@ -147,14 +141,12 @@
       draw(d.t1, 't1');
       seg;
     }
-    // EMA (cho SUNNY)
     if (sc.ema) {
-      const e = ema(c, sc.ema[0]);
+      const e = em(c, sc.ema[0]);
       el('path', { d: e.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(''), class: 'g-ema' }, lay.lines);
       txt(lay.lines, X(9), Y(e[9]) + 16, sc.ema[1], { class: 'g-small', fill: C.gold, 'text-anchor': 'middle' });
     }
-    // nến
-    const entryBars = new Set(); // BabyBump: nến tín hiệu giữ màu gốc, chỉ tô nền dọc
+    const entryBars = new Set();
     c.forEach((b, i) => {
       const up = b.c >= b.o, x = X(i), ent = entryBars.has(i), dim = !ent && sc.dim !== false && d.storm[i] && sc.storm !== false;
       const col = ent ? 'var(--g-entry)' : up ? C.up : C.dn;
@@ -163,15 +155,11 @@
       const y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
       el('rect', { x: x - cw * 0.32, y: y1, width: cw * 0.64, height: Math.max(1.2, y2 - y1), fill: col, rx: 1 }, gg);
     });
-
-    // nhãn giá trailing
     if (sc.lines !== false && sc.tags !== false) {
       const i = n - 1;
       priceTag(lay.marks, W - PADR + 6, Y(d.t1.line[i]), sc.t1Name || 'T-SL', d.t1.dir[i] > 0 ? C.tup : C.tdn);
       if (sc.t2Show !== false) priceTag(lay.marks, W - PADR + 6, Y(d.t2.line[i]), 'T-SL2', d.t2.dir[i] > 0 ? C.t2up : C.t2dn, true);
     }
-
-    // các đánh dấu
     const notes = [];
     marks.forEach((m) => {
       if (m.i !== undefined && (m.i < 0 || m.i >= n)) return;
@@ -255,17 +243,13 @@
   }
 
   /* ---------- kịch bản minh họa ---------- */  const S = {};
-  // nến đầu tiên từ `from` mà trời quang theo hướng dir (2 đường cùng chiều, giá ngoài mây)
   const clear = (d, from, dir) => { for (let i = Math.max(from, 8); i < d.c.length; i++) if (!d.storm[i] && d.t1.dir[i] === dir && d.t2.dir[i] === dir) return i; return -1; };
   const lastFlip = (arr, dir, from) => { for (let i = from || 0; i < arr.length; i++) if (arr[i] === dir && arr[i - 1] !== dir && i > 4) return i; return -1; };
   const nextFlip2 = (d, from, dir) => d.flips2.find((i) => i > from && d.t2.dir[i] === dir) || -1;
   const planAt = (d, e, len, dir) => { const b = d.c[e], sl = d.t1.line[e], r = (b.c - sl) * dir; return { t: 'plan', i: e, end: e + len, entry: b.c, sl, tp1: b.c + dir * r, tp2: b.c + 2 * dir * r }; };
-  // nhãn BabyBump: BUY → Setup trên, Score dưới · SELL → Score trên, Setup dưới
   const lb = (i, setup, score, dir) => ({ t: 'label', i, side: dir > 0 ? 'up' : 'dn', kind: dir > 0 ? 'buy' : 'sell', text: dir > 0 ? [setup, String(score)] : [String(score), setup] });
 
   const DATA_TREND = () => build(100, [[12, 96, 0.9], [14, 104, 1.0], [5, 101.6, 0.8], [10, 108, 0.9], [5, 105.6, 0.8], [12, 112, 0.9]], 101);
-
-  // 1) Giải phẫu biểu đồ
   S.anatomy = {
     candles: build(100, [[16, 92, 1.2], [14, 94, 1.3], [26, 112, 1.1], [10, 109, 1.0], [14, 118, 1.0]], 11),
     marks: (d) => {
@@ -285,21 +269,17 @@
       ].filter(Boolean);
     },
   };
-
-  // 2) Vào vùng bão ⛈ · thoát vùng bão ☀
   S.storm = {
     candles: build(100, [[18, 112, 1.0], [26, 110, 1.5], [18, 123, 1.0]], 21),
     marks: (d) => {
       let sIn = -1, sOut = -1;
       for (let i = 12; i < d.c.length; i++) { if (sIn < 0 && d.storm[i] && !d.storm[i - 1]) sIn = i; if (sIn > 0 && !d.storm[i] && d.storm[i - 1]) { sOut = i; break; } }
       const out = [];
-      if (sIn > 0) out.push({ t: 'label', i: sIn, side: 'dn', text: ['⛈ VÀO BÃO'], kind: 'gray' }, { t: 'block', i: sIn + 5, side: 'up' }, { t: 'block', i: sIn + 12, side: 'dn' });
-      if (sOut > 0) { out.push({ t: 'tag', i: sOut, y: d.c[sOut].h + 2.6, text: '☀ THOÁT BÃO', kind: 'gold' }); const e = clear(d, sOut, 1); if (e > 0) out.push(lb(e, 'BUY', 77, 1), { t: 'bg', i: e, dir: 1 }); }
+      if (sIn > 0) out.push({ t: 'label', i: sIn, side: 'dn', text: [L('⛈ VÀO BÃO', '⛈ STORM IN')], kind: 'gray' }, { t: 'block', i: sIn + 5, side: 'up' }, { t: 'block', i: sIn + 12, side: 'dn' });
+      if (sOut > 0) { out.push({ t: 'tag', i: sOut, y: d.c[sOut].h + 2.6, text: L('☀ THOÁT BÃO', '☀ STORM OUT'), kind: 'gold' }); const e = clear(d, sOut, 1); if (e > 0) out.push(lb(e, 'BUY', 77, 1), { t: 'bg', i: e, dir: 1 }); }
       return out;
     },
   };
-
-  // 3) Tín hiệu bị chặn ⛔
   S.blocked = {
     t1: [14, 6.5],
     candles: build(100, [[16, 110, 0.9], [22, 108, 1.4], [10, 116, 0.9]], 131),
@@ -310,8 +290,6 @@
       return out;
     },
   };
-
-  // 4) Loại 2 · Đồng thuận - Nhồi lệnh
   S.type2 = {
     candles: DATA_TREND(),
     marks: (d) => {
@@ -328,16 +306,13 @@
       ].filter(Boolean);
     },
   };
-  // 5) Loại 1 · Single signal (cùng dữ liệu, ít tín hiệu hơn)
   S.type1 = {
     candles: DATA_TREND(),
     marks: (d) => {
       const a = clear(d, lastFlip(d.t1.dir, 1, 8) + 1, 1);
-      return [lb(a, 'B1·2', 70, 1), { t: 'bg', i: a, dir: 1 }, { t: 'text', i: 40, y: Math.max(...d.c.map((x) => x.h)) + 1.6, text: 'các nhịp hồi sau: không báo lại', color: 'var(--kz-muted)' }];
+      return [lb(a, 'B1·2', 70, 1), { t: 'bg', i: a, dir: 1 }, { t: 'text', i: 40, y: Math.max(...d.c.map((x) => x.h)) + 1.6, text: L('các nhịp hồi sau: không báo lại', 'later pullbacks: no repeat signal'), color: 'var(--kz-muted)' }];
     },
   };
-
-  // 6) Chiều SELL
   S.sell = {
     candles: build(110, [[12, 114, 0.9], [14, 106, 1.0], [5, 108.4, 0.8], [10, 102, 0.9], [5, 104.4, 0.8], [12, 98, 0.9]], 141),
     marks: (d) => {
@@ -351,8 +326,6 @@
       return out;
     },
   };
-
-  // 7) Hai đường Stop · cùng một lệnh
   const DATA_2STOP = () => build(100, [[10, 97, 0.8], [10, 103, 0.8], [5, 106.6, 0.6], [5, 103.2, 0.6], [16, 114, 0.8]], 151);
   const twoStop = (mode) => ({
     t1: [14, 6.5],
@@ -362,23 +335,21 @@
       let t1 = -1; for (let i = e + 1; i < d.c.length; i++) if (d.c[i].h >= p.tp1) { t1 = i; break; }
       const x = nextFlip2(d, Math.max(t1, e) + 1, -1);
       const out = [{ t: 'bg', i: e, dir: 1 }, lb(e, 'BUY', 76, 1), p];
-      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + (p.tp1 - p.entry) * 0.45, text: 'TP1 · chốt 60%', kind: 'win' });
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + (p.tp1 - p.entry) * 0.45, text: L('TP1 · chốt 60%', 'TP1 · take 60%'), kind: 'win' });
       if (mode === 'guard' && x > 0) {
         const R = 0.6 + 0.4 * (d.c[x].c - p.entry) / (p.entry - p.sl);
         out.push({ t: 'x', i: x, y: d.c[x].c, kind: 'win' }, { t: 'text', i: x, y: d.c[x].l - (p.entry - p.sl) * 0.45, text: '✕ T-SL2 · +' + R.toFixed(2) + 'R', color: 'var(--g-up)' });
       }
       if (mode === 'trail') {
         const n = d.c.length - 2;
-        out.push({ t: 'ring', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].c, r: 11 }, { t: 'text', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].l - (p.entry - p.sl) * 0.45, text: 'nhịp hồi: vẫn giữ', color: 'var(--kz-gold)' });
-        out.push({ t: 'tag', i: n - 3, y: d.c[n].h + (p.entry - p.sl) * 0.5, text: '40% còn lại theo T-SL', kind: 'win' });
+        out.push({ t: 'ring', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].c, r: 11 }, { t: 'text', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].l - (p.entry - p.sl) * 0.45, text: L('nhịp hồi: vẫn giữ', 'pullback: still holding'), color: 'var(--kz-gold)' });
+        out.push({ t: 'tag', i: n - 3, y: d.c[n].h + (p.entry - p.sl) * 0.5, text: L('40% còn lại theo T-SL', 'remaining 40% on T-SL'), kind: 'win' });
       }
       return out;
     },
   });
   S.stopGuard = twoStop('guard');
   S.stopTrail = twoStop('trail');
-
-  // 8) Lệnh sai hướng: T-SL2 cắt sớm
   S.cutEarly = {
     candles: build(100, [[14, 98, 0.8], [8, 103, 0.8], [3, 103.8, 0.6], [6, 100.6, 0.7], [8, 99.4, 0.9]], 121),
     marks: (d) => {
@@ -390,8 +361,6 @@
       return out;
     },
   };
-
-  // 9) Exit policy BabyBump: TP1 60% + hòa vốn + trailing T-SL
   S.exitBB = {
     t1: [14, 6.5],
     candles: build(100, [[12, 97, 0.8], [8, 101, 0.8], [7, 104.4, 0.7], [5, 103.6, 0.6], [12, 109.6, 0.8], [8, 105.6, 0.8]], 111),
@@ -400,7 +369,7 @@
       let t1 = -1; for (let i = e + 1; i < d.c.length; i++) if (d.c[i].h >= p.tp1) { t1 = i; break; }
       const x = nextFlip2(d, Math.max(t1, e) + 1, -1);
       const out = [{ t: 'bg', i: e, dir: 1 }, lb(e, 'BUY', 77, 1), p];
-      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.45, text: 'TP1 · chốt 60%', kind: 'win' }, { t: 'hline', i0: t1, i1: x > 0 ? x : t1 + 8, y: p.entry + r * 0.04, text: 'SL → hòa vốn', color: 'var(--kz-gold)' });
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.45, text: L('TP1 · chốt 60%', 'TP1 · take 60%'), kind: 'win' }, { t: 'hline', i0: t1, i1: x > 0 ? x : t1 + 8, y: p.entry + r * 0.04, text: L('SL → hòa vốn', 'SL → breakeven'), color: 'var(--kz-gold)' });
       if (x > 0) out.push({ t: 'x', i: x, y: d.c[x].c, kind: 'win' });
       return out;
     },
@@ -408,7 +377,8 @@
 
   /* ---------- vẽ khi cuộn tới ---------- */
   const figs = [...document.querySelectorAll('.gfig[data-fig]')];
-  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: f.dataset.caption }, sc)); f.dataset.done = '1'; } };
+  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: (document.documentElement.lang === 'en' && f.dataset.captionEn) || f.dataset.caption }, sc)); f.dataset.done = '1'; } };
+  document.addEventListener('kz:lang', () => figs.forEach((f) => { if (f.dataset.done) { delete f.dataset.done; draw(f); } }));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), { rootMargin: '400px' });
     figs.forEach((f) => io.observe(f));
@@ -438,6 +408,6 @@
   /* ---------- Copy JSON mẫu ---------- */
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const t = document.getElementById(b.dataset.copy);
-    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = '✓ Đã sao chép'; setTimeout(() => (b.textContent = o), 2000); });
+    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = L('✓ Đã sao chép', '✓ Copied'); setTimeout(() => (b.textContent = o), 2000); });
   }));
 })();
