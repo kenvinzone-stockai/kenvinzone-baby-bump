@@ -1,298 +1,285 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+
+<html data-theme="dark" lang="vi">
 <head>
-<script>(function(){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/),t=m?m[1]:null;try{t=t||localStorage.getItem("kz-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>(function(){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/),t=m?m[1]:null;try{t=t||localStorage.getItem("kz-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();</script><script>/* KZ language: ?lang= > cookie chung .kenvinzone.com > lựa chọn đã lưu > múi giờ VN / trình duyệt */(function(){var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}var c=(document.cookie.match(/(?:^|; )kz-lang=(en|vi)/)||[])[1],s=null;try{s=localStorage.getItem("kz-lang")}catch(e){}var l=(q==="en"||q==="vi")?q:(c||s);if(l!=="en"&&l!=="vi"){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"vi"]).map(function(x){return String(x).toLowerCase()});l=(/^Asia\/(Ho_Chi_Minh|Saigon)$/.test(tz)||ls.some(function(x){return x.indexOf("vi")===0}))?"vi":"en"}document.documentElement.lang=l;})();window.kzL=function(vi,en){return document.documentElement.lang==="en"?en:vi};</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Hướng dẫn KZ BABYBUMP1234 CLOUD</title>
-<meta name="description" content="Hướng dẫn sử dụng KZ BABYBUMP1234 CLOUD trên TradingView: cài đặt, đọc mây và vùng bão, nhãn tín hiệu, Dashboard, Settings, quy trình Scalper, quản lý rủi ro Prop Firm và JSON alert.">
-<meta name="theme-color" content="#070F1D">
-<link rel="canonical" href="https://babybump.kenvinzone.com/huong-dan.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23070F1D'/%3E%3Cpath d='M4 20C8 20 9 9 14 9s6 11 10 11' stroke='%2300E676' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/guide.css">
+<meta content="Hướng dẫn sử dụng KZ BABYBUMP1234 CLOUD trên TradingView: cài đặt, đọc mây và vùng bão, nhãn tín hiệu, Dashboard, Settings, quy trình Scalper, quản lý rủi ro Prop Firm và JSON alert." name="description"/>
+<meta content="#070F1D" name="theme-color"/>
+<link href="https://babybump.kenvinzone.com/huong-dan.html" rel="canonical"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23070F1D'/%3E%3Cpath d='M4 20C8 20 9 9 14 9s6 11 10 11' stroke='%2300E676' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/site.css" rel="stylesheet"/>
+<link href="assets/guide.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="kz-hd">
-  <div class="kz-hd-in">
-    <div class="kz-brand">
-      <a class="kz-logo" href="https://kenvinzone.com/" aria-label="KenvinZone, trang chủ hệ sinh thái"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#FF1744"/></svg><span>KenvinZone</span></a>
-      <a class="kz-prod" href="./">BABYBUMP <b>1234</b></a>
-    </div>
-    <nav class="kz-nav" id="kzNav" aria-label="Menu chính">
-      <a href="./">Trang chủ</a><a href="#cai-dat">Cài đặt</a><a href="#doc-bieu-do">Đọc biểu đồ</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#quy-trinh">Quy trình</a><a href="#alert">Alert</a><a class="x" href="https://aurora.kenvinzone.com/">AURORA ↗</a>
-    </nav>
-    <div class="kz-hd-r">
-      <button class="kz-theme" id="kzTheme" type="button" aria-label="Đổi giao diện sáng / tối" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <a class="btn btn-up btn-sm" href="./#bang-gia">Dùng thử 3 ngày</a>
-      <button class="kz-menu" id="kzMenu" type="button" aria-controls="kzNav" aria-expanded="false" aria-label="Mở menu">☰</button>
-    </div>
-  </div>
+<div class="kz-hd-in">
+<div class="kz-brand">
+<a aria-label="KenvinZone, trang chủ hệ sinh thái" class="kz-logo" data-i18n="g1" data-i18n-aria="KenvinZone, ecosystem home" href="https://kenvinzone.com/"><svg aria-hidden="true" viewbox="0 0 28 28"><rect fill="#101D35" height="28" rx="8" width="28"></rect><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><circle cx="24" cy="7" fill="#FF1744" r="2.4"></circle></svg><span>KenvinZone</span></a>
+<a class="kz-prod" data-i18n="g2" href="./">BABYBUMP <b>1234</b></a>
+</div>
+<nav aria-label="Menu chính" class="kz-nav" data-i18n-aria="Main menu" id="kzNav">
+<a data-i18n="g3" href="./">Trang chủ</a><a data-i18n="g4" href="#cai-dat">Cài đặt</a><a data-i18n="g5" href="#doc-bieu-do">Đọc biểu đồ</a><a data-i18n="g6" href="#dashboard">Dashboard</a><a data-i18n="g7" href="#settings">Settings</a><a data-i18n="g8" href="#quy-trinh">Quy trình</a><a data-i18n="g9" href="#alert">Alert</a><a class="x" data-i18n="g10" href="https://aurora.kenvinzone.com/">AURORA ↗</a>
+</nav>
+<div class="kz-hd-r"><div aria-label="Chọn ngôn ngữ" class="kz-lang" data-i18n-aria="Choose language" role="group"><button aria-pressed="true" data-lang="vi" lang="vi" type="button">VI</button><button aria-pressed="false" data-lang="en" lang="en" type="button">EN</button></div>
+<button aria-label="Đổi giao diện sáng / tối" aria-pressed="false" class="kz-theme" data-i18n-aria="Toggle light / dark theme" id="kzTheme" type="button"><svg aria-hidden="true" class="moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg aria-hidden="true" class="sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<a class="btn btn-up btn-sm" data-i18n="g11" href="./#bang-gia">Dùng thử 3 ngày</a>
+<button aria-controls="kzNav" aria-expanded="false" aria-label="Mở menu" class="kz-menu" data-i18n-aria="Open menu" id="kzMenu" type="button">☰</button>
+</div>
+</div>
 </header>
-
 <main>
 <section class="hero" style="padding-block:56px 40px">
-  <div class="wrap">
-    <span class="pill"><i></i>Cẩm nang sử dụng · V1.6 · có hình minh họa</span>
-    <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Hướng dẫn KZ BABYBUMP1234 CLOUD</h1>
-    <p class="lead">Từ lúc thêm chỉ báo lên chart đến quy trình vào lệnh, nhồi lệnh và thoát lệnh mỗi ngày. Đọc một lần là đủ để bắt đầu; phần Settings dùng để tra cứu khi cần.</p>
-  </div>
+<div class="wrap">
+<span class="pill" data-i18n="g12"><i></i>Cẩm nang sử dụng · V1.6 · có hình minh họa</span>
+<h1 data-i18n="g13" style="font-size:clamp(2rem,4.4vw,3rem)">Hướng dẫn KZ BABYBUMP1234 CLOUD</h1>
+<p class="lead" data-i18n="g14">Từ lúc thêm chỉ báo lên chart đến quy trình vào lệnh, nhồi lệnh và thoát lệnh mỗi ngày. Đọc một lần là đủ để bắt đầu; phần Settings dùng để tra cứu khi cần.</p>
+</div>
 </section>
-
 <section style="padding-top:24px">
-  <div class="wrap guide">
-    <nav class="toc" aria-label="Mục lục">
-      <b>MỤC LỤC</b>
-      <a href="#cai-dat">1. Cài đặt nhanh</a>
-      <a href="#doc-bieu-do">2. Đọc biểu đồ</a>
-      <a href="#nhan">3. Nhãn &amp; ký hiệu</a>
-      <a href="#minh-hoa-stop">3b. Hai đường Stop (minh họa)</a>
-      <a href="#dashboard">4. Dashboard</a>
-      <a href="#settings">5. Settings</a>
-      <a href="#quy-trinh">6. Quy trình Scalper</a>
-      <a href="#rui-ro">7. Rủi ro Prop Firm</a>
-      <a href="#alert">8. Alert &amp; JSON</a>
-      <a href="#video">9. Video hướng dẫn</a>
-      <a href="#su-co">10. Khắc phục sự cố</a>
-    </nav>
-
-    <div class="doc">
-      <section id="cai-dat">
-        <h2>1. Cài đặt nhanh</h2>
-        <ol>
-          <li>Đăng ký trên <a href="./#bang-gia">trang chủ</a> và chờ email xác nhận quyền Invite-only.</li>
-          <li>Trên TradingView mở <kbd>Indicators</kbd> → tab <kbd>Invite-only scripts</kbd> → chọn <b>KZ BABYBUMP1234 CLOUD</b>.</li>
-          <li>Mở Settings, chọn <b>⚙ MARKET PRESET</b> đúng thị trường:
-            <ul>
-              <li><b>FOREX MODE</b>: cặp tiền, giao dịch hai chiều, tick volume.</li>
-              <li><b>CFD MODE</b>: vàng, chỉ số (US100, US30, US500…), dầu. Volume lấy từ hợp đồng Futures tương ứng.</li>
-              <li><b>CRYPTO MODE</b>: crypto perpetual, volume sàn + Open Interest.</li>
-              <li><b>STOCK MODE</b>: cổ phiếu, crypto spot. Chỉ BUY.</li>
-            </ul>
-          </li>
-          <li>Giữ <b>Kiểu kích hoạt tín hiệu = Loại 2: Đồng thuận - Nhồi lệnh</b> nếu bạn giao dịch theo phong cách Scalper.</li>
-          <li>Chọn khung thời gian giao dịch (gợi ý M1–M15). Bấm <kbd>Defaults</kbd> trong Settings nếu muốn về cấu hình chuẩn.</li>
-        </ol>
-        <div class="callout g">Mẹo: lưu bố cục chart (Layout) sau khi cài để lần sau mở là có ngay chỉ báo và preset của bạn.</div>
-      </section>
-
-      <section id="doc-bieu-do">
-        <h2>2. Đọc biểu đồ</h2>
-        <figure class="gfig" data-fig="anatomy" data-caption="Hình 2.1 — Các thành phần chính trên chart (minh họa nguyên lý, không phải ảnh chụp chart thật)."></figure>
-        <ul class="legend">
-          <li><i>1</i><span><b>T-SL</b> — đường trailing chính (nét liền). Xu hướng và Stop Loss ban đầu.</span></li>
-          <li><i>2</i><span><b>Guard line T-SL2</b> — đường chấm vàng, bám sát giá. Nến đóng cắt ngược = thoát sớm.</span></li>
-          <li><i>3</i><span><b>Mây Kumo</b> giữa 2 đường. Xanh = tăng, đỏ = giảm.</span></li>
-          <li><i>4</i><span><b>Vùng bão ⛈</b> — mây xám, nến mờ. Mọi tín hiệu bị khóa (⛔).</span></li>
-        </ul>
-        <h3>Hai đường Trailing</h3>
-        <p><b>T-SL (đường liền)</b> là đường xu hướng chính và là Stop Loss ban đầu của mọi lệnh. Nằm dưới giá và đi lên là xu hướng tăng; nằm trên giá và đi xuống là xu hướng giảm. Chấm tròn đánh dấu chỗ xu hướng đảo chiều. Nhãn bên phải biểu đồ hiển thị giá T-SL hiện tại và khoảng cách tính theo %.</p>
-        <p><b>Guard line T-SL2 (đường chấm)</b> bám giá sát hơn. Nó vừa là điều kiện vào lệnh (giá phải vượt cả hai đường), vừa là điểm thoát sớm khi nến đóng cắt ngược.</p>
-        <h3>Hai đường Stop: chọn cách quản lý lệnh</h3>
-        <div class="tbl"><table>
-          <thead><tr><th>Đường</th><th>Vai trò</th><th>Dùng khi</th></tr></thead>
-          <tbody>
-            <tr><td>T-SL2 (Guard line)</td><td><b>Stoploss động, linh hoạt.</b> Nến đóng cắt ngược là đóng lệnh, cắt lỗ sớm hơn T-SL gốc.</td><td>Scalper, tài khoản quỹ, muốn giảm thiểu rủi ro mỗi lệnh. Đây là mặc định.</td></tr>
-            <tr><td>T-SL (Trailing gốc)</td><td><b>Trailing theo xu hướng.</b> Stop xa hơn, chỉ dời theo xu hướng, bỏ qua nhịp hồi nhỏ.</td><td>Muốn gồng lệnh lâu, để runner ăn trọn con sóng và trailing khoá dần lợi nhuận.</td></tr>
-          </tbody></table></div>
-        <p>Chuyển đổi: nhóm <b>①b T-SL2</b> → ô <b>"Thoát lệnh khi nến đóng cắt ngược T-SL2"</b>. Bật = cắt sớm theo T-SL2; Tắt = gồng theo T-SL gốc. Bộ lọc mây và vùng bão vẫn áp dụng ở cả hai cách.</p>
-        <div class="callout">Đánh đổi: T-SL2 lỗ ít khi vào sai nhưng có thể ra sớm trong nhịp hồi; T-SL giữ được trend dài nhưng khi sai thường lỗ gần trọn 1R. Xem <a href="./#hai-duong-stop">so sánh tương tác</a> trên trang chủ.</div>
-        <h3>Mây Kumo: trời quang và vùng bão</h3>
-        <div class="tbl"><table>
-          <thead><tr><th>Trạng thái</th><th>Nhận biết</th><th>Hành động</th></tr></thead>
-          <tbody>
-            <tr><td>☀ Trời quang tăng</td><td>Mây màu tăng, giá nằm trên cả hai đường</td><td>Chỉ tìm BUY</td></tr>
-            <tr><td>☀ Trời quang giảm</td><td>Mây màu giảm, giá nằm dưới cả hai đường</td><td>Chỉ tìm SELL</td></tr>
-            <tr><td>⛈ Vùng bão</td><td>Mây xám, nến mờ; giá trong mây hoặc hai đường ngược chiều</td><td>Đứng ngoài, không mở lệnh mới</td></tr>
-          </tbody></table></div>
-        <p>Độ dày của mây là khoảng đệm giữa Guard line và Stop Loss chính. Mây mỏng nghĩa là thoát sớm và Stop Loss nằm gần nhau.</p>
-        <figure class="gfig" data-fig="storm" data-caption="Hình 2.2 — Giá chui vào mây (⛈ vào vùng bão): các Setup trong mây chỉ hiện ⛔. Khi giá thoát mây (☀) và 2 đường cùng chiều, tín hiệu BUY xuất hiện."></figure>
-        <figure class="gfig" data-fig="blocked" data-caption="Hình 2.3 — Sideway kéo dài: tín hiệu bị chặn ⛔ liên tục. Rê chuột vào ⛔ trên TradingView để xem Setup nào và lý do."></figure>
-      </section>
-
-      <section id="nhan">
-        <h2>3. Nhãn &amp; ký hiệu</h2>
-        <div class="tbl"><table>
-          <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
-          <tbody>
-            <tr><td>BUY / SELL + số</td><td>Tất cả Setup đang bật cùng đồng thuận trên một nến. Số là BabyBump Score (dưới chữ BUY, trên chữ SELL).</td></tr>
-            <tr><td>B1, B1·3, S2…</td><td>Một hoặc vài Setup đồng thuận. B = BUY, S = SELL, số là Setup.</td></tr>
-            <tr><td>Nhãn nhỏ</td><td>(Chế độ Clean) lệnh nhồi thêm trong cùng chuỗi, chỉ ghi số Setup.</td></tr>
-            <tr><td>⛔</td><td>Tín hiệu bị chặn. Rê chuột để xem lý do (vùng bão, cấu trúc chưa xác nhận, phiên bị lọc, Score thấp).</td></tr>
-            <tr><td>✕</td><td>Điểm thoát lệnh. Xanh = tổng lãi, đỏ = tổng lỗ, xám = hoà vốn. Rê chuột để xem từng lệnh và tổng R.</td></tr>
-            <tr><td>Vùng đỏ / xanh, vạch nét đứt</td><td>Kế hoạch lệnh: Entry, SL, 1R (TP1), 2R…</td></tr>
-            <tr><td>⛈ / ☀</td><td>(Chế độ Chi tiết) giá vào / thoát vùng bão.</td></tr>
-            <tr><td>Nền dọc mờ</td><td>Nến có tín hiệu.</td></tr>
-          </tbody></table></div>
-        <p>Rê chuột vào nhãn tín hiệu để xem tooltip đầy đủ: Setup tham gia, Score chia theo nhóm, đồng thuận khung lớn, phiên, Entry, SL, TP1 (60%) và TP2.</p>
-        <h3>Loại 2 và Loại 1 trên cùng một đoạn giá</h3>
-        <div class="duo">
-          <div><figure class="gfig" data-fig="type2" data-caption="Loại 2 · Đồng thuận - Nhồi lệnh (mặc định): sau mỗi nhịp hồi vào mây, khi trend và các Setup đồng thuận trở lại thì báo thêm lệnh (B1 → B2·3 → BUY)."></figure></div>
-          <div><figure class="gfig" data-fig="type1" data-caption="Loại 1 · Single signal: chỉ báo đúng lúc Setup kích hoạt trong xu hướng — ít lệnh, chọn lọc hơn."></figure></div>
-        </div>
-        <h3>Chiều SELL</h3>
-        <figure class="gfig" data-fig="sell" data-caption="Trend giảm: mây đỏ, nhãn nằm trên nến, Score in phía trên chữ S1 / SELL."></figure>
-      </section>
-
-      <section id="minh-hoa-stop">
-        <span class="eyebrow">3b · Hai đường Stop</span>
-        <h2>Hai đường Stop trên cùng một lệnh</h2>
-        <p>Cùng một tín hiệu BUY, cùng chốt 60% tại TP1. Khác nhau ở cách xử lý 40% còn lại khi giá hồi:</p>
-        <div class="duo">
-          <div><h4>Bật "Thoát khi nến đóng cắt ngược T-SL2" (mặc định)</h4><figure class="gfig" data-fig="stopGuard" data-caption="Nhịp hồi đóng cắt Guard line → ✕ đóng phần còn lại sớm, giữ lãi chắc."></figure></div>
-          <div><h4>Tắt — gồng theo T-SL gốc</h4><figure class="gfig" data-fig="stopTrail" data-caption="Bỏ qua nhịp hồi, 40% còn lại chạy theo T-SL và ăn trọn con sóng."></figure></div>
-        </div>
-        <h3>Khi vào sai hướng</h3>
-        <figure class="gfig" data-fig="cutEarly" data-caption="Giá quay đầu ngay sau khi vào: nến đóng cắt Guard line → ✕ thoát với lỗ nhỏ, thay vì chờ chạm SL ở T-SL (−1R)."></figure>
-      </section>
-
-      <section id="dashboard">
-        <h2>4. Dashboard</h2>
-        <div class="tbl"><table>
-          <thead><tr><th>Dòng</th><th>Nội dung</th></tr></thead>
-          <tbody>
-            <tr><td>Trạng thái</td><td><b>▲ BUY ZONE</b> / <b>▼ SELL ZONE</b> (sẵn sàng, kèm số Setup đồng thuận), <b>⛈ VÙNG BÃO</b> (tạm dừng giao dịch) hoặc <b>WAIT</b>.</td></tr>
-            <tr><td>Trend</td><td>Xu hướng hiện tại và % đồng thuận của các khung thời gian lớn hơn.</td></tr>
-            <tr><td>Mây</td><td>Giá Guard line T-SL2 và trạng thái ☀ Trời quang / ⛈ Vùng bão.</td></tr>
-            <tr><td>Setup</td><td>Setup 1–4 đang đồng thuận theo xu hướng (✓) hay chưa (·).</td></tr>
-            <tr><td>Score</td><td>Score BUY và SELL của nến hiện tại, kèm hạng A / B / C.</td></tr>
-            <tr><td>In trade</td><td>Ví dụ <span class="mono">IN TRADE BUY ×3 · S1 +1.2R✓ S3 +0.4R S4 −0.1R</span>. Dấu ✓ = đã chốt 60% tại TP1.</td></tr>
-            <tr><td>Stop</td><td>Giá T-SL và T-SL2 hiện tại.</td></tr>
-            <tr><td>Last / Session</td><td>Tín hiệu gần nhất cách bao nhiêu nến, phiên giao dịch hiện tại.</td></tr>
-          </tbody></table></div>
-        <p><b>Dashboard layout</b>: <i>Mini</i> cho trade live và điện thoại; <i>Compact</i> thêm thống kê (số lệnh, tỉ lệ thắng, tổng R, R theo Setup, theo Score, loại thoát lệnh); <i>Full</i> thêm bảng 9 khung và thống kê theo phiên.</p>
-        <div class="callout w">Thống kê tính theo R trên dữ liệu lịch sử đã tải, chưa trừ spread, phí và trượt giá. Dùng để so sánh cấu hình, không phải để dự báo lợi nhuận.</div>
-      </section>
-
-      <section id="settings">
-        <h2>5. Settings</h2>
-        <h3>BABYBUMP SCALPER MODE</h3>
-        <div class="tbl"><table><tbody>
-          <tr><td>Market Preset</td><td>Cài nhanh chiều giao dịch, nguồn volume và chế độ phiên theo thị trường. Custom = tự chỉnh từng mục.</td></tr>
-          <tr><td>Kiểu kích hoạt tín hiệu</td><td><b>Loại 1 · Single signal</b>: ít tín hiệu, chọn lọc. <b>Loại 2 · Đồng thuận - Nhồi lệnh</b> (mặc định): vào lại nhiều nhịp trong cùng xu hướng.</td></tr>
-          <tr><td>Dashboard</td><td>Bố cục, vị trí, cỡ chữ.</td></tr>
-          <tr><td>Show filtered signals</td><td>Hiện ⛔ cho tín hiệu bị chặn.</td></tr>
-          <tr><td>Tô nền tín hiệu</td><td>Nền dọc mờ tại nến tín hiệu và độ mờ của nó.</td></tr>
-        </tbody></table></div>
-        <h3>Kenvin Neon Visual Engine</h3>
-        <div class="tbl"><table><tbody>
-          <tr><td>Theme</td><td>Emerald Ruby (mặc định), Neon Aqua, Gold Luxury, Cyber Violet hoặc Custom.</td></tr>
-          <tr><td>✨ Phong cách hiển thị</td><td><b>Chi tiết · nghiên cứu</b>: hiện mọi lớp. <b>Clean · gọn mắt</b>: ẩn chi tiết phụ khi trade live.</td></tr>
-          <tr><td>Kiểu đường Trailing</td><td>Mềm (nối chéo) hoặc Bậc thang. Giá trị SL như nhau.</td></tr>
-          <tr><td>Kiểu mây / Kiểu tô / Độ mờ</td><td>Kumo Cloud, Trending-Cloud gốc hoặc tắt; tô Đặc hoặc Gradient; độ mờ 40–95.</td></tr>
-          <tr><td>Vùng bão</td><td>Màu mây bão, làm mờ nến trong vùng bão, ký hiệu ⛈ / ☀.</td></tr>
-        </tbody></table></div>
-        <h3>Đường Trailing &amp; Guard line</h3>
-        <div class="tbl"><table><tbody>
-          <tr><td>Stoploss Level / Trader Style</td><td>Độ nhạy của đường Trailing chính (mặc định 4 / 4). Số nhỏ hơn bám giá sát hơn.</td></tr>
-          <tr><td>Bật đường bảo vệ T-SL2</td><td>Bật / tắt Guard line, độ nhạy (mặc định 1 / 3).</td></tr>
-          <tr><td>Lọc vào lệnh theo T-SL2</td><td>BUY phải trên, SELL phải dưới Guard line. Tắt mục này sẽ không còn lọc vùng bão.</td></tr>
-          <tr><td>Thoát khi nến đóng cắt ngược T-SL2</td><td><b>Bật</b> (mặc định) = Stoploss động, cắt lỗ sớm theo T-SL2. <b>Tắt</b> = gồng lệnh, Stop và trailing theo T-SL gốc.</td></tr>
-        </tbody></table></div>
-        <h3>Setup 1–4, Volume, Session, Score</h3>
-        <div class="tbl"><table><tbody>
-          <tr><td>Setup 1–4</td><td>Bật / tắt từng nhịp Setup. Tắt bớt Setup sẽ giảm số lệnh nhồi.</td></tr>
-          <tr><td>Extra Timeframes</td><td>9 khung dùng để tính % đồng thuận khung lớn.</td></tr>
-          <tr><td>Volume Engine</td><td>RVOL, VWAP, CMF, Delta, Open Interest và nguồn volume ngoài (Custom).</td></tr>
-          <tr><td>Session</td><td>Off / Stats only / Score / Filter: tách thống kê, cộng điểm hoặc chặn theo phiên.</td></tr>
-          <tr><td>Score mode</td><td>Off, Hiển thị (mặc định) hoặc Lọc (Score ≥ ngưỡng). Chỉ bật Lọc khi thống kê cho thấy nhóm điểm cao thực sự tốt hơn.</td></tr>
-        </tbody></table></div>
-        <h3>Trade Plan &amp; thống kê</h3>
-        <div class="tbl"><table><tbody>
-          <tr><td>Exit policy</td><td>BabyBump (TP1 + hoà vốn + trailing) hoặc Fixed TP1 / TP2.</td></tr>
-          <tr><td>TP1 (R) · chốt %</td><td>Mặc định 1R · 60%.</td></tr>
-          <tr><td>TP2 (R)</td><td>Mặc định 3R.</td></tr>
-          <tr><td>Tối đa số lệnh cùng chiều</td><td>1–4. Đặt 1 nếu không muốn nhồi lệnh.</td></tr>
-          <tr><td>Nhiều Setup cùng 1 nến</td><td>Bật = chỉ tính một lệnh khi nhiều Setup cùng nến.</td></tr>
-          <tr><td>Hiển thị điểm thoát lệnh</td><td>Dấu ✕ (mặc định), Nhãn kết quả đầy đủ hoặc Tắt.</td></tr>
-          <tr><td>Vẽ kế hoạch</td><td>Vùng Risk / Reward, số vạch R, số kế hoạch giữ trên chart.</td></tr>
-        </tbody></table></div>
-      </section>
-
-      <section id="quy-trinh">
-        <h2>6. Quy trình Scalper mỗi ngày</h2>
-        <ol>
-          <li><b>Trước phiên:</b> xem Dashboard: xu hướng, % đồng thuận khung lớn, trạng thái mây. Đánh dấu giờ tin mạnh để tránh.</li>
-          <li><b>Chỉ giao dịch khi trời quang.</b> Mây xám là tín hiệu đứng ngoài, kể cả khi bạn "thấy" cơ hội.</li>
-          <li><b>Vào lệnh khi có nhãn</b> theo đúng màu mây. Lệnh đầu tiên của chuỗi thường đến từ Setup nhanh.</li>
-          <li><b>Nhồi lệnh</b> khi xuất hiện thêm nhãn cùng chiều, mỗi Setup một lệnh, không vượt số lệnh tối đa bạn đã đặt.</li>
-          <li><b>Tại +1R:</b> chốt 60%, dời SL về hoà vốn.</li>
-          <li><b>Thoát</b> theo cách bạn đã chọn: cắt sớm khi nến đóng cắt ngược T-SL2 (Scalper, quỹ), hoặc gồng theo T-SL gốc khi muốn đi trọn xu hướng. Lệnh cũng thoát khi xu hướng chính đảo chiều hoặc chạm TP2.</li>
-          <li><b>Cuối ngày:</b> ghi lại số lệnh, R và vi phạm quy tắc (nếu có).</li>
-        </ol>
-        <figure class="gfig" data-fig="exitBB" data-caption="Exit policy BabyBump: chạm TP1 chốt 60%, SL dời về hòa vốn, phần còn lại trailing cho tới khi nến đóng cắt Guard line (✕) hoặc T-SL đảo chiều."></figure>
-      </section>
-
-      <section id="rui-ro">
-        <h2>7. Quản lý rủi ro cho tài khoản Prop Firm</h2>
-        <ul>
-          <li>Rủi ro một chuỗi thua trọn = <b>số lệnh × rủi ro mỗi lệnh</b>. Với 4 lệnh × 1%, một chuỗi xấu có thể mất 4%.</li>
-          <li>Gợi ý: giữ một chuỗi thua trọn không quá 50% giới hạn lỗ ngày. Ví dụ Daily Loss 5%, nhồi 4 lệnh → rủi ro mỗi lệnh ≤ 0.6%.</li>
-          <li>Dùng <a href="./#prop-firm">công cụ kiểm tra rủi ro</a> trên trang chủ để tính theo quỹ của bạn.</li>
-          <li>Đọc kỹ luật quỹ: giờ tin, giữ lệnh qua đêm, cuối tuần, quy tắc nhất quán, chiến lược bị cấm.</li>
-          <li>Đặt "Tối đa số lệnh cùng chiều" thấp hơn (2–3) trong giai đoạn thi.</li>
-        </ul>
-        <div class="callout w">Không có công cụ nào đảm bảo vượt qua vòng thi. Guard line và chốt 60% giúp cắt lỗ sớm trong nhiều trường hợp, nhưng giá có thể giật qua mọi mức trong một cây nến.</div>
-      </section>
-
-      <section id="alert">
-        <h2>8. Alert &amp; JSON webhook</h2>
-        <p>Tạo alert trên TradingView với điều kiện chỉ báo:</p>
-        <ul>
-          <li><b>DUAL-1234 BUY / SELL</b> (bất kỳ Setup) hoặc theo từng Setup 1–4.</li>
-          <li><b>T-SL đảo chiều</b>, <b>T-SL2 đảo chiều</b>.</li>
-          <li><b>⛈ Giá vào vùng bão</b> / <b>☀ Giá thoát vùng bão</b>.</li>
-          <li><b>Any alert() function call</b>: nhận JSON cho từng lệnh (bật "Emit JSON via alert() calls").</li>
-        </ul>
-        <div class="code-bar"><span>Ví dụ JSON khi vào lệnh</span><button type="button" class="btn btn-ghost btn-sm" id="copyJsonBtn">📋 Copy JSON</button></div>
-        <pre class="payload" id="jsonAlertSample">{"system":"KENVIN_BABYBUMP","event":"ENTRY_MARKET","signal_id":"…","side":"LONG",
+<div class="wrap guide">
+<nav aria-label="Mục lục" class="toc" data-i18n-aria="Contents">
+<b data-i18n="g15">MỤC LỤC</b>
+<a data-i18n="g16" href="#cai-dat">1. Cài đặt nhanh</a>
+<a data-i18n="g17" href="#doc-bieu-do">2. Đọc biểu đồ</a>
+<a data-i18n="g18" href="#nhan">3. Nhãn &amp; ký hiệu</a>
+<a data-i18n="g19" href="#minh-hoa-stop">3b. Hai đường Stop (minh họa)</a>
+<a data-i18n="g20" href="#dashboard">4. Dashboard</a>
+<a data-i18n="g21" href="#settings">5. Settings</a>
+<a data-i18n="g22" href="#quy-trinh">6. Quy trình Scalper</a>
+<a data-i18n="g23" href="#rui-ro">7. Rủi ro Prop Firm</a>
+<a data-i18n="g24" href="#alert">8. Alert &amp; JSON</a>
+<a data-i18n="g25" href="#video">9. Video hướng dẫn</a>
+<a data-i18n="g26" href="#su-co">10. Khắc phục sự cố</a>
+</nav>
+<div class="doc">
+<section id="cai-dat">
+<h2 data-i18n="g27">1. Cài đặt nhanh</h2>
+<ol>
+<li data-i18n="g28">Đăng ký trên <a href="./#bang-gia">trang chủ</a> và chờ email xác nhận quyền Invite-only.</li>
+<li data-i18n="g29">Trên TradingView mở <kbd>Indicators</kbd> → tab <kbd>Invite-only scripts</kbd> → chọn <b>KZ BABYBUMP1234 CLOUD</b>.</li>
+<li><span data-i18n="g30">Mở Settings, chọn <b>⚙ MARKET PRESET</b> đúng thị trường:</span>
+<ul>
+<li data-i18n="g31"><b>FOREX MODE</b>: cặp tiền, giao dịch hai chiều, tick volume.</li>
+<li data-i18n="g32"><b>CFD MODE</b>: vàng, chỉ số (US100, US30, US500…), dầu. Volume lấy từ hợp đồng Futures tương ứng.</li>
+<li data-i18n="g33"><b>CRYPTO MODE</b>: crypto perpetual, volume sàn + Open Interest.</li>
+<li data-i18n="g34"><b>STOCK MODE</b>: cổ phiếu, crypto spot. Chỉ BUY.</li>
+</ul>
+</li>
+<li data-i18n="g35">Giữ <b>Kiểu kích hoạt tín hiệu = Loại 2: Đồng thuận - Nhồi lệnh</b> nếu bạn giao dịch theo phong cách Scalper.</li>
+<li data-i18n="g36">Chọn khung thời gian giao dịch (gợi ý M1–M15). Bấm <kbd>Defaults</kbd> trong Settings nếu muốn về cấu hình chuẩn.</li>
+</ol>
+<div class="callout g" data-i18n="g37">Mẹo: lưu bố cục chart (Layout) sau khi cài để lần sau mở là có ngay chỉ báo và preset của bạn.</div>
+</section>
+<section id="doc-bieu-do">
+<h2 data-i18n="g38">2. Đọc biểu đồ</h2>
+<figure class="gfig" data-caption="Hình 2.1 — Các thành phần chính trên chart (minh họa nguyên lý, không phải ảnh chụp chart thật)." data-caption-en="Figure 2.1 — The main elements on the chart (a principle illustration, not a real chart screenshot)." data-fig="anatomy"></figure>
+<ul class="legend">
+<li data-i18n="g39"><i>1</i><span><b>T-SL</b> — đường trailing chính (nét liền). Xu hướng và Stop Loss ban đầu.</span></li>
+<li data-i18n="g40"><i>2</i><span><b>Guard line T-SL2</b> — đường chấm vàng, bám sát giá. Nến đóng cắt ngược = thoát sớm.</span></li>
+<li data-i18n="g41"><i>3</i><span><b>Mây Kumo</b> giữa 2 đường. Xanh = tăng, đỏ = giảm.</span></li>
+<li data-i18n="g42"><i>4</i><span><b>Vùng bão ⛈</b> — mây xám, nến mờ. Mọi tín hiệu bị khóa (⛔).</span></li>
+</ul>
+<h3 data-i18n="g43">Hai đường Trailing</h3>
+<p data-i18n="g44"><b>T-SL (đường liền)</b> là đường xu hướng chính và là Stop Loss ban đầu của mọi lệnh. Nằm dưới giá và đi lên là xu hướng tăng; nằm trên giá và đi xuống là xu hướng giảm. Chấm tròn đánh dấu chỗ xu hướng đảo chiều. Nhãn bên phải biểu đồ hiển thị giá T-SL hiện tại và khoảng cách tính theo %.</p>
+<p data-i18n="g45"><b>Guard line T-SL2 (đường chấm)</b> bám giá sát hơn. Nó vừa là điều kiện vào lệnh (giá phải vượt cả hai đường), vừa là điểm thoát sớm khi nến đóng cắt ngược.</p>
+<h3 data-i18n="g46">Hai đường Stop: chọn cách quản lý lệnh</h3>
+<div class="tbl"><table>
+<thead><tr><th data-i18n="g47">Đường</th><th data-i18n="g48">Vai trò</th><th data-i18n="g49">Dùng khi</th></tr></thead>
+<tbody>
+<tr><td data-i18n="g50">T-SL2 (Guard line)</td><td data-i18n="g51"><b>Stoploss động, linh hoạt.</b> Nến đóng cắt ngược là đóng lệnh, cắt lỗ sớm hơn T-SL gốc.</td><td data-i18n="g52">Scalper, tài khoản quỹ, muốn giảm thiểu rủi ro mỗi lệnh. Đây là mặc định.</td></tr>
+<tr><td data-i18n="g53">T-SL (Trailing gốc)</td><td data-i18n="g54"><b>Trailing theo xu hướng.</b> Stop xa hơn, chỉ dời theo xu hướng, bỏ qua nhịp hồi nhỏ.</td><td data-i18n="g55">Muốn gồng lệnh lâu, để runner ăn trọn con sóng và trailing khoá dần lợi nhuận.</td></tr>
+</tbody></table></div>
+<p data-i18n="g56">Chuyển đổi: nhóm <b>①b T-SL2</b> → ô <b>"Thoát lệnh khi nến đóng cắt ngược T-SL2"</b>. Bật = cắt sớm theo T-SL2; Tắt = gồng theo T-SL gốc. Bộ lọc mây và vùng bão vẫn áp dụng ở cả hai cách.</p>
+<div class="callout" data-i18n="g57">Đánh đổi: T-SL2 lỗ ít khi vào sai nhưng có thể ra sớm trong nhịp hồi; T-SL giữ được trend dài nhưng khi sai thường lỗ gần trọn 1R. Xem <a href="./#hai-duong-stop">so sánh tương tác</a> trên trang chủ.</div>
+<h3 data-i18n="g58">Mây Kumo: trời quang và vùng bão</h3>
+<div class="tbl"><table>
+<thead><tr><th data-i18n="g59">Trạng thái</th><th data-i18n="g60">Nhận biết</th><th data-i18n="g61">Hành động</th></tr></thead>
+<tbody>
+<tr><td data-i18n="g62">☀ Trời quang tăng</td><td data-i18n="g63">Mây màu tăng, giá nằm trên cả hai đường</td><td data-i18n="g64">Chỉ tìm BUY</td></tr>
+<tr><td data-i18n="g65">☀ Trời quang giảm</td><td data-i18n="g66">Mây màu giảm, giá nằm dưới cả hai đường</td><td data-i18n="g67">Chỉ tìm SELL</td></tr>
+<tr><td data-i18n="g68">⛈ Vùng bão</td><td data-i18n="g69">Mây xám, nến mờ; giá trong mây hoặc hai đường ngược chiều</td><td data-i18n="g70">Đứng ngoài, không mở lệnh mới</td></tr>
+</tbody></table></div>
+<p data-i18n="g71">Độ dày của mây là khoảng đệm giữa Guard line và Stop Loss chính. Mây mỏng nghĩa là thoát sớm và Stop Loss nằm gần nhau.</p>
+<figure class="gfig" data-caption="Hình 2.2 — Giá chui vào mây (⛈ vào vùng bão): các Setup trong mây chỉ hiện ⛔. Khi giá thoát mây (☀) và 2 đường cùng chiều, tín hiệu BUY xuất hiện." data-caption-en="Figure 2.2 — Price slips into the cloud (⛈ entering the storm zone): Setups inside the cloud only show ⛔. When price leaves the cloud (☀) and both lines agree, a BUY signal appears." data-fig="storm"></figure>
+<figure class="gfig" data-caption="Hình 2.3 — Sideway kéo dài: tín hiệu bị chặn ⛔ liên tục. Rê chuột vào ⛔ trên TradingView để xem Setup nào và lý do." data-caption-en="Figure 2.3 — Extended sideways action: signals are blocked ⛔ again and again. Hover a ⛔ on TradingView to see which Setup and why." data-fig="blocked"></figure>
+</section>
+<section id="nhan">
+<h2 data-i18n="g72">3. Nhãn &amp; ký hiệu</h2>
+<div class="tbl"><table>
+<thead><tr><th data-i18n="g73">Ký hiệu</th><th data-i18n="g74">Ý nghĩa</th></tr></thead>
+<tbody>
+<tr><td data-i18n="g75">BUY / SELL + số</td><td data-i18n="g76">Tất cả Setup đang bật cùng đồng thuận trên một nến. Số là BabyBump Score (dưới chữ BUY, trên chữ SELL).</td></tr>
+<tr><td data-i18n="g77">B1, B1·3, S2…</td><td data-i18n="g78">Một hoặc vài Setup đồng thuận. B = BUY, S = SELL, số là Setup.</td></tr>
+<tr><td data-i18n="g79">Nhãn nhỏ</td><td data-i18n="g80">(Chế độ Clean) lệnh nhồi thêm trong cùng chuỗi, chỉ ghi số Setup.</td></tr>
+<tr><td>⛔</td><td data-i18n="g81">Tín hiệu bị chặn. Rê chuột để xem lý do (vùng bão, cấu trúc chưa xác nhận, phiên bị lọc, Score thấp).</td></tr>
+<tr><td>✕</td><td data-i18n="g82">Điểm thoát lệnh. Xanh = tổng lãi, đỏ = tổng lỗ, xám = hoà vốn. Rê chuột để xem từng lệnh và tổng R.</td></tr>
+<tr><td data-i18n="g83">Vùng đỏ / xanh, vạch nét đứt</td><td data-i18n="g84">Kế hoạch lệnh: Entry, SL, 1R (TP1), 2R…</td></tr>
+<tr><td>⛈ / ☀</td><td data-i18n="g85">(Chế độ Chi tiết) giá vào / thoát vùng bão.</td></tr>
+<tr><td data-i18n="g86">Nền dọc mờ</td><td data-i18n="g87">Nến có tín hiệu.</td></tr>
+</tbody></table></div>
+<p data-i18n="g88">Rê chuột vào nhãn tín hiệu để xem tooltip đầy đủ: Setup tham gia, Score chia theo nhóm, đồng thuận khung lớn, phiên, Entry, SL, TP1 (60%) và TP2.</p>
+<h3 data-i18n="g89">Loại 2 và Loại 1 trên cùng một đoạn giá</h3>
+<div class="duo">
+<div><figure class="gfig" data-caption="Loại 2 · Đồng thuận - Nhồi lệnh (mặc định): sau mỗi nhịp hồi vào mây, khi trend và các Setup đồng thuận trở lại thì báo thêm lệnh (B1 → B2·3 → BUY)." data-caption-en="Type 2 · Consensus - Scaling (default): after each pullback into the cloud, once the trend and Setups agree again, another entry is signalled (B1 → B2·3 → BUY)." data-fig="type2"></figure></div>
+<div><figure class="gfig" data-caption="Loại 1 · Single signal: chỉ báo đúng lúc Setup kích hoạt trong xu hướng — ít lệnh, chọn lọc hơn." data-caption-en="Type 1 · Single signal: signals only at the moment a Setup triggers within the trend — fewer, more selective trades." data-fig="type1"></figure></div>
+</div>
+<h3 data-i18n="g90">Chiều SELL</h3>
+<figure class="gfig" data-caption="Trend giảm: mây đỏ, nhãn nằm trên nến, Score in phía trên chữ S1 / SELL." data-caption-en="Downtrend: red cloud, labels above the candles, Score printed above S1 / SELL." data-fig="sell"></figure>
+</section>
+<section id="minh-hoa-stop">
+<span class="eyebrow" data-i18n="g91">3b · Hai đường Stop</span>
+<h2 data-i18n="g92">Hai đường Stop trên cùng một lệnh</h2>
+<p data-i18n="g93">Cùng một tín hiệu BUY, cùng chốt 60% tại TP1. Khác nhau ở cách xử lý 40% còn lại khi giá hồi:</p>
+<div class="duo">
+<div><h4 data-i18n="g94">Bật "Thoát khi nến đóng cắt ngược T-SL2" (mặc định)</h4><figure class="gfig" data-caption="Nhịp hồi đóng cắt Guard line → ✕ đóng phần còn lại sớm, giữ lãi chắc." data-caption-en="A pullback closes across the Guard line → ✕ closes the remainder early, locking in profit." data-fig="stopGuard"></figure></div>
+<div><h4 data-i18n="g95">Tắt — gồng theo T-SL gốc</h4><figure class="gfig" data-caption="Bỏ qua nhịp hồi, 40% còn lại chạy theo T-SL và ăn trọn con sóng." data-caption-en="Ignoring the pullback, the remaining 40% follows T-SL and captures the whole wave." data-fig="stopTrail"></figure></div>
+</div>
+<h3 data-i18n="g96">Khi vào sai hướng</h3>
+<figure class="gfig" data-caption="Giá quay đầu ngay sau khi vào: nến đóng cắt Guard line → ✕ thoát với lỗ nhỏ, thay vì chờ chạm SL ở T-SL (−1R)." data-caption-en="Price turns right after entry: a candle closes across the Guard line → ✕ exits with a small loss instead of waiting for SL at T-SL (−1R)." data-fig="cutEarly"></figure>
+</section>
+<section id="dashboard">
+<h2 data-i18n="g97">4. Dashboard</h2>
+<div class="tbl"><table>
+<thead><tr><th data-i18n="g98">Dòng</th><th data-i18n="g99">Nội dung</th></tr></thead>
+<tbody>
+<tr><td data-i18n="g100">Trạng thái</td><td data-i18n="g101"><b>▲ BUY ZONE</b> / <b>▼ SELL ZONE</b> (sẵn sàng, kèm số Setup đồng thuận), <b>⛈ VÙNG BÃO</b> (tạm dừng giao dịch) hoặc <b>WAIT</b>.</td></tr>
+<tr><td data-i18n="g102">Trend</td><td data-i18n="g103">Xu hướng hiện tại và % đồng thuận của các khung thời gian lớn hơn.</td></tr>
+<tr><td data-i18n="g104">Mây</td><td data-i18n="g105">Giá Guard line T-SL2 và trạng thái ☀ Trời quang / ⛈ Vùng bão.</td></tr>
+<tr><td data-i18n="g106">Setup</td><td data-i18n="g107">Setup 1–4 đang đồng thuận theo xu hướng (✓) hay chưa (·).</td></tr>
+<tr><td data-i18n="g108">Score</td><td data-i18n="g109">Score BUY và SELL của nến hiện tại, kèm hạng A / B / C.</td></tr>
+<tr><td data-i18n="g110">In trade</td><td data-i18n="g111">Ví dụ <span class="mono">IN TRADE BUY ×3 · S1 +1.2R✓ S3 +0.4R S4 −0.1R</span>. Dấu ✓ = đã chốt 60% tại TP1.</td></tr>
+<tr><td data-i18n="g112">Stop</td><td data-i18n="g113">Giá T-SL và T-SL2 hiện tại.</td></tr>
+<tr><td data-i18n="g114">Last / Session</td><td data-i18n="g115">Tín hiệu gần nhất cách bao nhiêu nến, phiên giao dịch hiện tại.</td></tr>
+</tbody></table></div>
+<p data-i18n="g116"><b>Dashboard layout</b>: <i>Mini</i> cho trade live và điện thoại; <i>Compact</i> thêm thống kê (số lệnh, tỉ lệ thắng, tổng R, R theo Setup, theo Score, loại thoát lệnh); <i>Full</i> thêm bảng 9 khung và thống kê theo phiên.</p>
+<div class="callout w" data-i18n="g117">Thống kê tính theo R trên dữ liệu lịch sử đã tải, chưa trừ spread, phí và trượt giá. Dùng để so sánh cấu hình, không phải để dự báo lợi nhuận.</div>
+</section>
+<section id="settings">
+<h2 data-i18n="g118">5. Settings</h2>
+<h3 data-i18n="g119">BABYBUMP SCALPER MODE</h3>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g120">Market Preset</td><td data-i18n="g121">Cài nhanh chiều giao dịch, nguồn volume và chế độ phiên theo thị trường. Custom = tự chỉnh từng mục.</td></tr>
+<tr><td data-i18n="g122">Kiểu kích hoạt tín hiệu</td><td data-i18n="g123"><b>Loại 1 · Single signal</b>: ít tín hiệu, chọn lọc. <b>Loại 2 · Đồng thuận - Nhồi lệnh</b> (mặc định): vào lại nhiều nhịp trong cùng xu hướng.</td></tr>
+<tr><td data-i18n="g124">Dashboard</td><td data-i18n="g125">Bố cục, vị trí, cỡ chữ.</td></tr>
+<tr><td data-i18n="g126">Show filtered signals</td><td data-i18n="g127">Hiện ⛔ cho tín hiệu bị chặn.</td></tr>
+<tr><td data-i18n="g128">Tô nền tín hiệu</td><td data-i18n="g129">Nền dọc mờ tại nến tín hiệu và độ mờ của nó.</td></tr>
+</tbody></table></div>
+<h3 data-i18n="g130">Kenvin Neon Visual Engine</h3>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g131">Theme</td><td data-i18n="g132">Emerald Ruby (mặc định), Neon Aqua, Gold Luxury, Cyber Violet hoặc Custom.</td></tr>
+<tr><td data-i18n="g133">✨ Phong cách hiển thị</td><td data-i18n="g134"><b>Chi tiết · nghiên cứu</b>: hiện mọi lớp. <b>Clean · gọn mắt</b>: ẩn chi tiết phụ khi trade live.</td></tr>
+<tr><td data-i18n="g135">Kiểu đường Trailing</td><td data-i18n="g136">Mềm (nối chéo) hoặc Bậc thang. Giá trị SL như nhau.</td></tr>
+<tr><td data-i18n="g137">Kiểu mây / Kiểu tô / Độ mờ</td><td data-i18n="g138">Kumo Cloud, Trending-Cloud gốc hoặc tắt; tô Đặc hoặc Gradient; độ mờ 40–95.</td></tr>
+<tr><td data-i18n="g139">Vùng bão</td><td data-i18n="g140">Màu mây bão, làm mờ nến trong vùng bão, ký hiệu ⛈ / ☀.</td></tr>
+</tbody></table></div>
+<h3 data-i18n="g141">Đường Trailing &amp; Guard line</h3>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g142">Stoploss Level / Trader Style</td><td data-i18n="g143">Độ nhạy của đường Trailing chính (mặc định 4 / 4). Số nhỏ hơn bám giá sát hơn.</td></tr>
+<tr><td data-i18n="g144">Bật đường bảo vệ T-SL2</td><td data-i18n="g145">Bật / tắt Guard line, độ nhạy (mặc định 1 / 3).</td></tr>
+<tr><td data-i18n="g146">Lọc vào lệnh theo T-SL2</td><td data-i18n="g147">BUY phải trên, SELL phải dưới Guard line. Tắt mục này sẽ không còn lọc vùng bão.</td></tr>
+<tr><td data-i18n="g148">Thoát khi nến đóng cắt ngược T-SL2</td><td data-i18n="g149"><b>Bật</b> (mặc định) = Stoploss động, cắt lỗ sớm theo T-SL2. <b>Tắt</b> = gồng lệnh, Stop và trailing theo T-SL gốc.</td></tr>
+</tbody></table></div>
+<h3 data-i18n="g150">Setup 1–4, Volume, Session, Score</h3>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g151">Setup 1–4</td><td data-i18n="g152">Bật / tắt từng nhịp Setup. Tắt bớt Setup sẽ giảm số lệnh nhồi.</td></tr>
+<tr><td data-i18n="g153">Extra Timeframes</td><td data-i18n="g154">9 khung dùng để tính % đồng thuận khung lớn.</td></tr>
+<tr><td data-i18n="g155">Volume Engine</td><td data-i18n="g156">RVOL, VWAP, CMF, Delta, Open Interest và nguồn volume ngoài (Custom).</td></tr>
+<tr><td data-i18n="g157">Session</td><td data-i18n="g158">Off / Stats only / Score / Filter: tách thống kê, cộng điểm hoặc chặn theo phiên.</td></tr>
+<tr><td data-i18n="g159">Score mode</td><td data-i18n="g160">Off, Hiển thị (mặc định) hoặc Lọc (Score ≥ ngưỡng). Chỉ bật Lọc khi thống kê cho thấy nhóm điểm cao thực sự tốt hơn.</td></tr>
+</tbody></table></div>
+<h3 data-i18n="g161">Trade Plan &amp; thống kê</h3>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g162">Exit policy</td><td data-i18n="g163">BabyBump (TP1 + hoà vốn + trailing) hoặc Fixed TP1 / TP2.</td></tr>
+<tr><td data-i18n="g164">TP1 (R) · chốt %</td><td data-i18n="g165">Mặc định 1R · 60%.</td></tr>
+<tr><td data-i18n="g166">TP2 (R)</td><td data-i18n="g167">Mặc định 3R.</td></tr>
+<tr><td data-i18n="g168">Tối đa số lệnh cùng chiều</td><td data-i18n="g169">1–4. Đặt 1 nếu không muốn nhồi lệnh.</td></tr>
+<tr><td data-i18n="g170">Nhiều Setup cùng 1 nến</td><td data-i18n="g171">Bật = chỉ tính một lệnh khi nhiều Setup cùng nến.</td></tr>
+<tr><td data-i18n="g172">Hiển thị điểm thoát lệnh</td><td data-i18n="g173">Dấu ✕ (mặc định), Nhãn kết quả đầy đủ hoặc Tắt.</td></tr>
+<tr><td data-i18n="g174">Vẽ kế hoạch</td><td data-i18n="g175">Vùng Risk / Reward, số vạch R, số kế hoạch giữ trên chart.</td></tr>
+</tbody></table></div>
+</section>
+<section id="quy-trinh">
+<h2 data-i18n="g176">6. Quy trình Scalper mỗi ngày</h2>
+<ol>
+<li data-i18n="g177"><b>Trước phiên:</b> xem Dashboard: xu hướng, % đồng thuận khung lớn, trạng thái mây. Đánh dấu giờ tin mạnh để tránh.</li>
+<li data-i18n="g178"><b>Chỉ giao dịch khi trời quang.</b> Mây xám là tín hiệu đứng ngoài, kể cả khi bạn "thấy" cơ hội.</li>
+<li data-i18n="g179"><b>Vào lệnh khi có nhãn</b> theo đúng màu mây. Lệnh đầu tiên của chuỗi thường đến từ Setup nhanh.</li>
+<li data-i18n="g180"><b>Nhồi lệnh</b> khi xuất hiện thêm nhãn cùng chiều, mỗi Setup một lệnh, không vượt số lệnh tối đa bạn đã đặt.</li>
+<li data-i18n="g181"><b>Tại +1R:</b> chốt 60%, dời SL về hoà vốn.</li>
+<li data-i18n="g182"><b>Thoát</b> theo cách bạn đã chọn: cắt sớm khi nến đóng cắt ngược T-SL2 (Scalper, quỹ), hoặc gồng theo T-SL gốc khi muốn đi trọn xu hướng. Lệnh cũng thoát khi xu hướng chính đảo chiều hoặc chạm TP2.</li>
+<li data-i18n="g183"><b>Cuối ngày:</b> ghi lại số lệnh, R và vi phạm quy tắc (nếu có).</li>
+</ol>
+<figure class="gfig" data-caption="Exit policy BabyBump: chạm TP1 chốt 60%, SL dời về hòa vốn, phần còn lại trailing cho tới khi nến đóng cắt Guard line (✕) hoặc T-SL đảo chiều." data-caption-en="BabyBump exit policy: at TP1 take 60%, move SL to breakeven, trail the remainder until a candle closes across the Guard line (✕) or T-SL flips." data-fig="exitBB"></figure>
+</section>
+<section id="rui-ro">
+<h2 data-i18n="g184">7. Quản lý rủi ro cho tài khoản Prop Firm</h2>
+<ul>
+<li data-i18n="g185">Rủi ro một chuỗi thua trọn = <b>số lệnh × rủi ro mỗi lệnh</b>. Với 4 lệnh × 1%, một chuỗi xấu có thể mất 4%.</li>
+<li data-i18n="g186">Gợi ý: giữ một chuỗi thua trọn không quá 50% giới hạn lỗ ngày. Ví dụ Daily Loss 5%, nhồi 4 lệnh → rủi ro mỗi lệnh ≤ 0.6%.</li>
+<li data-i18n="g187">Dùng <a href="./#prop-firm">công cụ kiểm tra rủi ro</a> trên trang chủ để tính theo quỹ của bạn.</li>
+<li data-i18n="g188">Đọc kỹ luật quỹ: giờ tin, giữ lệnh qua đêm, cuối tuần, quy tắc nhất quán, chiến lược bị cấm.</li>
+<li data-i18n="g189">Đặt "Tối đa số lệnh cùng chiều" thấp hơn (2–3) trong giai đoạn thi.</li>
+</ul>
+<div class="callout w" data-i18n="g190">Không có công cụ nào đảm bảo vượt qua vòng thi. Guard line và chốt 60% giúp cắt lỗ sớm trong nhiều trường hợp, nhưng giá có thể giật qua mọi mức trong một cây nến.</div>
+</section>
+<section id="alert">
+<h2 data-i18n="g191">8. Alert &amp; JSON webhook</h2>
+<p data-i18n="g192">Tạo alert trên TradingView với điều kiện chỉ báo:</p>
+<ul>
+<li data-i18n="g193"><b>DUAL-1234 BUY / SELL</b> (bất kỳ Setup) hoặc theo từng Setup 1–4.</li>
+<li data-i18n="g194"><b>T-SL đảo chiều</b>, <b>T-SL2 đảo chiều</b>.</li>
+<li data-i18n="g195"><b>⛈ Giá vào vùng bão</b> / <b>☀ Giá thoát vùng bão</b>.</li>
+<li data-i18n="g196"><b>Any alert() function call</b>: nhận JSON cho từng lệnh (bật "Emit JSON via alert() calls").</li>
+</ul>
+<div class="code-bar"><span data-i18n="g197">Ví dụ JSON khi vào lệnh</span><button class="btn btn-ghost btn-sm" id="copyJsonBtn" type="button">📋 Copy JSON</button></div>
+<pre class="payload" id="jsonAlertSample">{"system":"KENVIN_BABYBUMP","event":"ENTRY_MARKET","signal_id":"…","side":"LONG",
  "setup":2,"system_mode":"DUAL-1234","trigger":"STATE","score":73,
  "price":26322.3,"sl":26478.7,"tp1":26165.9,"tp1_pct":60,"tp2":25853.0,"exit":"TRAIL_TSL"}</pre>
-        <p>Các sự kiện khác: <span class="mono">UPDATE_STOP</span> (SL dời theo Trailing) và <span class="mono">CLOSE_POSITION</span> (kèm lý do và R). <span class="mono">signal_id</span> là duy nhất để cầu nối webhook chống vào trùng lệnh.</p>
-      </section>
-
-      <section id="video">
-        <h2>9. Video hướng dẫn</h2>
-        <p>Mỗi video đi kèm một phần của cẩm nang này. Bấm vào để xem ngay trên trang.</p>
-        <div class="vids">
-          <div class="vid" data-yt="" data-title="Cài đặt và Market Preset"><span>01 · Cài đặt &amp; Market Preset</span></div>
-          <div class="vid" data-yt="" data-title="Đọc mây Kumo và vùng bão"><span>02 · Đọc mây Kumo &amp; vùng bão ⛈</span></div>
-          <div class="vid" data-yt="" data-title="Nhãn tín hiệu, Loại 1 và Loại 2"><span>03 · Nhãn tín hiệu · Loại 1 &amp; Loại 2</span></div>
-          <div class="vid" data-yt="" data-title="Hai đường Stop T-SL2 và T-SL"><span>04 · Hai đường Stop: T-SL2 &amp; T-SL</span></div>
-          <div class="vid" data-yt="" data-title="Nhồi lệnh và quản lý rủi ro Prop Firm"><span>05 · Nhồi lệnh &amp; rủi ro Prop Firm</span></div>
-          <div class="vid" data-yt="" data-title="Alert và JSON webhook"><span>06 · Alert &amp; JSON webhook</span></div>
-        </div>
-      </section>
-
-      <section id="su-co">
-        <h2>10. Khắc phục sự cố</h2>
-        <div class="tbl"><table><tbody>
-          <tr><td>Không thấy chỉ báo</td><td>Kiểm tra email kích hoạt, tải lại TradingView, tìm trong tab Invite-only scripts. Username phải đúng với username đã đăng ký.</td></tr>
-          <tr><td>Rất ít tín hiệu</td><td>Thị trường đang sideway (vùng bão), hoặc đang dùng Loại 1, hoặc Score mode đang Lọc.</td></tr>
-          <tr><td>Quá nhiều nhãn</td><td>Chuyển sang Clean, giảm số lệnh tối đa, hoặc dùng Loại 1.</td></tr>
-          <tr><td>Mây đổi màu liên tục</td><td>Khung quá nhỏ (khung giây). Thử M1–M5.</td></tr>
-          <tr><td>Volume báo EXT chưa map</td><td>Preset CFD chưa nhận diện được mã. Chuyển Custom và nhập mã Futures tương ứng.</td></tr>
-        </tbody></table></div>
-        <p style="margin-top:14px">Cần hỗ trợ thêm: Telegram <span class="mono">@kenvinhoang</span>.</p>
-      </section>
-    </div>
-  </div>
+<p data-i18n="g198">Các sự kiện khác: <span class="mono">UPDATE_STOP</span> (SL dời theo Trailing) và <span class="mono">CLOSE_POSITION</span> (kèm lý do và R). <span class="mono">signal_id</span> là duy nhất để cầu nối webhook chống vào trùng lệnh.</p>
+</section>
+<section id="video">
+<h2 data-i18n="g199">9. Video hướng dẫn</h2>
+<p data-i18n="g200">Mỗi video đi kèm một phần của cẩm nang này. Bấm vào để xem ngay trên trang.</p>
+<div class="vids">
+<div class="vid" data-title="Cài đặt và Market Preset" data-yt=""><span data-i18n="g201">01 · Cài đặt &amp; Market Preset</span></div>
+<div class="vid" data-title="Đọc mây Kumo và vùng bão" data-yt=""><span data-i18n="g202">02 · Đọc mây Kumo &amp; vùng bão ⛈</span></div>
+<div class="vid" data-title="Nhãn tín hiệu, Loại 1 và Loại 2" data-yt=""><span data-i18n="g203">03 · Nhãn tín hiệu · Loại 1 &amp; Loại 2</span></div>
+<div class="vid" data-title="Hai đường Stop T-SL2 và T-SL" data-yt=""><span data-i18n="g204">04 · Hai đường Stop: T-SL2 &amp; T-SL</span></div>
+<div class="vid" data-title="Nhồi lệnh và quản lý rủi ro Prop Firm" data-yt=""><span data-i18n="g205">05 · Nhồi lệnh &amp; rủi ro Prop Firm</span></div>
+<div class="vid" data-title="Alert và JSON webhook" data-yt=""><span data-i18n="g206">06 · Alert &amp; JSON webhook</span></div>
+</div>
+</section>
+<section id="su-co">
+<h2 data-i18n="g207">10. Khắc phục sự cố</h2>
+<div class="tbl"><table><tbody>
+<tr><td data-i18n="g208">Không thấy chỉ báo</td><td data-i18n="g209">Kiểm tra email kích hoạt, tải lại TradingView, tìm trong tab Invite-only scripts. Username phải đúng với username đã đăng ký.</td></tr>
+<tr><td data-i18n="g210">Rất ít tín hiệu</td><td data-i18n="g211">Thị trường đang sideway (vùng bão), hoặc đang dùng Loại 1, hoặc Score mode đang Lọc.</td></tr>
+<tr><td data-i18n="g212">Quá nhiều nhãn</td><td data-i18n="g213">Chuyển sang Clean, giảm số lệnh tối đa, hoặc dùng Loại 1.</td></tr>
+<tr><td data-i18n="g214">Mây đổi màu liên tục</td><td data-i18n="g215">Khung quá nhỏ (khung giây). Thử M1–M5.</td></tr>
+<tr><td data-i18n="g216">Volume báo EXT chưa map</td><td data-i18n="g217">Preset CFD chưa nhận diện được mã. Chuyển Custom và nhập mã Futures tương ứng.</td></tr>
+</tbody></table></div>
+<p data-i18n="g218" style="margin-top:14px">Cần hỗ trợ thêm: Telegram <span class="mono">@kenvinhoang</span>.</p>
+</section>
+</div>
+</div>
 </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <div class="ft">
-      <a class="kz-logo" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#FF1744"/></svg><span>KZ BABYBUMP1234 CLOUD</span></a>
-      <nav aria-label="Liên kết chân trang"><a href="./">Trang chủ</a><a href="./#bang-gia">Bảng giá</a><a href="./#faq">FAQ</a><a href="./#chinh-sach">Điều khoản</a><a href="https://aurora.kenvinzone.com/">AURORA</a><a href="https://kenvinzone.com/">KenvinZone</a></nav>
-    </div>
-    <div class="ft2"><span>© 2026 KenvinZone Systems · Tác giả: Trader KenvinHoang.</span><p>Công cụ phân tích kỹ thuật, không phải lời khuyên đầu tư. Giao dịch tài chính có rủi ro mất vốn.</p></div>
-  </div>
+<div class="wrap">
+<div class="ft">
+<a class="kz-logo" data-i18n="g219" href="./"><svg aria-hidden="true" viewbox="0 0 28 28"><rect fill="#101D35" height="28" rx="8" width="28"></rect><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><circle cx="24" cy="7" fill="#FF1744" r="2.4"></circle></svg><span>KZ BABYBUMP1234 CLOUD</span></a>
+<nav aria-label="Liên kết chân trang" data-i18n-aria="Footer links"><a data-i18n="g220" href="./">Trang chủ</a><a data-i18n="g221" href="./#bang-gia">Bảng giá</a><a data-i18n="g222" href="./#faq">FAQ</a><a data-i18n="g223" href="./#chinh-sach">Điều khoản</a><a data-i18n="g224" href="https://aurora.kenvinzone.com/">AURORA</a><a data-i18n="g225" href="https://kenvinzone.com/">KenvinZone</a></nav>
+</div>
+<div class="ft2"><span data-i18n="g226">© 2026 KenvinZone Systems · Tác giả: Trader KenvinHoang.</span><p data-i18n="g227">Công cụ phân tích kỹ thuật, không phải lời khuyên đầu tư. Giao dịch tài chính có rủi ro mất vốn.</p></div>
+</div>
 </footer>
-<script src="assets/app.js"></script>
-<script src="assets/guide.js"></script>
+<script src="assets/i18n/en-guide.js"></script><script src="assets/app.js"></script>
+<script src="assets/guide.js"></script><script src="assets/i18n/lang.js"></script>
 </body>
 </html>

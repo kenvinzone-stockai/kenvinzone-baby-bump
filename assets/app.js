@@ -26,6 +26,7 @@ const C={up:'#00E676',dn:'#FF1744',t2u:'#FFD54F',t2d:'#FF8A65',storm:'#8A93A6',g
   cu:'#26A69A',cd:'#EF5350',good:'#4DFFA0',bad:'#FF5C7A',s:['#5EEAD4','#60A5FA','#C084FC','#F472B6']};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function el(t,a,x){let s='<'+t;for(const k in a)s+=' '+k+'="'+a[k]+'"';return s+(x!=null?'>'+x+'</'+t+'>':'/>');}
+const TL=(vi,en)=>document.documentElement.lang==='en'?en:vi;
 const fmtR=v=>(v>=0?'+':'')+v.toFixed(2)+'R';
 function isStorm(D,i){return D.d1[i]!==D.d2[i]||(D.c[i]<=Math.max(D.tsl1[i],D.tsl2[i])&&D.c[i]>=Math.min(D.tsl1[i],D.tsl2[i]));}
 
@@ -79,22 +80,22 @@ function drawChart(D,R,cur,focus,opt){
   for(const i in byBar){const ts=byBar[i],x=X(+i),y=Y(D.l[i])+10;
     const txt=ts.length===4?'BUY':'B'+ts.map(t=>t.k+1).join('·');const w=Math.max(26,txt.length*7.4+10);
     g+=el('path',{d:`M${(x-5).toFixed(1)} ${(y+6).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x+5).toFixed(1)} ${(y+6).toFixed(1)}Z`,fill:'#00A152'});
-    g+='<g>'+el('title',{},'Tín hiệu BUY · Setup '+ts.map(t=>t.k+1).join('·'))+el('rect',{x:(x-w/2).toFixed(1),y:(y+6).toFixed(1),width:w.toFixed(1),height:17,rx:3,fill:'#00A152'})
+    g+='<g>'+el('title',{},TL('Tín hiệu BUY · Setup ','BUY signal · Setup ')+ts.map(t=>t.k+1).join('·'))+el('rect',{x:(x-w/2).toFixed(1),y:(y+6).toFixed(1),width:w.toFixed(1),height:17,rx:3,fill:'#00A152'})
       +el('text',{x:x.toFixed(1),y:(y+18.5).toFixed(1),'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff','font-family':'JetBrains Mono,monospace'},txt)+'</g>';}
   for(const b of R.blocked){if(b.i>last||b.fail[0]==='Setup đang có lệnh')continue;const x=X(b.i),y=Y(D.l[b.i])+12;
-    g+='<g>'+el('title',{},'Tín hiệu bị chặn · '+(b.fail.some(f=>f.indexOf('T-SL2')>=0)?'giá đang trong vùng bão':'xu hướng chưa xác nhận'))
+    g+='<g>'+el('title',{},TL('Tín hiệu bị chặn · ','Blocked signal · ')+(b.fail.some(f=>f.indexOf('T-SL2')>=0)?TL('giá đang trong vùng bão','price inside the storm zone'):TL('xu hướng chưa xác nhận','trend not confirmed')))
       +el('rect',{x:(x-14).toFixed(1),y:y.toFixed(1),width:28,height:16,rx:3,fill:'#2A3142',stroke:'#59627A'})
       +el('text',{x:x.toFixed(1),y:(y+12).toFixed(1),'text-anchor':'middle','font-size':10,fill:'#E5E7EB'},'⛔')+'</g>';}
   // partial + exits
   for(const t of R.trades){if(t.i>last)continue;
     if(t.partial&&t.partial.i<=last){const x=X(t.partial.i),y=Y(t.partial.price);
-      g+='<g>'+el('title',{},'S'+(t.k+1)+' chốt 60% tại +1R')+el('path',{d:`M${x.toFixed(1)} ${(y-6).toFixed(1)}L${(x+6).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y+6).toFixed(1)}L${(x-6).toFixed(1)} ${y.toFixed(1)}Z`,fill:C.good,stroke:'#052e16'})+'</g>';}}
+      g+='<g>'+el('title',{},'S'+(t.k+1)+TL(' chốt 60% tại +1R',' took 60% at +1R'))+el('path',{d:`M${x.toFixed(1)} ${(y-6).toFixed(1)}L${(x+6).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y+6).toFixed(1)}L${(x-6).toFixed(1)} ${y.toFixed(1)}Z`,fill:C.good,stroke:'#052e16'})+'</g>';}}
   const ex={};for(const t of R.trades)if(t.exit&&t.exit.i<=last)(ex[t.exit.i]=ex[t.exit.i]||[]).push(t);
   for(const i in ex){const ts=ex[i],sum=ts.reduce((a,t)=>a+t.res,0),x=X(+i),y=Y(ts[0].exit.price),c=sum>=0?C.good:C.bad;
-    const tip='THOÁT LỆNH · '+ts.length+' lệnh · '+fmtR(sum)+'\n'+ts.map(t=>'S'+(t.k+1)+' · '+fmtR(t.res)).join('\n');
+    const tip=TL('THOÁT LỆNH · ','EXIT · ')+ts.length+TL(' lệnh · ',' trades · ')+fmtR(sum)+'\n'+ts.map(t=>'S'+(t.k+1)+' · '+fmtR(t.res)).join('\n');
     g+='<g class="xm">'+el('title',{},esc(tip))+el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:9,fill:'transparent'})
       +el('path',{d:`M${(x-5).toFixed(1)} ${(y-5).toFixed(1)}L${(x+5).toFixed(1)} ${(y+5).toFixed(1)}M${(x+5).toFixed(1)} ${(y-5).toFixed(1)}L${(x-5).toFixed(1)} ${(y+5).toFixed(1)}`,stroke:c,'stroke-width':2.6,'stroke-linecap':'round'})+'</g>';
-    if(opt.exitText)g+=el('text',{x:(x+10).toFixed(1),y:(y+16).toFixed(1),'font-size':10.5,fill:c,'font-family':'JetBrains Mono,monospace'},ts.length+' lệnh · '+fmtR(sum));}
+    if(opt.exitText)g+=el('text',{x:(x+10).toFixed(1),y:(y+16).toFixed(1),'font-size':10.5,fill:c,'font-family':'JetBrains Mono,monospace'},ts.length+TL(' lệnh · ',' trades · ')+fmtR(sum));}
   // setup timeline (no oscillator): dot where each setup confirms
   if(opt.timeline){const ty=P1+12;
     g+=el('text',{x:L,y:ty+2,fill:C.axis,'font-size':10.5,'font-family':'JetBrains Mono,monospace'},'SETUP ①–④');
@@ -103,21 +104,21 @@ function drawChart(D,R,cur,focus,opt){
       for(let i=1;i<=last;i++){const s=D.sig[k];if(s[i]>0&&s[i-1]<=0)g+=el('circle',{cx:X(i).toFixed(1),cy:yy,r:3.6,fill:C.s[k]});}
       g+=el('text',{x:L+56,y:yy+3.5,fill:C.s[k],'font-size':10,'font-family':'JetBrains Mono,monospace','text-anchor':'end'},String(k+1));}}
   if(cur<n)g+=el('line',{x1:(X(last)+bw/2).toFixed(1),x2:(X(last)+bw/2).toFixed(1),y1:4,y2:P1-4,stroke:'#FFD54F','stroke-width':1,opacity:.5,'stroke-dasharray':'2 3'});
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ nến minh hoạ BABYBUMP 1234">'+g+'</svg>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+TL('Biểu đồ nến minh hoạ BABYBUMP 1234','BABYBUMP 1234 illustrative candlestick chart')+'">'+g+'</svg>';
 }
 
 /* ---------- Hero: terminal slider (full static charts) ---------- */
 const hero=document.getElementById('heroChart');
 if(hero&&window.build){
   const S=[
-    {D:build(SCEN.A),o:{},cap:'US100 · M1 · NHỒI 4 LỆNH',st:['clear','☀ TRỜI QUANG'],info:'4 lệnh · ✕ cắt theo T-SL2',f:[0]},
-    {D:build(SCEN.C),o:{},cap:'US100 · M1 · VÙNG BÃO',st:['storm','⛈ VÙNG BÃO → ☀'],info:'Sideway: tín hiệu bị khoá ⛔',f:[]},
-    {D:build(SCEN.D),o:{noT2Exit:true},cap:'US100 · M1 · GỒNG THEO T-SL',st:['clear','📈 GỒNG TREND'],info:'Runner bám T-SL gốc',f:[]}];
+    {D:build(SCEN.A),o:{},cap:['US100 · M1 · NHỒI 4 LỆNH','US100 · M1 · 4 SCALED ENTRIES'],st:['clear',['☀ TRỜI QUANG','☀ CLEAR SKY']],info:['4 lệnh · ✕ cắt theo T-SL2','4 trades · ✕ cut with T-SL2'],f:[0]},
+    {D:build(SCEN.C),o:{},cap:['US100 · M1 · VÙNG BÃO','US100 · M1 · STORM ZONE'],st:['storm',['⛈ VÙNG BÃO → ☀','⛈ STORM ZONE → ☀']],info:['Sideway: tín hiệu bị khoá ⛔','Sideways: signals locked ⛔'],f:[]},
+    {D:build(SCEN.D),o:{noT2Exit:true},cap:['US100 · M1 · GỒNG THEO T-SL','US100 · M1 · RIDING WITH T-SL'],st:['clear',['📈 GỒNG TREND','📈 RIDING THE TREND']],info:['Runner bám T-SL gốc','Runner trails the base T-SL'],f:[]}];
   S.forEach(x=>x.R=simulate(x.D,x.o));
   let k=0,timer=null;const $=id=>document.getElementById(id);
   const go=n=>{k=(n+S.length)%S.length;const x=S[k];
     hero.innerHTML=drawChart(x.D,x.R,x.D.n,x.f,{h:360,marks:k===1});
-    $('heroCap').textContent=x.cap;$('heroStatus').className='status '+x.st[0];$('heroStatus').textContent=x.st[1];$('heroInfo').textContent=x.info;
+    $('heroCap').textContent=TL(x.cap[0],x.cap[1]);$('heroStatus').className='status '+x.st[0];$('heroStatus').textContent=TL(x.st[1][0],x.st[1][1]);$('heroInfo').textContent=TL(x.info[0],x.info[1]);
     $('heroIdx').textContent=(k+1)+' / '+S.length;
     document.querySelectorAll('#heroDots i').forEach((d,j)=>d.classList.toggle('on',j===k));
     document.querySelectorAll('[data-hs]').forEach((b,j)=>b.setAttribute('aria-selected',j===k?'true':'false'));};
@@ -127,6 +128,7 @@ if(hero&&window.build){
   document.querySelectorAll('[data-hs]').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.hs);start();}));
   const term=$('heroTerm');term.addEventListener('mouseenter',()=>clearInterval(timer));term.addEventListener('mouseleave',start);
   go(0);start();
+  document.addEventListener('kz:lang',()=>go(k));
 }
 
 /* ---------- Hero background: 12 clean-wick candlestick archetypes + Kumo cloud + glowing trajectory ---------- */
@@ -227,6 +229,37 @@ const META={
    {b:45,f:[3],t:'B4 nhồi thêm',x:'Setup ④ xác nhận, thêm lệnh thứ ba trong cùng xu hướng.'},
    {b:49,t:'Lệnh đang chạy',x:'3 lệnh đang mở, mỗi lệnh được quản lý riêng.'}]}
 };
+const META_EN={
+ A:{steps:[
+   {t:"The sky isn't clear yet",x:"Both Trailing lines have just flipped up, but the Setups haven't confirmed momentum. The system stays out."},
+   {t:"B1 · first entry",x:"Setup ① confirms under a clear sky: price is above both Trailing lines and the trend structure. SL sits at T-SL, 1R risk known upfront."},
+   {t:"B2 · second entry",x:"Setup ② confirms. Each Setup has its own trade with its own SL and 1R, never merged."},
+   {t:"B3 · third entry",x:"The trend continues and Setup ③ confirms. Holding 3/4 trades."},
+   {t:"B4 · all 4 entries",x:"Setup ④ (the slowest beat) confirms. The 4-trade same-direction limit is reached."},
+   {t:"S1 hits +1R → take 60%",x:"The first trade reaches 1R: take 60% and move SL to breakeven. The remaining 40% follows the Trailing line."},
+   {t:"S2, S3 are safe too",x:"S2 and S3 reach 1R in turn and move to breakeven. The chain's risk is now almost fully locked."},
+   {t:"✕ Guard line exits",x:"A candle closes below the T-SL2 guard line. All runners exit together at the ✕ — hover the ✕ to see each trade."},
+   {t:"Chain summary",x:"All 4 trades are profitable. See the R table below."}]},
+ B:{steps:[
+   {t:"Bullish pullback",x:"Both Trailing lines have flipped up, price pulls back toward the previous high."},
+   {t:"B1",x:"Setup ① confirms under a clear sky → trade S1."},
+   {t:"B2",x:"Setup ② confirms on the next candle → trade S2."},
+   {t:"Buying pressure fades",x:"Price barely moves further, not yet at 1R. Liquidity is thin."},
+   {t:"✕ Early exit via the Guard line",x:"A candle closes below the guard line: both trades are cut around −0.2R / −0.3R instead of waiting for −1R at the base T-SL."},
+   {t:"⛈ Price slips into the cloud",x:"Setup ③ has just confirmed but price is inside the storm zone → the signal is disabled (⛔)."},
+   {t:"Without the Guard line",x:"Price keeps falling to the base T-SL. Without the guard line, 3 trades would all hit SL at close to −1R each."},
+   {t:"Summary",x:"With the Guard line: about −0.5R in total. Without it: about −2.75R on the same price action."}]},
+ C:{steps:[
+   {t:"⛈ The plane enters the cloud",x:"The two Trailing lines point in opposite directions, price is stuck in between. The cloud turns grey, candles fade."},
+   {t:"⛔ Signal locked",x:"A Setup confirms, but price is in the storm zone so no trade is opened."},
+   {t:"⛔ Locked again",x:"The range continues. This is where most trend-following systems get stopped out again and again."},
+   {t:"⛔ Pressing the cloud edge",x:"Price touches the upper edge but hasn't closed outside → still locked."},
+   {t:"☀ Out of the cloud",x:"A candle closes above the guard line, both lines point up. The cloud turns green: clear sky."},
+   {t:"B2·B3 enter",x:"Setups confirm as soon as the sky clears → entries right as the new trend begins."},
+   {t:"B4 adds on",x:"Setup ④ confirms, adding a third trade in the same trend."},
+   {t:"Trades running",x:"3 trades open, each managed on its own."}]}
+};
+const stepTxt=(sc,k)=>{const s=META[sc].steps[k];if(document.documentElement.lang!=='en')return s;const e=META_EN[sc].steps[k];return {t:e.t,x:e.x};};
 const rpChart=document.getElementById('rpChart');
 if(rpChart&&window.build){
   const cache={};for(const k of ['A','B','C']){const D=build(SCEN[k]);cache[k]={D,R:simulate(D),R2:k==='B'?simulate(D,{noT2:true}):null};}
@@ -241,29 +274,29 @@ if(rpChart&&window.build){
       let val,stText;
       if(isClosed){
         val=t.res;tot+=val;closedN++;
-        stText=t.exit.why.indexOf('T-SL2')>=0?'Guard line ✕':t.exit.why.indexOf('[6]')>=0?'Đảo xu hướng':'Stop';
+        stText=t.exit.why.indexOf('T-SL2')>=0?'Guard line ✕':t.exit.why.indexOf('[6]')>=0?TL('Đảo xu hướng','Trend flip'):'Stop';
       }else{
         openN++;
         const rawR=(D.c[barIdx]-t.entry)/t.R;
         val=hasPartial?0.6+0.4*rawR:rawR;tot+=val;
-        stText='<span style="color:var(--bb-up)">Đang chạy</span>';
+        stText='<span style="color:var(--bb-up)">'+TL('Đang chạy','Running')+'</span>';
       }
       rows+='<tr><td style="color:'+C.s[t.k]+'">S'+(t.k+1)+'</td><td>'+(hasPartial?'60% @1R ✓':'—')+'</td><td>'+stText+'</td><td class="r '+(val>=0?'up':'dn')+'">'+fmtR(val)+(isClosed?'':'*')+'</td></tr>';
     }
     if(!rows){
-      rows='<tr><td colspan="4" class="muted" style="white-space:normal;padding:12px 8px">Chưa có lệnh nào mở ở nến '+curBar+' — hệ thống đang đứng ngoài chờ xác nhận.</td></tr>';
+      rows='<tr><td colspan="4" class="muted" style="white-space:normal;padding:12px 8px">'+TL('Chưa có lệnh nào mở ở nến '+curBar+' — hệ thống đang đứng ngoài chờ xác nhận.','No trades open at candle '+curBar+' — the system is waiting outside for confirmation.')+'</td></tr>';
     }
-    const totLabel=closedN&&!openN?('Tổng '+closedN+' lệnh đã đóng'):openN&&!closedN?('Đang mở '+openN+' lệnh (tạm tính*)'):closedN&&openN?('Tổng '+closedN+' đóng · '+openN+' mở*'):'Trạng thái hiện tại';
-    let h='<table><thead><tr><th>Lệnh</th><th>Chốt 1 phần</th><th>Thoát</th><th class="r">Kết quả</th></tr></thead><tbody>'+rows+
+    const totLabel=closedN&&!openN?TL('Tổng '+closedN+' lệnh đã đóng','Total '+closedN+' closed trades'):openN&&!closedN?TL('Đang mở '+openN+' lệnh (tạm tính*)',openN+' open trades (provisional*)'):closedN&&openN?TL('Tổng '+closedN+' đóng · '+openN+' mở*','Total '+closedN+' closed · '+openN+' open*'):TL('Trạng thái hiện tại','Current state');
+    let h=TL('<table><thead><tr><th>Lệnh</th><th>Chốt 1 phần</th><th>Thoát</th><th class="r">Kết quả</th></tr></thead><tbody>','<table><thead><tr><th>Trade</th><th>Partial</th><th>Exit</th><th class="r">Result</th></tr></thead><tbody>')+rows+
       '<tr class="tot"><td colspan="3">'+totLabel+'</td><td class="r '+((closedN+openN)?(tot>=0?'up':'dn'):'')+'">'+((closedN+openN)?fmtR(tot):'—')+'</td></tr></tbody></table>';
-    if(R2&&k>=META[sc].steps.length-2){const t2=R2.trades.reduce((a,t)=>a+(t.res||0),0);h+='<p class="hint" style="margin-top:10px">Đối chứng cùng đoạn giá nếu tắt Guard line và lọc mây: <b class="dn">'+R2.trades.length+' lệnh · '+fmtR(t2)+'</b></p>';}
+    if(R2&&k>=META[sc].steps.length-2){const t2=R2.trades.reduce((a,t)=>a+(t.res||0),0);h+='<p class="hint" style="margin-top:10px">'+TL('Đối chứng cùng đoạn giá nếu tắt Guard line và lọc mây: ','Same price action with the Guard line and cloud filter turned off: ')+'<b class="dn">'+R2.trades.length+TL(' lệnh · ',' trades · ')+fmtR(t2)+'</b></p>';}
     $('rpRes').innerHTML=h;};
   const show=()=>{const M=META[sc],s=M.steps[k],{D,R}=cache[sc];
     rpChart.innerHTML=drawChart(D,R,s.b,s.f||[],{h:400,timeline:true});
-    $('rpK').textContent='BƯỚC '+(k+1)+'/'+M.steps.length+' · NẾN '+s.b;$('rpT').textContent=s.t;$('rpX').textContent=s.x;
+    const tx=stepTxt(sc,k);$('rpK').textContent=TL('BƯỚC ','STEP ')+(k+1)+'/'+M.steps.length+TL(' · NẾN ',' · CANDLE ')+s.b;$('rpT').textContent=tx.t;$('rpX').textContent=tx.x;
     $('rpPrev').disabled=k===0;$('rpNext').disabled=k===M.steps.length-1;
-    $('rpDots').innerHTML=M.steps.map((_,j)=>'<button type="button" class="'+(j===k?'on':'')+'" data-j="'+j+'" aria-label="Bước '+(j+1)+'">'+(j+1)+'</button>').join('');
-    const s2=isStorm(D,Math.min(s.b,D.n-1)),st=$('rpStatus');st.className='status '+(s2?'storm':'clear');st.textContent=s2?'⛈ VÙNG BÃO':'☀ TRỜI QUANG';
+    $('rpDots').innerHTML=M.steps.map((_,j)=>'<button type="button" class="'+(j===k?'on':'')+'" data-j="'+j+'" aria-label="'+TL('Bước ','Step ')+(j+1)+'">'+(j+1)+'</button>').join('');
+    const s2=isStorm(D,Math.min(s.b,D.n-1)),st=$('rpStatus');st.className='status '+(s2?'storm':'clear');st.textContent=s2?TL('⛈ VÙNG BÃO','⛈ STORM ZONE'):TL('☀ TRỜI QUANG','☀ CLEAR SKY');
     table(s.b);};
   document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{sc=b.dataset.sc;k=0;
     document.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));show();}));
@@ -272,6 +305,7 @@ if(rpChart&&window.build){
   $('rpAll').onclick=()=>{k=META[sc].steps.length-1;show();};
   $('rpDots').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.j;show();}};
   show();
+  document.addEventListener('kz:lang',show);
 }
 
 
@@ -285,16 +319,17 @@ if(dc&&window.build){
     dc.innerHTML=drawChart(D,R,D.n,[],{h:340,marks:false,exitText:true});
     let rows='',tot=0;
     for(const t of R.trades){const x=res(D,t);tot+=x.v;
-      rows+='<tr><td style="color:'+C.s[t.k]+'">S'+(t.k+1)+'</td><td>'+(t.partial?'60% @1R ✓':'—')+'</td><td>'+(x.open?'Đang gồng theo T-SL':t.exit.why.indexOf('T-SL2')>=0?'✕ Cắt theo T-SL2':t.exit.why.indexOf('Hard')>=0?'SL tại T-SL':'Trailing T-SL')+'</td><td class="r '+(x.v>=0?'up':'dn')+'">'+fmtR(x.v)+(x.open?'*':'')+'</td></tr>';}
-    $('dualRes').innerHTML='<table><thead><tr><th>Lệnh</th><th>Chốt 1 phần</th><th>Thoát</th><th class="r">Kết quả</th></tr></thead><tbody>'+rows+
-      '<tr class="tot"><td colspan="3">Tổng '+R.trades.length+' lệnh</td><td class="r '+(tot>=0?'up':'dn')+'">'+fmtR(tot)+'</td></tr></tbody></table>'+
-      (R.trades.some(t=>t.res==null)?'<p class="hint" style="margin-top:8px">* Lệnh còn mở, tạm tính theo giá đóng cửa cuối.</p>':'');
+      rows+='<tr><td style="color:'+C.s[t.k]+'">S'+(t.k+1)+'</td><td>'+(t.partial?'60% @1R ✓':'—')+'</td><td>'+(x.open?TL('Đang gồng theo T-SL','Riding with T-SL'):t.exit.why.indexOf('T-SL2')>=0?TL('✕ Cắt theo T-SL2','✕ Cut by T-SL2'):t.exit.why.indexOf('Hard')>=0?TL('SL tại T-SL','SL at T-SL'):'Trailing T-SL')+'</td><td class="r '+(x.v>=0?'up':'dn')+'">'+fmtR(x.v)+(x.open?'*':'')+'</td></tr>';}
+    $('dualRes').innerHTML=TL('<table><thead><tr><th>Lệnh</th><th>Chốt 1 phần</th><th>Thoát</th><th class="r">Kết quả</th></tr></thead><tbody>','<table><thead><tr><th>Trade</th><th>Partial</th><th>Exit</th><th class="r">Result</th></tr></thead><tbody>')+rows+
+      '<tr class="tot"><td colspan="3">'+TL('Tổng '+R.trades.length+' lệnh','Total '+R.trades.length+' trades')+'</td><td class="r '+(tot>=0?'up':'dn')+'">'+fmtR(tot)+'</td></tr></tbody></table>'+
+      (R.trades.some(t=>t.res==null)?'<p class="hint" style="margin-top:8px">'+TL('* Lệnh còn mở, tạm tính theo giá đóng cửa cuối.','* Trade still open, valued at the last close.')+'</p>':'');
     $('dualNote').textContent=sc==='D'
-      ?(mode==='guard'?'Nhịp hồi xuyên T-SL2 → cắt sớm, khoá lợi nhuận. Nhưng xu hướng chạy tiếp mà bạn đã ra ngoài.':'Nhịp hồi chưa phá T-SL gốc → giữ lệnh, runner ăn trọn phần tiếp diễn của xu hướng.')
-      :(mode==='guard'?'Vừa vào giá quay đầu → T-SL2 cắt ở khoảng −0.2R / −0.3R.':'Giữ lệnh đến T-SL gốc → mỗi lệnh lỗ gần trọn 1R.');};
+      ?(mode==='guard'?TL('Nhịp hồi xuyên T-SL2 → cắt sớm, khoá lợi nhuận. Nhưng xu hướng chạy tiếp mà bạn đã ra ngoài.','The pullback crosses T-SL2 → early cut, profit locked. But the trend continues after you are out.'):TL('Nhịp hồi chưa phá T-SL gốc → giữ lệnh, runner ăn trọn phần tiếp diễn của xu hướng.','The pullback holds above the base T-SL → the trade stays on and the runner captures the rest of the trend.'))
+      :(mode==='guard'?TL('Vừa vào giá quay đầu → T-SL2 cắt ở khoảng −0.2R / −0.3R.','Price turns right after entry → T-SL2 cuts at about −0.2R / −0.3R.'):TL('Giữ lệnh đến T-SL gốc → mỗi lệnh lỗ gần trọn 1R.','Holding until the base T-SL → each trade loses close to the full 1R.'));};
   document.querySelectorAll('[data-dsc]').forEach(b=>b.addEventListener('click',()=>{sc=b.dataset.dsc;document.querySelectorAll('[data-dsc]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));show();}));
   document.querySelectorAll('[data-dmode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.dmode;document.querySelectorAll('[data-dmode]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));show();}));
   show();
+  document.addEventListener('kz:lang',show);
 }
 
 /* ---------- Prop firm risk calculator ---------- */
@@ -308,17 +343,18 @@ if(cal){
     const wave=pos*risk,ddUsd=acc*dd/100,waveUsd=acc*wave/100,waves=wave>0?Math.floor(dd/wave+1e-9):0,safe=dd*0.5/pos;
     $('rWave').textContent=wave.toFixed(2)+'% · '+money(waveUsd);
     $('rDD').textContent=dd.toFixed(1)+'% · '+money(ddUsd);
-    $('rWaves').textContent=waves+' chuỗi';
-    $('rSafe').textContent='≤ '+safe.toFixed(2)+'% / lệnh';
+    $('rWaves').textContent=waves+TL(' chuỗi',waves===1?' chain':' chains');
+    $('rSafe').textContent='≤ '+safe.toFixed(2)+TL('% / lệnh','% / trade');
     const pct=Math.min(100,wave/dd*100);const m=$('rMeter');m.style.width=pct+'%';
     m.style.background=pct<=50?'var(--bb-up)':pct<=80?'var(--kz-gold)':'var(--bb-dn)';
-    $('rPct').textContent=pct.toFixed(0)+'% giới hạn lỗ ngày';
+    $('rPct').textContent=pct.toFixed(0)+TL('% giới hạn lỗ ngày','% of the daily loss limit');
     const v=$('rVerdict');
-    if(pct<=50){v.className='verdict ok';v.textContent='An toàn: một chuỗi '+pos+' lệnh cùng chạm SL chỉ dùng '+pct.toFixed(0)+'% giới hạn lỗ ngày.';}
-    else if(pct<100){v.className='verdict warn';v.textContent='Cẩn trọng: một chuỗi '+pos+' lệnh thua trọn đã chiếm '+pct.toFixed(0)+'% giới hạn ngày. Nên hạ rủi ro mỗi lệnh.';}
-    else{v.className='verdict bad';v.textContent='Nguy hiểm: một chuỗi '+pos+' lệnh thua trọn sẽ vượt giới hạn lỗ ngày. Hãy giảm rủi ro hoặc số lệnh tối đa.';}
+    if(pct<=50){v.className='verdict ok';v.textContent=TL('An toàn: một chuỗi '+pos+' lệnh cùng chạm SL chỉ dùng '+pct.toFixed(0)+'% giới hạn lỗ ngày.','Safe: a chain of '+pos+' trades all hitting SL uses only '+pct.toFixed(0)+'% of the daily loss limit.');}
+    else if(pct<100){v.className='verdict warn';v.textContent=TL('Cẩn trọng: một chuỗi '+pos+' lệnh thua trọn đã chiếm '+pct.toFixed(0)+'% giới hạn ngày. Nên hạ rủi ro mỗi lệnh.','Caution: a full losing chain of '+pos+' trades already takes '+pct.toFixed(0)+'% of the daily limit. Consider lowering risk per trade.');}
+    else{v.className='verdict bad';v.textContent=TL('Nguy hiểm: một chuỗi '+pos+' lệnh thua trọn sẽ vượt giới hạn lỗ ngày. Hãy giảm rủi ro hoặc số lệnh tối đa.','Danger: a full losing chain of '+pos+' trades would breach the daily loss limit. Reduce risk or the max number of trades.');}
   };
   cal.addEventListener('input',upd);
+  document.addEventListener('kz:lang',upd);
   cal.querySelectorAll('[data-pos]').forEach(b=>b.addEventListener('click',()=>{pos=+b.dataset.pos;
     cal.querySelectorAll('[data-pos]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));upd();}));
   upd();
@@ -342,26 +378,27 @@ if(modal){
   $('fForm').addEventListener('submit',async e=>{
     e.preventDefault();$('fErr').hidden=true;
     const tv=$('fTv').value.trim().replace(/^@/,''),contact=$('fContact').value.trim(),email=$('fEmail').value.trim(),sel=$('fPlan'),plan=sel.options[sel.selectedIndex].text;
-    if(!tv||!contact||!email){err('Vui lòng điền đủ TradingView username, liên hệ và email.');return;}
-    if(!/^[A-Za-z0-9_.\-]{2,40}$/.test(tv)){err('TradingView username chỉ gồm chữ, số, dấu gạch dưới, dấu chấm hoặc gạch ngang.');return;}
-    payload='[ĐĂNG KÝ '+(modal.dataset.product||'BABYBUMP 1234 CLOUD')+']\n• TV ID: '+tv+'\n• Gói: '+plan+'\n• Email: '+email+'\n• Liên hệ: '+contact;
+    if(!tv||!contact||!email){err(TL('Vui lòng điền đủ TradingView username, liên hệ và email.','Please fill in your TradingView username, contact and email.'));return;}
+    if(!/^[A-Za-z0-9_.\-]{2,40}$/.test(tv)){err(TL('TradingView username chỉ gồm chữ, số, dấu gạch dưới, dấu chấm hoặc gạch ngang.','A TradingView username only contains letters, digits, underscores, dots or hyphens.'));return;}
+    payload=TL('[ĐĂNG KÝ ','[SIGN-UP ')+(modal.dataset.product||'BABYBUMP 1234 CLOUD')+']\n• TV ID: '+tv+TL('\n• Gói: ','\n• Plan: ')+plan+'\n• Email: '+email+TL('\n• Liên hệ: ','\n• Contact: ')+contact;
     $('fPayload').textContent=payload;$('fTg').href='https://t.me/kenvinhoang?text='+encodeURIComponent(payload);
     let sent=false;const btn=$('fSubmit');
     if(KZ_FORM_ENDPOINT&&Date.now()-opened>2500){
-      const old=btn.textContent;btn.disabled=true;btn.textContent='Đang gửi…';
+      const old=btn.textContent;btn.disabled=true;btn.textContent=TL('Đang gửi…','Sending…');
       try{const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),15000);
-        const res=await fetch(KZ_FORM_ENDPOINT,{method:'POST',signal:ctrl.signal,body:JSON.stringify({product:'BABYBUMP',plan,tv,email,contact,lang:'vi',page:location.href,website:$('fWeb').value})});
+        const res=await fetch(KZ_FORM_ENDPOINT,{method:'POST',signal:ctrl.signal,body:JSON.stringify({product:'BABYBUMP',plan,tv,email,contact,lang:document.documentElement.lang||'vi',page:location.href,website:$('fWeb').value})});
         clearTimeout(tm);const out=await res.json();
         if(out.ok)sent=true;
-        else if(out.error==='tv'){err('TradingView username không hợp lệ.');btn.disabled=false;btn.textContent=old;return;}
-        else if(out.error==='email'){err('Email không hợp lệ.');btn.disabled=false;btn.textContent=old;return;}
-        else if(out.error==='rate'){err('Bạn đã gửi nhiều lần. Vui lòng thử lại sau 10 phút hoặc nhắn Telegram.');btn.disabled=false;btn.textContent=old;return;}
+        else if(out.error==='tv'){err(TL('TradingView username không hợp lệ.','Invalid TradingView username.'));btn.disabled=false;btn.textContent=old;return;}
+        else if(out.error==='email'){err(TL('Email không hợp lệ.','Invalid email address.'));btn.disabled=false;btn.textContent=old;return;}
+        else if(out.error==='rate'){err(TL('Bạn đã gửi nhiều lần. Vui lòng thử lại sau 10 phút hoặc nhắn Telegram.','Too many attempts. Please try again in 10 minutes or message us on Telegram.'));btn.disabled=false;btn.textContent=old;return;}
       }catch(x){}
       btn.disabled=false;btn.textContent=old;}
     $('fSent').hidden=!sent;$('fManual').hidden=sent;$('fForm').hidden=true;$('fDone').hidden=false;
   });
-  $('fCopy').onclick=()=>{const done=()=>{$('fCopy').textContent='✓ Đã sao chép';setTimeout(()=>$('fCopy').textContent='Sao chép nội dung',2200);};
+  $('fCopy').onclick=()=>{const done=()=>{$('fCopy').textContent=TL('✓ Đã sao chép','✓ Copied');setTimeout(()=>$('fCopy').textContent=TL('Sao chép nội dung','Copy message'),2200);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(payload).then(done,()=>{});};
+  const fc=()=>{$('fCopy').textContent=TL('Sao chép nội dung','Copy message');};fc();document.addEventListener('kz:lang',fc);
   $('fAgain').onclick=()=>{$('fForm').hidden=false;$('fDone').hidden=true;};
 }
 
@@ -428,7 +465,7 @@ if(modal){
   if(copyJson&&jsonPre){
     copyJson.addEventListener('click',()=>{
       const txt=jsonPre.textContent.trim();
-      const done=()=>{copyJson.textContent='✓ Đã sao chép JSON';setTimeout(()=>{copyJson.textContent='📋 Copy JSON';},2200);};
+      const done=()=>{copyJson.textContent=TL('✓ Đã sao chép JSON','✓ JSON copied');setTimeout(()=>{copyJson.textContent='📋 Copy JSON';},2200);};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{});
     });
   }

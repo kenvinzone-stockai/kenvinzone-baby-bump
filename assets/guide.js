@@ -74,7 +74,9 @@
   function txt(parent, x, y, s, attrs) { const t = el('text', Object.assign({ x, y }, attrs), parent); t.textContent = s; return t; }
   const C = { up: 'var(--g-up)', dn: 'var(--g-dn)', tup: 'var(--g-tup)', tdn: 'var(--g-tdn)', t2up: 'var(--g-t2up, var(--g-tup))', t2dn: 'var(--g-t2dn, var(--g-tdn))', storm: 'var(--g-storm)', gold: 'var(--kz-gold)', cyan: 'var(--kz-cyan)', violet: 'var(--kz-violet)', ink: 'var(--g-ink)', mut: 'var(--kz-muted)' };
 
+  const L = (vi, en) => (document.documentElement.lang === 'en' ? en : vi);
   function render(fig, sc) {
+    fig.querySelectorAll('svg,figcaption').forEach((x) => x.remove());
     const d = analyse(sc);
     const c = d.c, n = c.length;
     const marks = typeof sc.marks === 'function' ? sc.marks(d) : sc.marks || [];
@@ -293,8 +295,8 @@
       let sIn = -1, sOut = -1;
       for (let i = 12; i < d.c.length; i++) { if (sIn < 0 && d.storm[i] && !d.storm[i - 1]) sIn = i; if (sIn > 0 && !d.storm[i] && d.storm[i - 1]) { sOut = i; break; } }
       const out = [];
-      if (sIn > 0) out.push({ t: 'label', i: sIn, side: 'dn', text: ['⛈ VÀO BÃO'], kind: 'gray' }, { t: 'block', i: sIn + 5, side: 'up' }, { t: 'block', i: sIn + 12, side: 'dn' });
-      if (sOut > 0) { out.push({ t: 'tag', i: sOut, y: d.c[sOut].h + 2.6, text: '☀ THOÁT BÃO', kind: 'gold' }); const e = clear(d, sOut, 1); if (e > 0) out.push(lb(e, 'BUY', 77, 1), { t: 'bg', i: e, dir: 1 }); }
+      if (sIn > 0) out.push({ t: 'label', i: sIn, side: 'dn', text: [L('⛈ VÀO BÃO', '⛈ STORM IN')], kind: 'gray' }, { t: 'block', i: sIn + 5, side: 'up' }, { t: 'block', i: sIn + 12, side: 'dn' });
+      if (sOut > 0) { out.push({ t: 'tag', i: sOut, y: d.c[sOut].h + 2.6, text: L('☀ THOÁT BÃO', '☀ STORM OUT'), kind: 'gold' }); const e = clear(d, sOut, 1); if (e > 0) out.push(lb(e, 'BUY', 77, 1), { t: 'bg', i: e, dir: 1 }); }
       return out;
     },
   };
@@ -333,7 +335,7 @@
     candles: DATA_TREND(),
     marks: (d) => {
       const a = clear(d, lastFlip(d.t1.dir, 1, 8) + 1, 1);
-      return [lb(a, 'B1·2', 70, 1), { t: 'bg', i: a, dir: 1 }, { t: 'text', i: 40, y: Math.max(...d.c.map((x) => x.h)) + 1.6, text: 'các nhịp hồi sau: không báo lại', color: 'var(--kz-muted)' }];
+      return [lb(a, 'B1·2', 70, 1), { t: 'bg', i: a, dir: 1 }, { t: 'text', i: 40, y: Math.max(...d.c.map((x) => x.h)) + 1.6, text: L('các nhịp hồi sau: không báo lại', 'later pullbacks: no repeat signal'), color: 'var(--kz-muted)' }];
     },
   };
 
@@ -362,15 +364,15 @@
       let t1 = -1; for (let i = e + 1; i < d.c.length; i++) if (d.c[i].h >= p.tp1) { t1 = i; break; }
       const x = nextFlip2(d, Math.max(t1, e) + 1, -1);
       const out = [{ t: 'bg', i: e, dir: 1 }, lb(e, 'BUY', 76, 1), p];
-      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + (p.tp1 - p.entry) * 0.45, text: 'TP1 · chốt 60%', kind: 'win' });
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + (p.tp1 - p.entry) * 0.45, text: L('TP1 · chốt 60%', 'TP1 · take 60%'), kind: 'win' });
       if (mode === 'guard' && x > 0) {
         const R = 0.6 + 0.4 * (d.c[x].c - p.entry) / (p.entry - p.sl);
         out.push({ t: 'x', i: x, y: d.c[x].c, kind: 'win' }, { t: 'text', i: x, y: d.c[x].l - (p.entry - p.sl) * 0.45, text: '✕ T-SL2 · +' + R.toFixed(2) + 'R', color: 'var(--g-up)' });
       }
       if (mode === 'trail') {
         const n = d.c.length - 2;
-        out.push({ t: 'ring', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].c, r: 11 }, { t: 'text', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].l - (p.entry - p.sl) * 0.45, text: 'nhịp hồi: vẫn giữ', color: 'var(--kz-gold)' });
-        out.push({ t: 'tag', i: n - 3, y: d.c[n].h + (p.entry - p.sl) * 0.5, text: '40% còn lại theo T-SL', kind: 'win' });
+        out.push({ t: 'ring', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].c, r: 11 }, { t: 'text', i: x > 0 ? x : 30, y: d.c[x > 0 ? x : 30].l - (p.entry - p.sl) * 0.45, text: L('nhịp hồi: vẫn giữ', 'pullback: still holding'), color: 'var(--kz-gold)' });
+        out.push({ t: 'tag', i: n - 3, y: d.c[n].h + (p.entry - p.sl) * 0.5, text: L('40% còn lại theo T-SL', 'remaining 40% on T-SL'), kind: 'win' });
       }
       return out;
     },
@@ -400,7 +402,7 @@
       let t1 = -1; for (let i = e + 1; i < d.c.length; i++) if (d.c[i].h >= p.tp1) { t1 = i; break; }
       const x = nextFlip2(d, Math.max(t1, e) + 1, -1);
       const out = [{ t: 'bg', i: e, dir: 1 }, lb(e, 'BUY', 77, 1), p];
-      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.45, text: 'TP1 · chốt 60%', kind: 'win' }, { t: 'hline', i0: t1, i1: x > 0 ? x : t1 + 8, y: p.entry + r * 0.04, text: 'SL → hòa vốn', color: 'var(--kz-gold)' });
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.45, text: L('TP1 · chốt 60%', 'TP1 · take 60%'), kind: 'win' }, { t: 'hline', i0: t1, i1: x > 0 ? x : t1 + 8, y: p.entry + r * 0.04, text: L('SL → hòa vốn', 'SL → breakeven'), color: 'var(--kz-gold)' });
       if (x > 0) out.push({ t: 'x', i: x, y: d.c[x].c, kind: 'win' });
       return out;
     },
@@ -408,7 +410,8 @@
 
   /* ---------- vẽ khi cuộn tới ---------- */
   const figs = [...document.querySelectorAll('.gfig[data-fig]')];
-  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: f.dataset.caption }, sc)); f.dataset.done = '1'; } };
+  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: (document.documentElement.lang === 'en' && f.dataset.captionEn) || f.dataset.caption }, sc)); f.dataset.done = '1'; } };
+  document.addEventListener('kz:lang', () => figs.forEach((f) => { if (f.dataset.done) { delete f.dataset.done; draw(f); } }));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), { rootMargin: '400px' });
     figs.forEach((f) => io.observe(f));
@@ -438,6 +441,6 @@
   /* ---------- Copy JSON mẫu ---------- */
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const t = document.getElementById(b.dataset.copy);
-    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = '✓ Đã sao chép'; setTimeout(() => (b.textContent = o), 2000); });
+    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = L('✓ Đã sao chép', '✓ Copied'); setTimeout(() => (b.textContent = o), 2000); });
   }));
 })();
