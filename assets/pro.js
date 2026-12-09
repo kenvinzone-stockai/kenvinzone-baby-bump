@@ -43,6 +43,7 @@ if(host){
   const $=id=>document.getElementById(id);let nIn=0,nOut=0,nPass=0;
   const upd=()=>{$('fcIn').textContent=nIn;$('fcOut').textContent=nOut;$('fcPass').textContent=nPass;};
   const live=$('fcLive');
+  const liveInit=()=>{if(live&&(live.textContent==='đang lọc…'||live.textContent==='filtering…'))live.textContent=L('đang lọc…','filtering…');};liveInit();document.addEventListener('kz:lang',liveInit);
   // deterministic pseudo-random so the illustration is stable
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
   const drop=()=>{
