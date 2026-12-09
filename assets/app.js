@@ -344,7 +344,7 @@ if(modal){
     const tv=$('fTv').value.trim().replace(/^@/,''),contact=$('fContact').value.trim(),email=$('fEmail').value.trim(),sel=$('fPlan'),plan=sel.options[sel.selectedIndex].text;
     if(!tv||!contact||!email){err('Vui lòng điền đủ TradingView username, liên hệ và email.');return;}
     if(!/^[A-Za-z0-9_.\-]{2,40}$/.test(tv)){err('TradingView username chỉ gồm chữ, số, dấu gạch dưới, dấu chấm hoặc gạch ngang.');return;}
-    payload='[ĐĂNG KÝ BABYBUMP 1234 CLOUD]\n• TV ID: '+tv+'\n• Gói: '+plan+'\n• Email: '+email+'\n• Liên hệ: '+contact;
+    payload='[ĐĂNG KÝ '+(modal.dataset.product||'BABYBUMP 1234 CLOUD')+']\n• TV ID: '+tv+'\n• Gói: '+plan+'\n• Email: '+email+'\n• Liên hệ: '+contact;
     $('fPayload').textContent=payload;$('fTg').href='https://t.me/kenvinhoang?text='+encodeURIComponent(payload);
     let sent=false;const btn=$('fSubmit');
     if(KZ_FORM_ENDPOINT&&Date.now()-opened>2500){
