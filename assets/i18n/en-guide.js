@@ -1,13 +1,13 @@
 /* Bản tiếng Anh cho huong-dan.html — sửa câu chữ tại đây. Key = data-i18n trong HTML. */
-window.KZ_META_EN={"t": "KZ BABYBUMP1234 CLOUD user guide", "d": "How to use KZ BABYBUMP1234 CLOUD on TradingView: setup, reading the cloud and storm zone, signal labels, Dashboard, Settings, scalper workflow and Prop Firm risk."};
+window.KZ_META_EN={"t": "KZ BABYBUMP CLOUD SCALPER STANDARD user guide", "d": "How to use KZ BABYBUMP CLOUD SCALPER STANDARD on TradingView: setup, reading the cloud and storm zone, signal labels, Dashboard, Settings, scalper workflow and Prop Firm risk."};
 window.KZ_I18N_EN={
 "g3": "Home",
 "g4": "Setup",
 "g5": "Reading the chart",
 "g8": "Workflow",
 "g11": "3-day free trial",
-"g12": "<i></i>User guide · V1.6 · illustrated",
-"g13": "KZ BABYBUMP1234 CLOUD user guide",
+"g12": "<i></i>User guide · V1.7 · illustrated",
+"g13": "KZ BABYBUMP CLOUD SCALPER STANDARD user guide",
 "g14": "From adding the indicator to your chart to the daily entry, scaling and exit workflow. One read is enough to get started; the Settings section is for reference when needed.",
 "g15": "CONTENTS",
 "g16": "1. Quick setup",
@@ -20,7 +20,7 @@ window.KZ_I18N_EN={
 "g26": "10. Troubleshooting",
 "g27": "1. Quick setup",
 "g28": "Sign up on the <a href=\"./#bang-gia\">home page</a> and wait for the Invite-only access confirmation email.",
-"g29": "On TradingView open <kbd>Indicators</kbd> → <kbd>Invite-only scripts</kbd> tab → choose <b>KZ BABYBUMP1234 CLOUD</b>.",
+"g29": "On TradingView open <kbd>Indicators</kbd> → <kbd>Invite-only scripts</kbd> tab → choose <b>KZ BABYBUMP CLOUD SCALPER STANDARD</b>.",
 "g30": "Open Settings and choose the right <b>⚙ MARKET PRESET</b> for your market:",
 "g31": "<b>FOREX MODE</b>: currency pairs, two-way trading, tick volume.",
 "g32": "<b>CFD MODE</b>: gold, indices (US100, US30, US500…), oil. Volume taken from the matching Futures contract.",

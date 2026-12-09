@@ -1,5 +1,5 @@
 /* Bản tiếng Anh cho index.html — sửa câu chữ tại đây. Key = data-i18n trong HTML. */
-window.KZ_META_EN={"t": "KZ BABYBUMP1234 CLOUD — Professional scalper for Prop Firms & Futures on TradingView", "d": "KZ BABYBUMP1234 CLOUD: a TradingView scalping system with a Kumo cloud between two Trailing lines, a storm zone that locks signals in sideways markets, 4-Setup scaling and early exits with a Guard line. Built for Prop Firm, Futures and Pro Scalper traders."};
+window.KZ_META_EN={"t": "KZ BABYBUMP CLOUD SCALPER STANDARD — Professional scalper for Prop Firms & Futures on TradingView", "d": "KZ BABYBUMP CLOUD SCALPER STANDARD: a TradingView scalping system with a Kumo cloud between two Trailing lines, a storm zone that locks signals in sideways markets, 4-Setup scaling and early exits with a Guard line. Built for Prop Firm, Futures and Pro Scalper traders."};
 window.KZ_I18N_EN={
 "h3": "Storm cloud",
 "h4": "System",
@@ -11,7 +11,7 @@ window.KZ_I18N_EN={
 "h14": "TradingView Invite-only license",
 "h16": " <span class=\"h-l1\">Scalp under <span class=\"h-hl\">clear skies</span></span> <span class=\"h-l2\">stay out when the storm rolls in</span>",
 "h17": "<span class=\"g1\">Scale in with the trend</span><span class=\"dot\">·</span><span class=\"g2\">Cut losses before a full stop-out</span>",
-"h18": "<b>KZ BABYBUMP1234 CLOUD</b> is a TradingView scalping system built for <span class=\"c1\">Prop Firm, Futures and Pro Scalper traders</span>: a Kumo cloud between two Trailing lines <span class=\"c3\">locks every signal during sideways markets</span>, scales in on <span class=\"c1\">4 Setup beats</span> when the trend is clear, and manages trades with <span class=\"c2\">2 Stop lines</span> — cut early or ride the trend.",
+"h18": "<b>KZ BABYBUMP CLOUD SCALPER STANDARD</b> is a TradingView scalping system built for <span class=\"c1\">Prop Firm, Futures and Pro Scalper traders</span>: a Kumo cloud between two Trailing lines <span class=\"c3\">locks every signal during sideways markets</span>, scales in on <span class=\"c1\">4 Setup beats</span> when the trend is clear, and manages trades with <span class=\"c2\">2 Stop lines</span> — cut early or ride the trend.",
 "h19": "<span>⛈</span>Storm zone locks signals",
 "h20": "<span>①</span>4-Setup scaling",
 "h21": "<span>🛡</span>2 Stop lines",
@@ -61,7 +61,7 @@ window.KZ_I18N_EN={
 "h69": "Adding to losers, or adding positions without their own SL. Risk piles up into one big loss.",
 "h70": "Core idea",
 "h71": "Planes don't take off into thunderclouds.",
-"h72": "Flying through a charged cloud, a plane shakes and becomes hard to control. Markets work the same way: when price slips between the two Trailing lines, it is an accumulation phase pulling both ways. BABYBUMP1234 CLOUD detects this zone, paints it as a storm cloud and <b style=\"color:var(--kz-strong)\">disables every signal</b> inside it.",
+"h72": "Flying through a charged cloud, a plane shakes and becomes hard to control. Markets work the same way: when price slips between the two Trailing lines, it is an accumulation phase pulling both ways. BABYBUMP STANDARD detects this zone, paints it as a storm cloud and <b style=\"color:var(--kz-strong)\">disables every signal</b> inside it.",
 "h73": "<span>☀</span>Clear sky · trading allowed",
 "h74": "Price is outside the cloud and both Trailing lines point the same way. The cloud takes the trend colour (green up, red down) and acts as a support / resistance buffer.",
 "h75": "BUY / SELL signals allowed",
@@ -114,7 +114,7 @@ window.KZ_I18N_EN={
 "h126": "Group <b style=\"color:var(--kz-strong)\">①b T-SL2</b> → option <b class=\"mono\">\"Exit when a candle closes across T-SL2\"</b>. <span class=\"up\">On</span> (default) = dynamic stop, early cut with T-SL2. <span class=\"gold\">Off</span> = ride the trade, Stop and trailing on the base T-SL. The entry filters (cloud and storm zone) stay the same either way.",
 "h127": "Replay candle by candle",
 "h128": "Watch the system enter, scale in and exit",
-"h129": "Three scenarios rebuilt with the exact rules of BABYBUMP1234 CLOUD. Press <b style=\"color:var(--kz-strong)\">Next ▶</b> to step through. Hover over a ✕ to see each trade's result.",
+"h129": "Three scenarios rebuilt with the exact rules of BABYBUMP STANDARD. Press <b style=\"color:var(--kz-strong)\">Next ▶</b> to step through. Hover over a ✕ to see each trade's result.",
 "h130": "Clean trend · 4 entries<small>1 trend · 4 Setups</small>",
 "h131": "Reversal after entry<small>Guard line cuts early</small>",
 "h132": "Sideways inside the storm<small>Every signal locked</small>",
@@ -188,7 +188,7 @@ window.KZ_I18N_EN={
 "h216": "Send your TradingView username",
 "h217": "Choose a plan and enter your TradingView username. The request goes to the administrator to grant Invite-only access.",
 "h218": "Add the indicator to your chart",
-"h219": "Go to Indicators → Invite-only scripts → choose <b class=\"mono\">KZ BABYBUMP1234 CLOUD</b>.",
+"h219": "Go to Indicators → Invite-only scripts → choose <b class=\"mono\">KZ BABYBUMP CLOUD SCALPER STANDARD</b>.",
 "h220": "Pick a Preset &amp; trade",
 "h221": "Choose the Market Preset for your market. Trade only under clear skies, stay out when there's a storm.",
 "h222": "New · PRO product line",
@@ -200,7 +200,7 @@ window.KZ_I18N_EN={
 "h228": "<b>★2</b>Intraday bias",
 "h229": "<b>★3</b>NFP · CPI · FOMC news shield",
 "h230": "<b>⚡</b>EA-grade exits",
-"h232": "KZ BABYBUMP1234 CLOUD license · Standard",
+"h232": "KZ BABYBUMP CLOUD SCALPER STANDARD license · Standard",
 "h233": "Renew manually when you want to continue, no automatic charges. Want a higher filter layer? See the <a href=\"pro.html#bang-gia\">PRO plans</a>.",
 "h234": "FREE",
 "h235": "Standard Trial — 3-day free trial",
@@ -266,7 +266,7 @@ window.KZ_I18N_EN={
 "h302": "Technical FAQ",
 "h303": "Frequently asked questions",
 "h304": "1. Does the indicator place trades automatically on MT5 or my broker?",
-"h305": "<b>No.</b> KZ BABYBUMP1234 CLOUD is an analysis indicator on TradingView. You make the decisions and place the orders. If you want automation, the indicator sends JSON alerts that you can connect to third-party webhook bridge software.",
+"h305": "<b>No.</b> KZ BABYBUMP CLOUD SCALPER STANDARD is an analysis indicator on TradingView. You make the decisions and place the orders. If you want automation, the indicator sends JSON alerts that you can connect to third-party webhook bridge software.",
 "h306": "2. Do signals repaint?",
 "h307": "BUY / SELL labels are only created once the candle has <b>closed</b>. A labelled candle stays labelled, and an unlabelled candle never gains a label later. Swing points used by the Trailing line are only counted once confirmed and never shift back into the past. Multi-timeframe data comes from closed candles.",
 "h308": "While a candle is still forming, the cloud colour, Trailing lines and Dashboard move with price. That is a live update; signals are only locked in at the candle close.",
@@ -299,14 +299,14 @@ window.KZ_I18N_EN={
 "h335": "Refund policy",
 "h336": "Because you get a free trial to verify the indicator before buying, paid plans are non-refundable once access has been activated. If activation fails due to an error on our side, you will receive a full refund.",
 "h337": "Disclaimer",
-"h338": "KZ BABYBUMP1234 CLOUD is a technical analysis and learning tool, <b>not investment advice</b>, not an account management service and not a profit guarantee. Interactive charts on this page are illustrations built on the system rules; screenshots illustrate the interface. Statistics are calculated on historical data, exclude trading costs, and do not guarantee future results. Trading Forex, CFDs, Futures, stocks and crypto carries a risk of loss. You are fully responsible for your own trading decisions.",
+"h338": "KZ BABYBUMP CLOUD SCALPER STANDARD is a technical analysis and learning tool, <b>not investment advice</b>, not an account management service and not a profit guarantee. Interactive charts on this page are illustrations built on the system rules; screenshots illustrate the interface. Statistics are calculated on historical data, exclude trading costs, and do not guarantee future results. Trading Forex, CFDs, Futures, stocks and crypto carries a risk of loss. You are fully responsible for your own trading decisions.",
 "h340": "Storm cloud",
 "h341": "Chart",
 "h342": "Pricing",
 "h344": "Guide",
 "h345": "Terms",
 "h350": "© 2026 KenvinZone Systems · Author: Trader KenvinHoang.",
-"h351": "Risk warning: trading financial instruments (Forex, CFDs, Futures, stocks, crypto) carries a risk of losing capital. KZ BABYBUMP1234 CLOUD is a technical analysis tool, not investment advice.",
+"h351": "Risk warning: trading financial instruments (Forex, CFDs, Futures, stocks, crypto) carries a risk of losing capital. KZ BABYBUMP CLOUD SCALPER STANDARD is a technical analysis tool, not investment advice.",
 "h352": "🎬 Candle replay",
 "h353": "🛡 2 Stop lines",
 "h354": "🧮 Prop risk",
@@ -333,5 +333,5 @@ window.KZ_I18N_EN={
 "x_fManual": "Your request has been created. Please send the message below to the administrator to complete access."
 };
 KZ_I18N_EN.h240="Standard 1 Month";
-KZ_I18N_EN.x_regTitle="KZ BABYBUMP1234 CLOUD access request";
+KZ_I18N_EN.x_regTitle="KZ BABYBUMP CLOUD SCALPER STANDARD access request";
 KZ_I18N_EN.x_fSent="✓ Request sent! KenvinZone will grant access on TradingView as soon as possible. Check your email (including Spam). If urgent, message us on Telegram.";
