@@ -5,6 +5,7 @@ Website tĩnh (HTML/CSS/JS thuần, không cần build) cho dòng sản phẩm B
 ## Cấu trúc
 - `index.html` — trang chủ (hero tự chạy, mây bão, 4 lớp hệ thống, tua từng nến, 2 kiểu tín hiệu, quản lý lệnh, công cụ rủi ro Prop Firm, ảnh thực tế, bảng giá, so sánh AURORA, FAQ, điều khoản, form đăng ký)
 - `huong-dan.html` — cẩm nang sử dụng
+- `pro.html` — trang dòng sản phẩm BABYBUMP PRO V2.0 (`assets/pro.css`, `assets/pro.js`). Cố ý không công bố tham số / công thức lọc.
 - `assets/site.css` — giao diện chung (sáng / tối)
 - `assets/engine.js` — dữ liệu & mô phỏng 3 kịch bản cho biểu đồ minh hoạ
 - `assets/app.js` — theme, menu, biểu đồ, công cụ rủi ro, form đăng ký
@@ -26,3 +27,7 @@ Website tĩnh (HTML/CSS/JS thuần, không cần build) cho dòng sản phẩm B
 
 ## Giá (USD, tỷ giá tham khảo 26.000)
 Trial 3 ngày · 1 tháng $79 · 3 tháng $201 · 6 tháng $374 · 1 năm $654 · 3 năm $1.422
+
+## Giá PRO (đề xuất, USD)
+Trial 3 ngày · 1 tháng $129 · 3 tháng $339 · 6 tháng $599 · 1 năm $990 · nâng cấp từ Classic: tư vấn qua Telegram.
+Form PRO gửi cùng endpoint với `product: "BABYBUMP"`, tên gói bắt đầu bằng "PRO" để phân biệt; tiêu đề tin nhắn lấy từ `data-product` của `#regModal`.

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<script>(function(){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/),t=m?m[1]:null;try{t=t||localStorage.getItem("kz-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KZ BABYBUMP CLOUD PRO V2.0 — Tầng lọc thứ hai cho Scalper chuyên nghiệp</title>
+<meta name="description" content="BABYBUMP PRO V2.0: phiên bản cao cấp của KZ BABYBUMP CLOUD trên TradingView. Thêm ba lớp lọc độc quyền (bối cảnh khung lớn, thiên hướng trong ngày, lá chắn tin vĩ mô) và chế độ thoát lệnh EA-grade. Ít tín hiệu hơn, chọn lọc hơn, drawdown thấp hơn.">
+<meta name="theme-color" content="#070F1D">
+<meta property="og:type" content="product">
+<meta property="og:title" content="KZ BABYBUMP CLOUD PRO V2.0 — Chỉ vào lệnh khi cả bức tranh lớn đồng ý">
+<meta property="og:description" content="Ba lớp lọc độc quyền phía trên hệ thống BABYBUMP: bối cảnh khung lớn, thiên hướng trong ngày, lá chắn tin NFP · CPI · FOMC. Kiểm định bằng EA trên Vàng và Nasdaq.">
+<meta property="og:image" content="https://babybump.kenvinzone.com/assets/chart-m1-cloud.jpg">
+<meta property="og:url" content="https://babybump.kenvinzone.com/pro.html">
+<link rel="canonical" href="https://babybump.kenvinzone.com/pro.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23070F1D'/%3E%3Cpath d='M4 20C8 20 9 9 14 9s6 11 10 11' stroke='%23F3BE62' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pro.css">
+</head>
+<body class="pro">
+<div id="bbProgress" aria-hidden="true"></div>
+
+<header class="kz-hd" id="kzHeader">
+  <div class="kz-hd-in">
+    <div class="kz-brand">
+      <a class="kz-logo" href="https://kenvinzone.com/" aria-label="KenvinZone, trang chủ hệ sinh thái"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#00E676" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#FF1744"/></svg><span>KenvinZone</span></a>
+      <a class="kz-prod pro-prod" href="#top">BABYBUMP <b>PRO</b></a>
+    </div>
+    <nav class="kz-nav" id="kzNav" aria-label="Menu chính">
+      <a href="#ba-lop-loc">3 lớp lọc PRO</a>
+      <a href="#kiem-dinh">Kiểm định</a>
+      <a href="#so-sanh">Classic vs PRO</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="#faq">FAQ</a>
+      <a href="./">BABYBUMP Classic</a>
+      <a class="x" href="https://aurora.kenvinzone.com/">AURORA ↗</a>
+    </nav>
+    <div class="kz-hd-r">
+      <button class="kz-theme" id="kzTheme" type="button" aria-label="Đổi giao diện sáng / tối" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="btn btn-pro btn-sm" type="button" data-plan="pro-trial">Dùng thử PRO 3 ngày</button>
+      <button class="kz-menu" id="kzMenu" type="button" aria-controls="kzNav" aria-expanded="false" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero2 pro-hero">
+  <canvas id="bbCanvas" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="badge-live pro-badge"><span class="pulse"></span><b>Dòng PRO · Invite-only</b><span class="v">· KZ BABYBUMP CLOUD PRO V2.0</span></div>
+      <h1 class="h-title">
+        <span class="h-l1">Classic cho bạn <span class="h-hl">tín hiệu</span>.</span>
+        <span class="h-l2">PRO chỉ giữ lại tín hiệu <span class="pro-hl">đáng vào</span>.</span>
+      </h1>
+      <p class="h-tag"><span class="g1">Tầng lọc thứ hai</span><span class="dot">·</span><span class="pro-g">Chỉ vào lệnh khi cả bức tranh lớn đồng ý</span></p>
+      <p class="h-desc"><b>BABYBUMP PRO V2.0</b> giữ nguyên toàn bộ hệ thống BABYBUMP mà bạn đã quen: mây bão, 4 Setup, 2 đường Stop. Phía trên đó, PRO đặt thêm <span class="c2">ba lớp lọc độc quyền</span> để loại những tín hiệu <span class="c3">đi ngược bối cảnh lớn, ngược hướng trong ngày hoặc rơi vào ngày tin vĩ mô</span>. Kết quả: ít lệnh hơn, mỗi lệnh có lý do rõ hơn.</p>
+      <ul class="h-chips pro-chips" aria-label="Thành phần PRO">
+        <li><span>★1</span>Bối cảnh khung lớn</li>
+        <li><span>★2</span>Thiên hướng trong ngày</li>
+        <li><span>★3</span>Lá chắn tin vĩ mô</li>
+        <li><span>⚡</span>Thoát lệnh EA-grade</li>
+      </ul>
+      <div class="h-cta">
+        <button class="btn btn-pro btn-lg" type="button" data-plan="pro-trial">Dùng thử PRO 3 ngày <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <a class="btn btn-ghost btn-lg" href="#kiem-dinh">Xem kết quả kiểm định</a>
+      </div>
+      <div class="h-micro"><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Bao gồm toàn bộ BABYBUMP Classic</span><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Không vẽ lại tín hiệu</span><span><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>Kiểm định bằng EA trên Vàng &amp; Nasdaq</span></div>
+    </div>
+    <div class="h-stage">
+      <div class="funnel-card" id="funnelCard">
+        <div class="fc-bar"><span class="pulse gold"></span><b>PRO FILTER STACK</b><span class="fc-live" id="fcLive">đang lọc…</span></div>
+        <div id="funnel" aria-hidden="true"></div>
+        <div class="fc-foot">
+          <div><span class="k">Tín hiệu Classic</span><b class="mono" id="fcIn">0</b></div>
+          <div><span class="k">Bị PRO loại</span><b class="mono dn" id="fcOut">0</b></div>
+          <div><span class="k">Tín hiệu PRO</span><b class="mono gold" id="fcPass">0</b></div>
+        </div>
+        <p class="fc-cap">Minh hoạ cơ chế lọc · không phải dữ liệu giao dịch</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker pro-ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="tk">★1 BỐI CẢNH KHUNG LỚN · <b>chỉ giao dịch cùng chiều</b></span><span class="tk">★2 THIÊN HƯỚNG NGÀY · <b>không đánh ngược phiên</b></span><span class="tk">★3 LÁ CHẮN TIN · <b class="dn">NFP · CPI · FOMC</b></span><span class="tk">⚡ THOÁT LỆNH · <b>EA-grade</b></span><span class="tk">DASHBOARD · <b>dòng ★ PRO trực tiếp</b></span><span class="tk">ALERT · <b>📰 sắp ra tin lớn</b></span><span class="tk">CLASSIC BÊN TRONG · <b>mây bão · 4 Setup · 2 Stop</b></span>
+    <span class="tk">★1 BỐI CẢNH KHUNG LỚN · <b>chỉ giao dịch cùng chiều</b></span><span class="tk">★2 THIÊN HƯỚNG NGÀY · <b>không đánh ngược phiên</b></span><span class="tk">★3 LÁ CHẮN TIN · <b class="dn">NFP · CPI · FOMC</b></span><span class="tk">⚡ THOÁT LỆNH · <b>EA-grade</b></span><span class="tk">DASHBOARD · <b>dòng ★ PRO trực tiếp</b></span><span class="tk">ALERT · <b>📰 sắp ra tin lớn</b></span><span class="tk">CLASSIC BÊN TRONG · <b>mây bão · 4 Setup · 2 Stop</b></span>
+  </div>
+</div>
+
+<!-- ================= WHY ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow pro-eb">Vì sao cần tầng lọc thứ hai</span>
+      <h2>Trời quang ở khung nhỏ chưa chắc là trời quang thật.</h2>
+      <p>Mây bão của BABYBUMP đã chặn phần lớn các pha sideway. Nhưng khi tác giả mổ xẻ những ngày thua sâu nhất của hệ thống trên dữ liệu một năm, ba nguyên nhân lặp đi lặp lại đều nằm <b style="color:var(--kz-strong)">ngoài tầm nhìn của khung thời gian đang giao dịch</b>.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="tag dn">Nguyên nhân 1</span><h3>Đánh thuận khung nhỏ, ngược khung lớn</h3><p>Khung M1 báo trời quang, nhưng bức tranh lớn hơn vẫn đang đi chiều ngược lại. Lệnh vào đúng luật, rồi bị dòng chảy lớn cuốn ngược.</p></div>
+      <div class="card"><span class="tag dn">Nguyên nhân 2</span><h3>Bắt ngược hướng mà phiên đã chọn</h3><p>Những ngày thị trường đã có hướng rõ, các nhịp hồi ngược chiều sinh ra tín hiệu đẹp trên chart nhưng tỷ lệ thất bại cao bất thường.</p></div>
+      <div class="card"><span class="tag dn">Nguyên nhân 3</span><h3>Giao dịch trong ngày có tin vĩ mô</h3><p>Ngày công bố việc làm, lạm phát hay lãi suất Mỹ, biến động và spread tăng vọt. Không hệ thống kỹ thuật nào đoán được con số sẽ ra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 LAYERS ================= -->
+<section class="alt" id="ba-lop-loc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow pro-eb">Ba lớp lọc độc quyền</span>
+      <h2>Mỗi lớp trả lời một câu hỏi mà khung nhỏ không tự trả lời được</h2>
+      <p>Các lớp PRO chạy phía trên bộ lọc mây bão của Classic. Một tín hiệu chỉ xuất hiện khi <b style="color:var(--kz-strong)">tất cả</b> các lớp đồng ý. Khi bị chặn, nhãn ⛔ ghi rõ lớp nào đã chặn để bạn hiểu thị trường đang nói gì.</p>
+    </div>
+    <div class="grid g3 pro-layers">
+      <div class="card layer pro-layer"><div class="sw l1"></div><span class="n">LỚP ★1 · BỐI CẢNH</span><h3>Bối cảnh khung lớn</h3><p class="q">“Bức tranh lớn có đang cùng chiều với lệnh này không?”</p><p>PRO tự đọc trạng thái hệ thống ở khung thời gian cao hơn ngay trên chart bạn đang mở, không cần mở thêm tab. Chỉ cho phép tín hiệu thuận chiều bối cảnh lớn.</p><ul class="ticks"><li>Tự chọn khung tham chiếu phù hợp</li><li>Chỉ dùng dữ liệu nến khung lớn đã đóng: không vẽ lại</li></ul></div>
+      <div class="card layer pro-layer"><div class="sw l2"></div><span class="n">LỚP ★2 · THIÊN HƯỚNG</span><h3>Thiên hướng trong ngày</h3><p class="q">“Hôm nay thị trường đang nghiêng về phía nào?”</p><p>Mỗi phiên giao dịch có một thiên hướng. PRO chỉ giữ tín hiệu thuận thiên hướng đó và bỏ qua các nhịp bắt ngược, vốn là nguồn thua lỗ lớn nhất của Scalper trong ngày có xu hướng.</p><ul class="ticks"><li>Tính lại tự động mỗi phiên mới</li><li>Có lớp tuỳ chọn bổ sung cho trader muốn chặt hơn</li></ul></div>
+      <div class="card layer pro-layer"><div class="sw l3"></div><span class="n">LỚP ★3 · LÁ CHẮN TIN</span><h3>Lá chắn tin vĩ mô</h3><p class="q">“Hôm nay có tin có thể phá mọi cấu trúc kỹ thuật không?”</p><p>Lịch NFP, CPI và FOMC được tích hợp sẵn. Vào ngày tin, PRO tự đứng ngoài và nhắc đóng lệnh trước giờ công bố. Có thể chọn nghỉ cả ngày hoặc chỉ nghỉ quanh giờ tin.</p><ul class="ticks"><li>Vạch 📰 đánh dấu giờ tin trên chart</li><li>Ô nhập thêm ngày tin tuỳ ý</li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card pro-extra"><span class="tag gold">⚡ Chế độ thoát lệnh EA-grade</span><h3>Thống kê trên chart sát với cách EA thực sự giao dịch</h3><p>Ngoài chế độ thoát lệnh quen thuộc của Classic, PRO có thêm một chế độ thoát lệnh nhanh được hiệu chỉnh song song với EA nội bộ của tác giả. Bật lên, Dashboard thống kê theo đúng cách EA đã được kiểm định.</p></div>
+      <div class="card pro-extra"><span class="tag gold">★ Dashboard &amp; Alert PRO</span><h3>Biết ngay hôm nay có được giao dịch không</h3><p>Dashboard có thêm dòng <b class="mono">★ PRO</b>: trạng thái khung lớn, thiên hướng ngày, và báo <b class="mono">📰 NGHỈ</b> vào ngày có tin. Alert mới báo trước khi tin lớn sắp ra, cùng đầy đủ alert của Classic.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY STRIP ================= -->
+<section id="mot-tuan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow pro-eb">Một tuần với PRO</span>
+      <h2>Không phải ngày nào cũng là ngày để giao dịch</h2>
+      <p>Minh hoạ một tuần điển hình. Classic giao dịch mọi ngày có trời quang. PRO chọn lọc thêm theo bối cảnh và lịch tin, và nói rõ lý do mỗi khi đứng ngoài.</p>
+    </div>
+    <div class="week" id="week">
+      <div class="day ok"><span class="d">THỨ 2</span><span class="s">☀ Được giao dịch</span><span class="w">Bối cảnh lớn và thiên hướng ngày cùng chiều tăng. PRO chỉ giữ tín hiệu BUY.</span></div>
+      <div class="day part"><span class="d">THỨ 3</span><span class="s">◐ Chọn lọc</span><span class="w">Khung lớn đi ngang. Phần lớn tín hiệu bị lớp ★1 chặn, chỉ còn vài nhịp đủ điều kiện.</span></div>
+      <div class="day news"><span class="d">THỨ 4</span><span class="s">📰 FOMC · nghỉ</span><span class="w">Ngày công bố lãi suất. Lớp ★3 khoá cả ngày, nhắc đóng lệnh trước giờ tin.</span></div>
+      <div class="day ok"><span class="d">THỨ 5</span><span class="s">☀ Được giao dịch</span><span class="w">Thị trường chọn hướng giảm sau tin. PRO bỏ qua các nhịp hồi BUY ngược hướng.</span></div>
+      <div class="day news"><span class="d">THỨ 6</span><span class="s">📰 NFP · nghỉ</span><span class="w">Ngày công bố việc làm Mỹ. Đứng ngoài, giữ vốn cho tuần sau.</span></div>
+    </div>
+    <p class="fx">Minh hoạ cơ chế, không phải lịch thật của một tuần cụ thể.</p>
+  </div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section class="alt" id="kiem-dinh">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow pro-eb">Kiểm định bằng EA, không phải bằng lời</span>
+      <h2>Cùng một hệ thống, cùng khối lượng lệnh. Chỉ thêm tầng lọc PRO.</h2>
+      <p>Trước khi đưa vào chỉ báo, các lớp lọc PRO được nghiên cứu và kiểm định bằng EA MT5 nội bộ của tác giả: chạy đồng thời M1, M5, M15, khối lượng cố định, có tính spread. Bảng dưới so sánh logic Classic với logic PRO trên cùng dữ liệu.</p>
+    </div>
+    <div class="ev-tabs" role="tablist" aria-label="Chọn thị trường">
+      <button type="button" role="tab" data-ev="xau" aria-selected="true">Vàng · XAUUSD</button>
+      <button type="button" role="tab" data-ev="nq" aria-selected="false">Nasdaq-100 · US100</button>
+    </div>
+    <div class="grid g4 ev" id="evGrid">
+      <div class="stat pro-stat"><div class="n"><em data-x="−55%" data-n="−49%">−55%</em></div><div class="l">Drawdown lớn nhất so với Classic</div></div>
+      <div class="stat pro-stat"><div class="n"><em data-x="+41%" data-n="Âm → Dương">+41%</em></div><div class="l" data-x="Lợi nhuận ròng so với Classic" data-n="Lợi nhuận ròng: Classic lỗ nhẹ, PRO có lãi">Lợi nhuận ròng so với Classic</div></div>
+      <div class="stat pro-stat"><div class="n"><em data-x="9/12" data-n="1.8×">9/12</em></div><div class="l" data-x="Số tháng có lãi với PRO" data-n="Lợi nhuận / drawdown lớn nhất với PRO">Số tháng có lãi với PRO</div></div>
+      <div class="stat pro-stat"><div class="n"><em>OOS ✓</em></div><div class="l">Có lãi ở giai đoạn kiểm tra ngoài mẫu (out-of-sample)</div></div>
+    </div>
+    <div class="card ev-note">
+      <h3>Đọc kết quả này thế nào cho đúng</h3>
+      <ul class="ticks">
+        <li>Giai đoạn kiểm định: 01/2026 – 12/2026. Ba tháng cuối là dữ liệu ngoài mẫu: các lớp lọc đã được chốt trước, không chỉnh theo giai đoạn này.</li>
+        <li>Đây là mô phỏng EA trên dữ liệu lịch sử của tác giả, có tính spread. Không phải kết quả tài khoản thật và không bao gồm trượt giá, phí qua đêm.</li>
+        <li>Chỉ báo trên TradingView thống kê theo R và không tự đặt lệnh, nên con số trên Dashboard sẽ khác con số của EA.</li>
+        <li>Kết quả quá khứ không đảm bảo kết quả tương lai. Hãy dùng 3 ngày dùng thử để tự kiểm chứng trên mã và khung của bạn.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="so-sanh">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow pro-eb">Hai dòng, hai nhịp giao dịch</span>
+      <h2>BABYBUMP Classic hay BABYBUMP PRO?</h2>
+      <p>Classic vẫn là công cụ Scalping nhanh, chốt ngắn rất hiệu quả. PRO dành cho trader muốn đổi bớt số lượng lệnh lấy sự chọn lọc và drawdown thấp hơn. Gói PRO <b style="color:var(--kz-strong)">bao gồm đầy đủ Classic</b>: tắt các lớp ★ là quay về Classic.</p>
+    </div>
+    <div class="tbl pro-tbl"><table>
+      <thead><tr><th>Tính năng</th><th>Classic</th><th class="pro">PRO V2.0</th></tr></thead>
+      <tbody>
+        <tr><td>Mây Kumo &amp; vùng bão khoá sideway</td><td>✓</td><td class="pro">✓</td></tr>
+        <tr><td>4 Setup nhồi lệnh · 2 đường Stop</td><td>✓</td><td class="pro">✓</td></tr>
+        <tr><td>BabyBump Score · Dashboard · JSON Alert</td><td>✓</td><td class="pro">✓</td></tr>
+        <tr><td>★1 Lọc bối cảnh khung lớn</td><td class="no">—</td><td class="pro">✓ chặn tín hiệu ngược chiều</td></tr>
+        <tr><td>★2 Lọc thiên hướng trong ngày</td><td class="no">—</td><td class="pro">✓</td></tr>
+        <tr><td>★3 Lá chắn tin NFP · CPI · FOMC</td><td class="no">—</td><td class="pro">✓ lịch tích hợp, nghỉ tự động</td></tr>
+        <tr><td>Chế độ thoát lệnh EA-grade</td><td class="no">—</td><td class="pro">✓</td></tr>
+        <tr><td>Dashboard ★ PRO · Alert tin lớn</td><td class="no">—</td><td class="pro">✓</td></tr>
+        <tr><td>Nhịp giao dịch</td><td>Nhiều cơ hội, vào ra nhanh</td><td class="pro">Ít lệnh hơn, chọn lọc hơn</td></tr>
+        <tr><td>Phù hợp nhất</td><td>Scalper chủ động, theo dõi chart liên tục</td><td class="pro">Tài khoản quỹ, trader ưu tiên giữ drawdown thấp</td></tr>
+      </tbody></table></div>
+    <p class="fx">Chưa chắc? Dùng thử cả hai, mỗi bản 3 ngày, rồi so sánh trên chính mã bạn giao dịch.</p>
+  </div>
+</section>
+
+<!-- ================= AUDIENCE ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow pro-eb">Dành cho ai</span><h2>PRO được xây cho ba kiểu trader</h2></div>
+    <div class="grid g3">
+      <div class="card aud"><div class="ico">🏦</div><span class="who">PROP FIRM · FUNDED</span><h3>Trader quỹ</h3><p>Giới hạn lỗ ngày và Max Drawdown là luật sống còn. Ít lệnh hơn, tránh ngày tin, đứng ngoài khi bối cảnh lớn không ủng hộ.</p></div>
+      <div class="card aud"><div class="ico">🥇</div><span class="who">XAUUSD · US100 · GC · NQ</span><h3>Trader Vàng &amp; chỉ số</h3><p>Hai thị trường nhạy cảm nhất với tin vĩ mô Mỹ, cũng là hai thị trường PRO được kiểm định kỹ nhất.</p></div>
+      <div class="card aud"><div class="ico">🤖</div><span class="who">EA · WEBHOOK · AUTOMATION</span><h3>Trader tự động hoá</h3><p>Muốn một nguồn tín hiệu đã lọc sẵn bối cảnh và lịch tin trước khi đẩy sang webhook, để bot không phải tự xử lý những tình huống đó.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="bang-gia">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow pro-eb">PRO Member</span>
+      <h2>Quyền sử dụng KZ BABYBUMP CLOUD PRO</h2>
+      <p>Bao gồm đầy đủ BABYBUMP Classic. Gia hạn thủ công khi muốn tiếp tục, không tự động trừ tiền.</p>
+    </div>
+    <div class="trial pro-trial">
+      <div><span class="tag gold mono" style="font-size:12px;letter-spacing:.12em">MIỄN PHÍ</span><h3>PRO Trial — 3 ngày dùng thử</h3><p>Đủ ba lớp lọc PRO và toàn bộ tính năng Classic, trên mọi thị trường.</p></div>
+      <button class="btn btn-pro" type="button" data-plan="pro-trial">Đăng ký PRO 3 ngày miễn phí</button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="top"><span class="tag">Khởi đầu</span><span class="days">30 ngày</span></div>
+        <h3>PRO 1 Tháng</h3><p class="muted">Đủ để đi qua cả tuần có tin và tuần không tin.</p>
+        <div class="price">$129 <small>/ 30 ngày</small></div><div class="vnd">≈ 3.350.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only PRO 30 ngày</li><li>Bao gồm BABYBUMP Classic</li><li>Lịch tin vĩ mô cập nhật theo năm</li></ul>
+        <button class="btn btn-ghost" type="button" data-plan="pro-m1">Chọn PRO 1 tháng</button>
+      </div>
+      <div class="plan hot pro-hot">
+        <span class="rib">ĐỀ XUẤT · GIẢM 23%</span>
+        <div class="top"><span class="tag">Bán chạy nhất</span><span class="days">180 ngày</span></div>
+        <h3>PRO 6 Tháng</h3><p class="muted">Một vòng thi quỹ trọn vẹn với tầng lọc cao nhất.</p>
+        <div class="price">$599 <small>/ 180 ngày</small></div><div class="vnd">≈ $100/tháng · ≈ 15.570.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only PRO 180 ngày</li><li>Tiết kiệm $175 so với gia hạn tháng</li><li>Hỗ trợ cấu hình lớp lọc theo thị trường</li><li>Hỏi đáp kỹ thuật qua Telegram</li></ul>
+        <button class="btn btn-pro" type="button" data-plan="pro-m6">Chọn PRO 6 tháng</button>
+      </div>
+      <div class="plan">
+        <div class="top"><span class="tag">Dài hạn · giảm 36%</span><span class="days">365 ngày</span></div>
+        <h3>PRO 1 Năm</h3><p class="muted">Cho trader theo hệ thống một cách bài bản.</p>
+        <div class="price">$990 <small>/ 365 ngày</small></div><div class="vnd">≈ $82.5/tháng · ≈ 25.740.000 VNĐ</div>
+        <ul class="ticks"><li>Quyền Invite-only PRO 365 ngày</li><li>Tiết kiệm $558 so với gia hạn tháng</li><li>Mẫu JSON Alert / webhook cá nhân</li><li>Ưu tiên hỗ trợ kỹ thuật trực tiếp</li></ul>
+        <button class="btn btn-ghost" type="button" data-plan="pro-y1">Chọn PRO 1 năm</button>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Xem thêm: PRO 3 tháng &amp; nâng cấp từ Classic</summary>
+      <div class="rows">
+        <div class="r"><span><b>PRO 3 tháng</b> (giảm 12%) · <span class="mono">$339</span> ≈ 8.810.000 VNĐ · ≈ $113/tháng</span><button class="btn btn-ghost btn-sm" type="button" data-plan="pro-m3">Đăng ký</button></div>
+        <div class="r"><span><b>Đang dùng BABYBUMP Classic?</b> Nhắn Telegram để được tư vấn nâng cấp lên PRO.</span><a class="btn btn-ghost btn-sm" href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Nhắn Telegram</a></div>
+      </div>
+    </details>
+    <p class="fx">Mức quy đổi VNĐ tạm tính theo tỷ giá tham khảo 1 USD ≈ 26.000 VNĐ. Xem gói Classic tại <a href="./#bang-gia">trang BABYBUMP Classic</a>.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow pro-eb">Hỏi đáp</span><h2>Câu hỏi thường gặp về PRO</h2></div>
+    <div class="faq">
+      <details><summary>1. PRO khác Classic ở điểm nào?</summary><div class="a"><p>PRO giữ nguyên toàn bộ Classic và thêm ba lớp lọc phía trên: bối cảnh khung lớn, thiên hướng trong ngày và lá chắn tin vĩ mô, cùng một chế độ thoát lệnh EA-grade. Mỗi lớp bật tắt riêng được. Tắt hết các lớp ★ là quay về Classic.</p></div></details>
+      <details><summary>2. Vì sao PRO cho ít tín hiệu hơn Classic?</summary><div class="a"><p>Đó là chủ đích. PRO loại các tín hiệu đi ngược bối cảnh lớn, ngược thiên hướng ngày hoặc rơi vào ngày có tin. Có những ngày PRO gần như không giao dịch. Nếu bạn muốn nhiều cơ hội vào ra nhanh, Classic phù hợp hơn.</p></div></details>
+      <details><summary>3. Lớp khung lớn có làm vẽ lại tín hiệu không?</summary><div class="a"><p>Không. Lớp ★1 chỉ dùng dữ liệu từ nến khung lớn đã đóng. Nhãn BUY / SELL vẫn chỉ được tạo khi nến hiện tại đóng cửa, giống Classic. Nến đã có nhãn thì giữ nguyên.</p></div></details>
+      <details><summary>4. Lịch tin có được cập nhật không? Tôi thêm ngày tin được không?</summary><div class="a"><p>Lịch NFP, CPI, FOMC được tích hợp sẵn và cập nhật theo bản phát hành mỗi năm. Trong Settings có ô nhập thêm ngày giờ tin bất kỳ, ví dụ khi cơ quan Mỹ dời lịch công bố.</p></div></details>
+      <details><summary>5. PRO có tự vào lệnh không?</summary><div class="a"><p><b>Không.</b> PRO là chỉ báo phân tích trên TradingView. Bạn ra quyết định và đặt lệnh. Alert JSON vẫn có đầy đủ để kết nối webhook của bên thứ ba nếu muốn tự động hoá.</p></div></details>
+      <details><summary>6. Vì sao trang này không công bố chi tiết thuật toán?</summary><div class="a"><p>Logic của các lớp lọc là tài sản độc quyền của KenvinZone, được xây từ nhiều tháng nghiên cứu. Chúng tôi công bố <b>cách dùng</b> và <b>kết quả kiểm định</b>, không công bố công thức. Bạn có 3 ngày dùng thử để tự kiểm chứng trên chart của mình.</p></div></details>
+      <details><summary>7. Tôi đang dùng Classic, nâng cấp thế nào?</summary><div class="a"><p>Nhắn Telegram <a href="https://t.me/kenvinhoang">@kenvinhoang</a> kèm TradingView username. Quản trị viên sẽ tư vấn phương án nâng cấp phù hợp với thời hạn Classic còn lại của bạn.</p></div></details>
+      <details><summary>8. Kết quả kiểm định có đảm bảo tôi sẽ có lãi?</summary><div class="a"><p>Không. Đó là mô phỏng EA trên dữ liệu quá khứ với các giả định riêng. Kết quả thực tế phụ thuộc vào thị trường, broker, khối lượng lệnh, kỷ luật và cách bạn sử dụng. Giao dịch luôn có rủi ro mất vốn.</p></div></details>
+      <details><summary>9. Thời gian cấp quyền bao lâu?</summary><div class="a"><p>Quyền Invite-only được cấp trực tiếp trên TradingView, thường trong 15–30 phút trong giờ làm việc (08:00–22:00 hằng ngày). Bạn nhận email xác nhận khi quyền được kích hoạt.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POLICY ================= -->
+<section id="chinh-sach">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow pro-eb">Điều khoản</span><h2>Điều khoản &amp; chính sách</h2></div>
+    <div class="faq">
+      <details><summary>Điều khoản sử dụng</summary><div class="a"><p>Quyền sử dụng được cấp cho <b>một TradingView username</b> theo thời hạn gói đã đăng ký. Không chia sẻ, cho thuê lại, sao chép, phân phối lại, hay tìm cách tái tạo logic của chỉ báo dưới bất kỳ hình thức nào; quyền truy cập có thể bị thu hồi khi vi phạm. Gói trả phí gia hạn thủ công, không tự động trừ tiền. Chỉ báo được cập nhật định kỳ; tên, giao diện và tính năng có thể thay đổi giữa các phiên bản.</p></div></details>
+      <details><summary>Chính sách hoàn tiền</summary><div class="a"><p>Vì bạn được dùng thử miễn phí để tự kiểm chứng trước khi mua, các gói trả phí không hoàn tiền sau khi quyền truy cập đã được kích hoạt. Trường hợp không kích hoạt được do lỗi từ phía chúng tôi sẽ được hoàn tiền đầy đủ.</p></div></details>
+      <details open><summary>Tuyên bố miễn trừ trách nhiệm</summary><div class="a"><p>KZ BABYBUMP CLOUD PRO là công cụ hỗ trợ phân tích kỹ thuật và học tập, <b>không phải lời khuyên đầu tư</b>, không phải dịch vụ quản lý tài khoản và không cam kết lợi nhuận. Kết quả kiểm định là mô phỏng EA trên dữ liệu lịch sử, không phải kết quả tài khoản thật. Hình minh hoạ trên trang thể hiện cơ chế, không phải dữ liệu giao dịch. Giao dịch Forex, CFD, Futures, chứng khoán và tiền mã hoá có rủi ro mất vốn. Bạn hoàn toàn chịu trách nhiệm với quyết định giao dịch của mình.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a class="kz-logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#101D35"/><path d="M4 21L10 15L15 19L24 7" fill="none" stroke="#F3BE62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.4" fill="#00E676"/></svg><span>KZ BABYBUMP CLOUD PRO</span></a>
+      <nav aria-label="Liên kết chân trang"><a href="#ba-lop-loc">3 lớp lọc</a><a href="#kiem-dinh">Kiểm định</a><a href="#bang-gia">Bảng giá</a><a href="#faq">FAQ</a><a href="./">BABYBUMP Classic</a><a href="huong-dan.html">Hướng dẫn</a><a href="#chinh-sach">Điều khoản</a><a href="https://kenvinzone.com/">KenvinZone</a><a href="https://t.me/kenvinhoang">Telegram @kenvinhoang</a></nav>
+    </div>
+    <div class="ft2">
+      <span>© 2026 KenvinZone Systems · Tác giả: Trader KenvinHoang.</span>
+      <p>Cảnh báo rủi ro: giao dịch tài chính (Forex, CFD, Futures, chứng khoán, crypto) tiềm ẩn nguy cơ thua lỗ vốn. KZ BABYBUMP CLOUD PRO là công cụ phân tích kỹ thuật, không phải lời khuyên đầu tư.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="bbAura" aria-hidden="true"></div>
+<nav class="dock" id="bbDock" aria-label="Thanh điều hướng nhanh">
+  <a href="#ba-lop-loc">★ 3 lớp lọc</a><a href="#kiem-dinh">📊 Kiểm định</a><a href="#so-sanh">⚖ So sánh</a><a href="#bang-gia">💎 Bảng giá</a><button type="button" class="cta pro-cta" data-plan="pro-trial">⚡ Dùng thử PRO 3 ngày</button>
+</nav>
+
+<!-- ================= REGISTER MODAL ================= -->
+<div class="modal" id="regModal" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle" data-product="BABYBUMP PRO V2.0">
+  <div class="modal-box">
+    <button class="modal-x" id="fClose" type="button" aria-label="Đóng">✕</button>
+    <span class="eyebrow pro-eb">Cấp quyền TradingView Invite-only</span>
+    <h3 id="regTitle">Yêu cầu cấp quyền KZ BABYBUMP CLOUD PRO</h3>
+    <form id="fForm" novalidate>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="field"><label for="fTv">TradingView username *</label><input id="fTv" type="text" autocomplete="username" required><span class="hint">Vào TradingView, bấm avatar góc trên bên trái để xem đúng username.</span></div>
+        <div class="field"><label for="fContact">Số điện thoại / Zalo / Telegram *</label><input id="fContact" type="text" autocomplete="tel" required></div>
+        <div class="field"><label for="fEmail">Email *</label><input id="fEmail" type="email" autocomplete="email" required><span class="hint">Bạn sẽ nhận email xác nhận và hướng dẫn khi quyền được kích hoạt.</span></div>
+        <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="fPlan">Gói đăng ký</label>
+          <select id="fPlan">
+            <option value="pro-trial">1. PRO Trial — 3 ngày miễn phí ($0)</option>
+            <option value="pro-m1">2. PRO 1 Tháng — $129 (~ 3.350.000 VNĐ / 30 ngày)</option>
+            <option value="pro-m3">3. PRO 3 Tháng — $339 (~ 8.810.000 VNĐ / 90 ngày)</option>
+            <option value="pro-m6">4. PRO 6 Tháng (Đề xuất) — $599 (~ 15.570.000 VNĐ)</option>
+            <option value="pro-y1">5. PRO 1 Năm — $990 (~ 25.740.000 VNĐ / 365 ngày)</option>
+            <option value="pro-up">6. Nâng cấp từ Classic lên PRO — cần tư vấn</option>
+          </select>
+        </div>
+        <div class="err" id="fErr" hidden></div>
+        <button class="btn btn-pro" id="fSubmit" type="submit">Tạo yêu cầu &amp; gửi xác nhận</button>
+        <p class="hint">Thông tin chỉ dùng để cấp quyền và liên hệ hỗ trợ, không chia sẻ cho bên thứ ba.</p>
+      </div>
+    </form>
+    <div id="fDone" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div id="fSent" class="verdict ok">✓ Đã gửi yêu cầu thành công! KenvinZone sẽ cấp quyền PRO trên TradingView sớm nhất. Hãy kiểm tra email (kể cả mục Spam). Nếu cần gấp, nhắn thêm qua Telegram.</div>
+      <div id="fManual" class="verdict warn">Đã tạo nội dung đăng ký. Vui lòng gửi tin nhắn dưới đây cho quản trị viên để hoàn tất cấp quyền.</div>
+      <div class="payload" id="fPayload"></div>
+      <div class="hero-cta"><a class="btn btn-pro btn-sm" id="fTg" href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Gửi qua Telegram</a><button class="btn btn-ghost btn-sm" id="fCopy" type="button">Sao chép nội dung</button></div>
+      <button class="btn btn-ghost btn-sm" id="fAgain" type="button">← Tạo yêu cầu khác</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script src="assets/pro.js"></script>
+</body>
+</html>
