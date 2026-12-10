@@ -9,10 +9,10 @@ window.KZ_I18N_EN={
 "p13": " <span class=\"h-l1\">Standard gives you <span class=\"h-hl\">signals</span>.</span> <span class=\"h-l2\">PRO keeps only the ones <span class=\"pro-hl\">worth taking</span>.</span>",
 "p14": "<span class=\"g1\">A second filter layer</span><span class=\"dot\">·</span><span class=\"pro-g\">Enter only when the bigger picture agrees</span>",
 "p15": "<b>BABYBUMP PRO V2.0</b> keeps the entire BABYBUMP system you already know: storm cloud, 4 Setups, 2 Stop lines. On top of it, PRO adds <span class=\"c2\">three proprietary filter layers</span> that remove signals <span class=\"c3\">going against the bigger context, against the day's direction, or landing on macro news days</span>. The result: fewer trades, each with a clearer reason.",
-"p16": "<span>★1</span>Higher-timeframe context",
-"p17": "<span>★2</span>Intraday bias",
-"p18": "<span>★3</span>Macro news shield",
-"p19": "<span>⚡</span>EA-grade exits",
+"p16": "<span><svg class=\"kz-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/></svg>1</span>Higher-timeframe context",
+"p17": "<span><svg class=\"kz-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/></svg>2</span>Intraday bias",
+"p18": "<span><svg class=\"kz-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/></svg>3</span>Macro news shield",
+"p19": "<span><svg class=\"kz-i solo\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg></span>EA-grade exits",
 "p20": "Try PRO for 3 days <svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewbox=\"0 0 24 24\"><path d=\"M5 12h14M12 5l7 7-7 7\"></path></svg>",
 "p_tv": "View on TradingView ↗",
 "p21": "See validation results",
@@ -239,8 +239,8 @@ window.KZ_I18N_EN={
 };
 KZ_I18N_EN.x_regTitle="KZ BABYBUMP CLOUD PRO access request";
 KZ_I18N_EN.x_fSent="✓ Request sent! KenvinZone will grant PRO access on TradingView as soon as possible. Check your email (including Spam). If urgent, message us on Telegram.";
-KZ_I18N_EN.q1="<span>⛅</span>5s · 10s · 30s timeframes";
-KZ_I18N_EN.q2="<span>🌐</span>Bilingual EN / VI";
+KZ_I18N_EN.q1="<span><svg class=\"kz-i solo\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3v1.5M5.6 5.6l1 1M3 12h1.5M18.4 5.6l-1 1\"/><path d=\"M8.5 10.5a4 4 0 0 1 7.4-1.4\"/><path d=\"M17 20H8a4 4 0 1 1 .8-7.9A5 5 0 0 1 18 13a3.5 3.5 0 0 1-1 7z\"/></svg></span>5s · 10s · 30s timeframes";
+KZ_I18N_EN.q2="<span><svg class=\"kz-i solo\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg></span>Bilingual EN / VI";
 KZ_I18N_EN.q3="⛅ 10-TIMEFRAME STORM · <b>incl. 5s · 10s · 30s</b>";
 KZ_I18N_EN.q4="🌐 BILINGUAL · <b>EN / VI</b>";
 KZ_I18N_EN.q5="⛅ 10-timeframe STORM column · second charts";
