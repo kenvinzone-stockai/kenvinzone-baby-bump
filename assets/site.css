@@ -182,7 +182,7 @@ ul.crosses li::before{content:"✕";color:var(--bb-dn)}
 .mode.m2 .badge{background:var(--bb-up);color:#03170C}
 .lbl-demo{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--chart-bg);margin-top:4px}
 .sl{display:inline-flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:5px;font:700 11px/1.25 var(--f-mono);color:#fff}
-.sl.b{background:#00A152} .sl.s{background:#C2185B} .sl.sm{font-size:9.5px;opacity:.85}
+.sl.b{background:#007A3D} .sl.s{background:#C2185B} .sl.sm{font-size:9.5px;opacity:.85}
 
 /* ---------- Trade management timeline ---------- */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
